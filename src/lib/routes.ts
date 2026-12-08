@@ -1,0 +1,39 @@
+export const routes = {
+  catalog: "/",
+  course: (slug: string) => `/kelas/${slug}`,
+  preview: (slug: string) => `/kelas/${slug}/pratinjau`,
+  previewLesson: (slug: string, order: number) =>
+    `/kelas/${slug}/pratinjau/${order}`,
+  checkout: (slug: string) => `/checkout/${slug}`,
+  checkoutPayment: (slug: string) => `/checkout/${slug}/bayar`,
+  payment: (orderId: string) => `/pembayaran/${orderId}`,
+  paymentStatus: (orderId: string) => `/pembayaran/${orderId}/status`,
+  /** Pay again for an expired or failed order: same course, method can change. */
+  paymentRetry: (orderId: string) => `/pembayaran/${orderId}/ulang`,
+  myCourses: "/kelas-saya",
+  /** "Kelas Saya" right after paying: the new course is shown first. */
+  myCoursesAfterPurchase: (slug: string) => `/kelas-saya?baru=${slug}`,
+  /** Classroom of an owned course (lessons, progress). */
+  learn: (slug: string) => `/belajar/${slug}`,
+  /** One lesson inside the classroom, by its order in the course. */
+  learnLesson: (slug: string, order: number) => `/belajar/${slug}/${order}`,
+  /** Account: profile, and below it the purchase history. */
+  account: "/akun",
+  accountHistory: "/akun/riwayat",
+  /** Admin panel: overview, courses and lessons, transactions. */
+  admin: "/admin",
+  adminCourses: "/admin/kelas",
+  adminCourseNew: "/admin/kelas/baru",
+  adminCourseEdit: (id: string) => `/admin/kelas/${id}/ubah`,
+  adminCourseLessons: (id: string) => `/admin/kelas/${id}/materi`,
+  adminTransactions: "/admin/transaksi",
+  adminTransaction: (orderId: string) => `/admin/transaksi/${orderId}`,
+  adminSignIn: "/admin/masuk",
+  adminSignInThen: (path: string) =>
+    `/admin/masuk?redirect=${encodeURIComponent(path)}`,
+  signIn: "/masuk",
+  signUp: "/daftar",
+  /** Auth pages that return the user to `path` afterwards (PRD user flow step 4). */
+  signInThen: (path: string) => `/masuk?redirect=${encodeURIComponent(path)}`,
+  signUpThen: (path: string) => `/daftar?redirect=${encodeURIComponent(path)}`,
+} as const;

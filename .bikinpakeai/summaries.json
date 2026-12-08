@@ -1,0 +1,1682 @@
+{
+  "src/app/admin/(panel)/kelas/baru/page.tsx": {
+    "summary": "Halaman admin /admin/kelas/baru (NewCoursePage) untuk menambah kelas baru. Memanggil connection() lalu requireAdmin; non-admin melihat AdminForbidden. Merender CourseForm kosong; kelas baru dimulai tersembunyi sampai ditampilkan di katalog."
+  },
+  "src/app/admin/(panel)/kelas/page.tsx": {
+    "summary": "Halaman admin /admin/kelas (AdminCoursesPage) yang menampilkan semua kelas, tayang maupun tersembunyi, dari listAdminCourses (tabel courses dengan jumlah pertemuan). Tiap baris menampilkan jenjang, mapel, jumlah pertemuan, harga (formatRupiah atau Gratis), PublishToggle untuk tampil/sembunyi di katalog, serta tautan ke halaman Pertemuan dan Ubah; ada tombol Tambah kelas."
+  },
+  "src/app/admin/(panel)/kelas/[id]/materi/page.tsx": {
+    "summary": "Halaman admin /admin/kelas/:id/materi (AdminLessonsPage) untuk mengelola pertemuan (lessons) satu kelas: urutan, video, teks, dan pratinjau gratis. Dijaga requireAdmin, memuat kelas via findAdminCourse (notFound bila tidak ada) dan pertemuan via listAdminLessons, menormalkan URL video skema mock menjadi https, lalu merender LessonManager."
+  },
+  "src/app/admin/(panel)/kelas/[id]/ubah/page.tsx": {
+    "summary": "Halaman admin /admin/kelas/:id/ubah (EditCoursePage) untuk mengubah info, harga, silabus, thumbnail, dan status tayang sebuah kelas. Dijaga requireAdmin, memuat kelas dengan findAdminCourse (404 bila tidak ada) dan mengisi CourseForm dengan nilai awal, termasuk silabus yang diubah menjadi baris via syllabusTopics."
+  },
+  "src/app/admin/(panel)/layout.tsx": {
+    "summary": "Layout statis panel admin (AdminLayout) untuk route group /admin: label Panel admin, sidebar AdminNav yang lengket di layar besar, dan area konten. Metadata judul Panel admin dengan robots noindex; pemeriksaan peran admin dilakukan di tiap halaman, bukan di layout."
+  },
+  "src/app/admin/(panel)/loading.tsx": {
+    "summary": "Skeleton loading (AdminLoading) untuk halaman-halaman panel admin, berupa blok abu-abu berdenyut untuk judul, empat kartu statistik, dan daftar, sementara menu admin tetap tampil."
+  },
+  "src/app/admin/(panel)/page.tsx": {
+    "summary": "Beranda panel admin /admin (AdminHomePage): ringkasan katalog dan penjualan dari getAdminOverview, yaitu pendapatan bulan ini, pesanan hari ini, pesanan menunggu pembayaran, jumlah kelas tayang/tersembunyi, serta daftar transaksi terbaru dengan OrderStatusBadge. Dijaga requireAdmin.",
+    "sections": [
+      {
+        "symbol": "AdminHomePage",
+        "startLine": 20,
+        "endLine": 114,
+        "summary": "Komponen server yang memeriksa admin, mengambil overview (tabel orders, payments, courses), lalu merender empat Stat dan daftar transaksi terbaru yang menaut ke /admin/transaksi/:orderId."
+      },
+      {
+        "symbol": "Stat",
+        "startLine": 116,
+        "endLine": 153,
+        "summary": "Kartu angka utama dengan ikon, label, nilai, catatan opsional; menjadi Link bila diberi href (mis. filter status pending atau daftar kelas)."
+      }
+    ]
+  },
+  "src/app/admin/(panel)/transaksi/page.tsx": {
+    "summary": "Halaman admin /admin/transaksi (AdminTransactionsPage, fitur PRD 15) yang menampilkan semua pesanan dengan status, pencarian berdasarkan pembeli/email/kelas/nomor pesanan, filter status, dan paginasi. Data dari listTransactions setelah parseTransactionQuery atas searchParams; menampilkan total pesanan dan nominal lunas.",
+    "sections": [
+      {
+        "symbol": "filterHref",
+        "startLine": 28,
+        "endLine": 35,
+        "summary": "Membangun URL /admin/transaksi dengan query status, q, dan page yang dipakai oleh chip filter dan tombol paginasi."
+      },
+      {
+        "symbol": "AdminTransactionsPage",
+        "startLine": 38,
+        "endLine": 184,
+        "summary": "Memeriksa admin, membaca query, lalu merender form pencarian, chip status beserta hitungannya, daftar pesanan yang menaut ke detail, keadaan kosong, dan navigasi halaman Lebih baru/Lebih lama."
+      }
+    ]
+  },
+  "src/app/admin/(panel)/transaksi/[orderId]/page.tsx": {
+    "summary": "Halaman admin /admin/transaksi/:orderId (AdminTransactionPage) yang menampilkan detail satu pesanan dari findTransaction: kelas, harga, biaya metode, total, pembeli, metode dan referensi penyedia, waktu dibuat/dibayar atau batas bayar, serta linimasa event. 404 bila pesanan tidak ada; dijaga requireAdmin.",
+    "sections": [
+      {
+        "symbol": "AdminTransactionPage",
+        "startLine": 27,
+        "endLine": 120,
+        "summary": "Komponen server utama: cek admin, muat transaksi, render header dengan nomor pesanan pendek dan OrderStatusBadge, panel rincian, dan linimasa."
+      },
+      {
+        "symbol": "Panel",
+        "startLine": 122,
+        "endLine": 137,
+        "summary": "Kotak bagian berjudul berisi daftar definisi untuk rincian pesanan."
+      },
+      {
+        "symbol": "Row",
+        "startLine": 139,
+        "endLine": 156,
+        "summary": "Baris label-nilai dalam Panel, dengan opsi tebal dan garis atas untuk total."
+      }
+    ]
+  },
+  "src/app/admin/masuk/loading.tsx": {
+    "summary": "Skeleton loading (AdminSignInLoading) untuk halaman masuk admin /admin/masuk selama target redirect dibaca."
+  },
+  "src/app/admin/masuk/page.tsx": {
+    "summary": "Halaman masuk admin /admin/masuk (AdminSignInPage). Menghitung target redirect aman dengan safeRedirect yang dibatasi ke dalam panel /admin; admin yang sudah login (getSessionUser dengan role admin) langsung diarahkan, selain itu ditampilkan AuthShell dengan SignInForm varian admin dan tautan masuk sebagai siswa. Metadata noindex."
+  },
+  "src/app/api/admin/courses/route.ts": {
+    "summary": "Route API admin /api/admin/courses untuk daftar dan pembuatan kelas (tabel courses). Semua handler dijaga requireAdminApi dan menjawab tanpa cache.",
+    "sections": [
+      {
+        "symbol": "GET",
+        "startLine": 17,
+        "endLine": 31,
+        "summary": "GET /api/admin/courses: semua kelas tayang maupun tersembunyi beserta jumlah pertemuan, dengan filter opsional status (tayang/tersembunyi), jenjang, mapel, dan q via parseCatalogFilters dan parsePublicationFilter; mengembalikan total dan courses."
+      },
+      {
+        "symbol": "POST",
+        "startLine": 33,
+        "endLine": 49,
+        "summary": "POST /api/admin/courses (fitur PRD 14): validasi body dengan CourseFormSchema, createCourse, lalu revalidateCatalog. 201 dengan course; 400 bila tidak valid (dengan fields); 409 bila slug sudah dipakai, via courseErrorResponse."
+      }
+    ]
+  },
+  "src/app/api/admin/courses/[id]/lessons/order/route.ts": {
+    "summary": "PUT /api/admin/courses/:id/lessons/order: admin mengirim lessonIds (UUID, maks 500) berisi semua pertemuan kelas sekali masing-masing dari awal ke akhir. Memanggil reorderLessons pada tabel lessons, lalu revalidateCatalog; 200 dengan urutan baru, 409 bila daftar tidak cocok dengan pertemuan tersimpan."
+  },
+  "src/app/api/admin/courses/[id]/lessons/route.ts": {
+    "summary": "Route API admin /api/admin/courses/:id/lessons untuk membaca dan menambah pertemuan (tabel lessons) sebuah kelas, dijaga requireAdminApi.",
+    "sections": [
+      {
+        "symbol": "GET",
+        "startLine": 13,
+        "endLine": 20,
+        "summary": "GET /api/admin/courses/:id/lessons: memastikan kelas ada via findAdminCourse lalu mengembalikan pertemuan berurutan lengkap dengan teks dan video dari listAdminLessons; 404 bila kelas tidak ada."
+      },
+      {
+        "symbol": "POST",
+        "startLine": 22,
+        "endLine": 37,
+        "summary": "POST /api/admin/courses/:id/lessons: menambah pertemuan di akhir dengan body LessonFormSchema (judul, videoUrl https atau kosong, konten, isPreview) via createLesson. 201 dengan lesson; 400 tidak valid; 409 bila melebihi batas pratinjau gratis."
+      }
+    ]
+  },
+  "src/app/api/admin/courses/[id]/lessons/[lessonId]/route.ts": {
+    "summary": "Route API admin /api/admin/courses/:id/lessons/:lessonId untuk menyimpan dan menghapus satu pertemuan, dijaga requireAdminApi dan memanggil revalidateCatalog setelah berhasil.",
+    "sections": [
+      {
+        "symbol": "PATCH",
+        "startLine": 10,
+        "endLine": 25,
+        "summary": "PATCH: menyimpan seluruh isi pertemuan (LessonFormSchema) via updateLesson tanpa mengubah posisinya; error dipetakan oleh lessonErrorResponse."
+      },
+      {
+        "symbol": "DELETE",
+        "startLine": 27,
+        "endLine": 39,
+        "summary": "DELETE: menghapus pertemuan via deleteLesson, pertemuan sesudahnya naik satu posisi; 204 bila sukses, 409 untuk pertemuan terakhir dari kelas yang tayang di katalog."
+      }
+    ]
+  },
+  "src/app/api/admin/courses/[id]/publication/route.ts": {
+    "summary": "PUT /api/admin/courses/:id/publication dengan body isPublished (boolean): menampilkan kelas di katalog publik atau menyembunyikannya via updateCourse pada tabel courses, lalu revalidateCatalog. Kelas tersembunyi tetap terbuka bagi pembelinya; 409 bila menampilkan kelas tanpa pertemuan. Hanya admin (requireAdminApi)."
+  },
+  "src/app/api/admin/courses/[id]/route.ts": {
+    "summary": "Route API admin /api/admin/courses/:id untuk membaca, mengubah, dan menghapus satu kelas (tabel courses), dijaga requireAdminApi dengan respons tanpa cache.",
+    "sections": [
+      {
+        "symbol": "GET",
+        "startLine": 16,
+        "endLine": 23,
+        "summary": "GET: satu kelas, tayang atau tersembunyi, via findAdminCourse; 404 bila tidak ada."
+      },
+      {
+        "symbol": "PATCH",
+        "startLine": 25,
+        "endLine": 40,
+        "summary": "PATCH: mengubah field apa pun (info, harga, isPublished) dengan CoursePatchSchema via updateCourse lalu revalidateCatalog; 409 bila menampilkan kelas tanpa pertemuan. Harga baru hanya berlaku untuk pesanan baru."
+      },
+      {
+        "symbol": "DELETE",
+        "startLine": 42,
+        "endLine": 53,
+        "summary": "DELETE: menghapus kelas beserta pertemuannya via deleteCourse hanya bila belum pernah dipesan; 204 sukses, 409 bila sudah ada pesanan atau siswa (sarankan disembunyikan)."
+      }
+    ]
+  },
+  "src/app/api/admin/me/route.ts": {
+    "summary": "GET /api/admin/me: mengembalikan admin yang sedang login (id, nama, email, role) dari requireAdminApi tanpa cache. 401 bila belum login, 403 bila akun tidak berperan admin."
+  },
+  "src/app/api/admin/overview/route.ts": {
+    "summary": "GET /api/admin/overview: ringkasan dasbor admin dari getAdminOverview, yaitu jumlah kelas tayang/tersembunyi, pesanan hari ini (zona Asia/Jakarta) dan yang masih bisa dibayar, pendapatan lunas bulan ini, serta lima pesanan terbaru. Hanya admin, tanpa cache."
+  },
+  "src/app/api/admin/transactions/route.ts": {
+    "summary": "GET /api/admin/transactions?status=pending|paid|expired|failed&q=&page= (fitur PRD 15): semua pesanan terbaru dulu, 50 per halaman, via parseTransactionQuery dan listTransactions. q mencari nama/email pembeli, judul kelas, dan nomor pesanan; juga mengembalikan hitungan per status dan total Rupiah lunas. Hanya admin."
+  },
+  "src/app/api/admin/transactions/[orderId]/route.ts": {
+    "summary": "GET /api/admin/transactions/:orderId: detail satu pesanan via findTransaction (pembeli, kelas, harga dan biaya, metode, referensi penyedia, linimasa) dari tabel orders dan payments. 404 bila tidak ada; hanya admin, tanpa cache."
+  },
+  "src/app/api/auth/[...all]/route.ts": {
+    "summary": "Catch-all route /api/auth/* yang mengekspor handler GET dan POST Better Auth via toNextJsHandler(auth), misalnya sign-up/email, sign-in/email, sign-out, dan get-session. Mengelola tabel users, sessions, dan accounts lewat konfigurasi auth."
+  },
+  "src/app/api/checkout/route.ts": {
+    "summary": "POST /api/checkout dengan body slug kelas dan method opsional: khusus pengguna login, mengembalikan ringkasan pesanan yang dihargai dari database (buildCheckoutQuote) termasuk biaya metode, status kepemilikan (ownsCourse), dan URL checkout. Tidak membuat pesanan. 401 dengan URL masuk/daftar, 400 metode tidak dikenal, 404 kelas tidak ada."
+  },
+  "src/app/api/courses/route.ts": {
+    "summary": "GET /api/courses?jenjang=&mapel=&q=: katalog publik kelas yang dipublikasikan dari getPublishedCourses, difilter dengan filterCourses (semua filter digabung AND) dan dilengkapi facets dari facetCounts per jenjang/mapel. Nilai filter tak dikenal diabaikan; dilayani dari cache katalog yang direvalidasi saat admin mengubah data."
+  },
+  "src/app/api/courses/[slug]/lessons/route.ts": {
+    "summary": "GET /api/courses/:slug/lessons: daftar pertemuan berurutan dari kelas yang dipublikasikan beserta status kunci (locked, lockReason, url) via withLockStatus. Bagi pemilik yang login (getClassroom atas enrollments dan lesson_progress) tiap pertemuan juga membawa done dan completedAt serta ringkasan progress; selain itu progress null. Tanpa URL video atau konten; 404 bila kelas tidak ditemukan."
+  },
+  "src/app/api/courses/[slug]/lessons/[order]/route.ts": {
+    "summary": "GET /api/courses/:slug/lessons/:order: materi satu pertemuan (URL video dan teks). Pratinjau gratis untuk semua orang via findPreviewLessonMaterial, semua pertemuan untuk pemilik via findOwnedLessonMaterial; menyertakan tautan prev/next yang boleh dibuka dan progress milik pemilik dengan markUrl ke /api/kelas-saya/:slug/progres/:order. 404 untuk kelas/draf/posisi tidak ada; 403 bila terkunci, berisi info cara membuka tanpa materi."
+  },
+  "src/app/api/courses/[slug]/route.ts": {
+    "summary": "GET /api/courses/:slug: detail publik satu kelas yang dipublikasikan (harga dalam Rupiah utuh, currency IDR) beserta outline pertemuan dengan status kunci via withLockStatus dan flag owned dari currentUserOwnsCourse. Tidak menyertakan materi; draf dan slug tak dikenal menghasilkan 404."
+  },
+  "src/app/api/cron/expire-orders/route.ts": {
+    "summary": "GET /api/cron/expire-orders untuk penjadwal (Vercel Cron): menandai pesanan pending yang lewat tenggat sebagai expired via expireOverdueOrders dan mengembalikan jumlahnya. Diautentikasi header Authorization Bearer yang dibandingkan constant-time dengan secret dari environment; 503 bila secret belum diatur, 401 bila salah.",
+    "sections": [
+      {
+        "symbol": "sameSecret",
+        "startLine": 5,
+        "endLine": 10,
+        "summary": "Perbandingan string konstan-waktu dengan timingSafeEqual agar secret tidak bisa ditebak dari waktu respons."
+      },
+      {
+        "symbol": "GET",
+        "startLine": 12,
+        "endLine": 35,
+        "summary": "Handler cron yang memvalidasi otorisasi lalu memanggil expireOverdueOrders pada tabel orders/payments, menjawab tanpa cache."
+      }
+    ]
+  },
+  "src/app/api/kelas-saya/route.ts": {
+    "summary": "GET /api/kelas-saya?baru=<slug>: kelas milik pengguna login dari getMyCourses (tabel enrollments), diurutkan pembelian terbaru, plus groups per jenjang SD sampai SMA yang dipecah per mapel via groupByLevel. Parameter baru menandai kelas yang baru dibeli bila benar dimiliki; 401 bila belum login.",
+    "sections": [
+      {
+        "symbol": "toJson",
+        "startLine": 9,
+        "endLine": 27,
+        "summary": "Memetakan MyCourse ke bentuk JSON: data kelas ringkas, purchasedAt ISO, completedLessons, nextLesson, isNew, dan learnUrl."
+      },
+      {
+        "symbol": "GET",
+        "startLine": 29,
+        "endLine": 66,
+        "summary": "Handler yang memeriksa sesi, membaca query baru, lalu mengembalikan total, courses, dan groups tanpa cache."
+      }
+    ]
+  },
+  "src/app/api/kelas-saya/[slug]/progres/route.ts": {
+    "summary": "GET /api/kelas-saya/:slug/progres: progres belajar pengguna login pada satu kelas miliknya via getClassroom, yaitu jumlah selesai, total, persen, finished, pertemuan berikutnya dengan URL, dan tiap pertemuan dengan done dan completedAt (tabel lesson_progress). 401 bila belum login; 404 bila kelas bukan miliknya agar kepemilikan tidak terbuka."
+  },
+  "src/app/api/kelas-saya/[slug]/progres/[order]/route.ts": {
+    "summary": "PUT /api/kelas-saya/:slug/progres/:order dengan body done boolean: menandai pertemuan selesai atau belum untuk pemilik via setLessonDone pada tabel lesson_progress. Idempoten dan mempertahankan completedAt pertama; mengembalikan status pertemuan, hitungan baru, persen, finished, dan pertemuan berikutnya. 401 belum login, 404 bila kelas bukan miliknya atau pertemuan tidak ada."
+  },
+  "src/app/api/orders/route.ts": {
+    "summary": "Route API /api/orders untuk riwayat pembelian dan pembuatan pesanan pengguna login (tabel orders dan payments).",
+    "sections": [
+      {
+        "symbol": "GET",
+        "startLine": 8,
+        "endLine": 36,
+        "summary": "GET /api/orders (fitur PRD 10): riwayat pembelian terbaru dulu via listHistory dengan ringkasan jumlah, jumlah lunas, dan total belanja; 401 dengan signInUrl bila belum login, tanpa cache."
+      },
+      {
+        "symbol": "POST",
+        "startLine": 38,
+        "endLine": 98,
+        "summary": "POST /api/orders dengan body slug dan method: createOrder membuat pesanan pending beserta pembayarannya, dihargai di server, dan mengembalikan order serta paymentUrl/statusUrl. 201 baru, 200 bila pesanan belum kedaluwarsa untuk kelas dan metode sama dipakai ulang; 400 metode tidak dikenal, 404 kelas tidak ada, 409 sudah memiliki kelas, 401 belum login."
+      }
+    ]
+  },
+  "src/app/api/orders/[orderId]/retry/route.ts": {
+    "summary": "POST /api/orders/:orderId/retry (coba lagi) untuk pesanan expired atau failed: membuat pesanan baru untuk kelas yang sama dengan harga terbaru dari database via retryOrder, body opsional method untuk mengganti metode. 201 pesanan baru (200 bila pesanan terbuka dipakai ulang); 401 belum login, 404 pesanan/kelas tidak ada, 409 bila masih bisa dibayar, sudah dibayar, sudah dimiliki, atau metode tidak tersedia."
+  },
+  "src/app/api/orders/[orderId]/route.ts": {
+    "summary": "GET /api/orders/:orderId: pesanan milik pengguna login via getOrder beserta instruksi pembayaran (nomor VA, string QR, atau halaman kartu) dan tenggat. Pesanan pending yang lewat tenggat dikembalikan sebagai expired; instruksi dan secondsLeft hanya untuk status pending. 401 belum login, 404 bila ID tidak valid atau milik pengguna lain."
+  },
+  "src/app/api/orders/[orderId]/status/route.ts": {
+    "summary": "GET /api/orders/:orderId/status: jawaban ringkas untuk polling selama pembeli membayar, berisi status (pending, paid, expired, failed), expiresAt, sisa detik, dan nextUrl (halaman bayar, Kelas Saya setelah beli, atau halaman bayar ulang). Pesanan pending yang lewat tenggat disimpan sebagai expired; 401 belum login, 404 tidak ditemukan."
+  },
+  "src/app/api/payment-methods/route.ts": {
+    "summary": "GET /api/payment-methods?course=<slug>: daftar publik metode pembayaran (PAYMENT_METHODS) dikelompokkan seperti di halaman checkout (PAYMENT_GROUPS), masing-masing dengan aturan dan label biaya serta jendela waktu bayar. Dengan parameter course, tiap metode juga membawa biaya dan total untuk harga kelas dari database; kelas tak dikenal atau draf menghasilkan 404."
+  },
+  "src/app/api/payments/midtrans/notification/route.ts": {
+    "summary": "POST /api/payments/midtrans/notification: webhook notifikasi pembayaran Midtrans. Memvalidasi body dengan midtransNotificationSchema, memverifikasi signature dengan server key dari environment (503 bila belum diatur, 401 bila tidak valid), memetakan status via toProviderNotification, lalu applyProviderNotification memperbarui orders/payments dan membuka kelas bila lunas. Notifikasi yang tak bisa diproses tetap 200 agar tidak dikirim ulang; 400 bila nominal tidak cocok."
+  },
+  "src/app/akun/layout.tsx": {
+    "summary": "Layout area akun (/akun dan sub-halamannya): kerangka statis berisi judul 'Akun' dan tab navigasi AccountTabs, dengan metadata judul halaman dan robots noindex. Data pengguna dimuat oleh masing-masing halaman, bukan oleh layout ini."
+  },
+  "src/app/akun/loading.tsx": {
+    "summary": "Skeleton loading AccountLoading untuk tab akun (/akun): blok profil dan tiga kotak ringkasan berdenyut selama data dimuat, sementara layout akun tetap tampil."
+  },
+  "src/app/akun/page.tsx": {
+    "summary": "Halaman profil akun /akun: wajib login (redirect ke /masuk dengan tujuan kembali), memuat getSessionUser dan getAccountSummary lalu menampilkan inisial, nama, email, tanggal bergabung, tombol SignOutButton, serta tiga tautan ringkasan (kelas dimiliki, jumlah transaksi, pembayaran menunggu). Halaman dinamis per permintaan via connection().",
+    "sections": [
+      {
+        "symbol": "AccountPage",
+        "startLine": 17,
+        "endLine": 83,
+        "summary": "Komponen server halaman /akun: cek sesi, ambil ringkasan akun (notFound bila kosong), render kartu profil dan grid ringkasan menuju Kelas Saya dan riwayat transaksi."
+      },
+      {
+        "symbol": "SummaryLink",
+        "startLine": 85,
+        "endLine": 119,
+        "summary": "Kartu tautan ringkasan berisi ikon, angka, dan label; ikon disorot warna amber bila highlight aktif (misalnya ada pembayaran menunggu)."
+      }
+    ]
+  },
+  "src/app/akun/riwayat/loading.tsx": {
+    "summary": "Skeleton loading HistoryLoading untuk halaman riwayat transaksi /akun/riwayat: baris judul dan empat kartu placeholder berdenyut, tab akun tetap tampil."
+  },
+  "src/app/akun/riwayat/page.tsx": {
+    "summary": "Halaman riwayat transaksi /akun/riwayat (fitur PRD 10): wajib login, memuat semua pesanan pengguna lewat listHistory terurut terbaru, menghitung jumlah lunas dan total belanja (formatRupiah), lalu menampilkan daftar HistoryItemCard. Bila belum ada transaksi tampil empty state dengan tombol ke katalog."
+  },
+  "src/app/belajar/[slug]/loading.tsx": {
+    "summary": "Skeleton loading ClassroomLoading untuk ruang belajar /belajar/:slug: placeholder judul, progres, kartu lanjutkan, dan enam baris daftar pertemuan."
+  },
+  "src/app/belajar/[slug]/page.tsx": {
+    "summary": "Beranda ruang belajar /belajar/:slug (fitur PRD 12) untuk kelas yang dimiliki: memanggil getSessionUser dan getClassroom, menampilkan badge jenjang/mapel, ProgressBar, kartu 'lanjutkan/mulai belajar' atau 'ulangi dari awal' bila selesai, serta ClassroomLessonList. Pengguna yang belum login atau belum memiliki kelas melihat ClassroomLockedScreen; noindex dan dinamis via connection()."
+  },
+  "src/app/belajar/[slug]/[order]/loading.tsx": {
+    "summary": "Skeleton loading ClassroomLessonLoading untuk halaman materi /belajar/:slug/:order: placeholder judul, area video 16:9, dan beberapa baris teks."
+  },
+  "src/app/belajar/[slug]/[order]/page.tsx": {
+    "summary": "Halaman satu pertemuan di ruang belajar /belajar/:slug/:order: hanya untuk pemilik kelas (selain itu ClassroomLockedScreen), memuat getClassroom dan getClassroomLesson lalu menampilkan LessonPlayer untuk video dan/atau materi teks, tombol LessonDoneButton untuk menandai selesai, navigasi sebelumnya/berikutnya, dan daftar semua pertemuan yang bisa dilipat. Urutan tidak valid menghasilkan notFound.",
+    "sections": [
+      {
+        "symbol": "ClassroomLessonPage",
+        "startLine": 36,
+        "endLine": 166,
+        "summary": "Komponen server: validasi akses kepemilikan, ambil materi pertemuan beserta prev/next, render video/teks, tombol tandai selesai, navigasi, dan details berisi ClassroomLessonList dengan penanda pertemuan aktif."
+      },
+      {
+        "symbol": "LessonNavLink",
+        "startLine": 168,
+        "endLine": 199,
+        "summary": "Tautan tombol ke pertemuan sebelumnya atau berikutnya di ruang belajar, menampilkan label arah dan judul pertemuan dengan ikon chevron."
+      }
+    ]
+  },
+  "src/app/checkout/[slug]/bayar/loading.tsx": {
+    "summary": "Skeleton loading PaymentMethodLoading untuk langkah pilih metode pembayaran /checkout/:slug/bayar: placeholder langkah checkout, daftar metode, dan kartu ringkasan harga."
+  },
+  "src/app/checkout/[slug]/bayar/page.tsx": {
+    "summary": "Langkah checkout kedua /checkout/:slug/bayar (alur PRD langkah 6): wajib login, memuat kelas terbit lewat getPublishedCourseBySlug (notFound bila tidak ada), mengalihkan ke Kelas Saya bila ownsCourse sudah benar, lalu menampilkan CheckoutSteps dan PaymentMethodPicker berisi pilihan QRIS/VA/kartu dengan kutipan harga dari buildCheckoutQuote."
+  },
+  "src/app/checkout/[slug]/loading.tsx": {
+    "summary": "Skeleton loading CheckoutLoading untuk ringkasan pesanan /checkout/:slug: placeholder judul, item pesanan, dan kartu ringkasan harga di samping."
+  },
+  "src/app/checkout/[slug]/page.tsx": {
+    "summary": "Langkah checkout pertama /checkout/:slug (fitur PRD 6): wajib login dengan redirect kembali ke checkout, memuat kelas terbit dan mengalihkan ke Kelas Saya bila sudah dimiliki, lalu menampilkan CheckoutSteps, OrderItem, PriceSummary (sticky di desktop) dan MobileCheckoutBar berdasarkan buildCheckoutQuote."
+  },
+  "src/app/daftar/loading.tsx": {
+    "summary": "Skeleton loading SignUpLoading untuk halaman daftar /daftar: satu kartu placeholder selama halaman membaca target redirect."
+  },
+  "src/app/daftar/page.tsx": {
+    "summary": "Halaman pendaftaran akun /daftar (alur PRD langkah 4): membaca parameter ?redirect= yang dinormalkan safeRedirect (default Kelas Saya), langsung mengalihkan pengguna yang sudah login, dan menampilkan AuthShell dengan SignUpForm (nama, email, kata sandi) plus tautan ke /masuk. Deskripsi berubah bila pengguna sedang membeli kelas (redirect ke /kelas atau /checkout)."
+  },
+  "src/app/globals.css": {
+    "summary": "Stylesheet global Tailwind CSS v4: mengimpor tailwindcss, tw-animate-css, dan tema shadcn, mendefinisikan varian dark, memetakan token desain (warna, font Plus Jakarta Sans, radius) di @theme inline, serta nilai variabel warna OKLCH untuk mode terang (:root) dan gelap (.dark). Lapisan base menerapkan warna border/latar/teks default dan menghapus highlight tap di perangkat sentuh.",
+    "sections": [
+      {
+        "symbol": "@theme inline",
+        "startLine": 7,
+        "endLine": 50,
+        "summary": "Pemetaan variabel CSS ke token tema Tailwind: warna background/foreground/card/primary dsb., font sans/mono/heading, dan radius."
+      },
+      {
+        "symbol": ":root dan .dark",
+        "startLine": 51,
+        "endLine": 119,
+        "summary": "Nilai palet warna OKLCH untuk mode terang dan mode gelap yang dipakai komponen shadcn/ui."
+      },
+      {
+        "symbol": "@layer base",
+        "startLine": 120,
+        "endLine": 132,
+        "summary": "Gaya dasar global: border dan outline default, latar serta warna teks body, font sans pada html, dan penonaktifan tap highlight."
+      }
+    ]
+  },
+  "src/app/kelas/[slug]/loading.tsx": {
+    "summary": "Skeleton loading CourseDetailLoading untuk detail kelas /kelas/:slug: placeholder thumbnail, badge, judul, ringkasan, dan kartu pembelian di samping pada desktop."
+  },
+  "src/app/kelas/[slug]/not-found.tsx": {
+    "summary": "Halaman not-found khusus detail kelas (/kelas/:slug) CourseNotFound: muncul untuk slug tidak dikenal atau kelas yang ditarik dari katalog tanpa membocorkan judul draf, dengan tombol ke katalog dan ke Kelas Saya."
+  },
+  "src/app/kelas/[slug]/page.tsx": {
+    "summary": "Halaman detail kelas publik /kelas/:slug: dipra-render lewat generateStaticParams dari getPublishedCourses, metadata dinamis dari judul/deskripsi kelas, lalu menampilkan thumbnail, badge jenjang dan mapel, jumlah pertemuan, CourseOverview, LessonList dengan tautan pratinjau, PurchaseCard (sticky) dan MobileBuyBar. Kelas tidak terbit memicu notFound.",
+    "sections": [
+      {
+        "symbol": "generateStaticParams",
+        "startLine": 19,
+        "endLine": 24,
+        "summary": "Membuat daftar slug kelas terbit untuk pra-render; memakai slug placeholder bila katalog kosong karena Cache Components menolak daftar kosong."
+      },
+      {
+        "symbol": "generateMetadata",
+        "startLine": 26,
+        "endLine": 38,
+        "summary": "Membuat judul dan deskripsi SEO dari data kelas, atau judul 'Kelas tidak tersedia' bila kelas tidak ditemukan."
+      },
+      {
+        "symbol": "CourseDetailPage",
+        "startLine": 40,
+        "endLine": 99,
+        "summary": "Memuat kelas, daftar pertemuan (getLessonsForCourse) dan sesi pengguna secara paralel, lalu merender detail kelas dan kartu pembelian sesuai status login."
+      }
+    ]
+  },
+  "src/app/kelas/[slug]/pratinjau/loading.tsx": {
+    "summary": "Skeleton loading PreviewListLoading untuk daftar materi gratis /kelas/:slug/pratinjau: placeholder judul dan enam baris pertemuan."
+  },
+  "src/app/kelas/[slug]/pratinjau/page.tsx": {
+    "summary": "Halaman daftar materi gratis /kelas/:slug/pratinjau: dipra-render untuk semua kelas terbit, menampilkan jumlah materi pratinjau vs terkunci, daftar LessonCard yang menaut ke tiap pertemuan pratinjau, dan bagian ajakan membeli berisi PriceTag serta BuyButton. Kelas tidak ditemukan memicu notFound.",
+    "sections": [
+      {
+        "symbol": "generateStaticParams",
+        "startLine": 17,
+        "endLine": 21,
+        "summary": "Membuat parameter slug dari kelas terbit, dengan placeholder bila katalog kosong."
+      },
+      {
+        "symbol": "generateMetadata",
+        "startLine": 23,
+        "endLine": 33,
+        "summary": "Judul halaman 'Materi gratis' beserta judul kelas, atau judul tidak tersedia."
+      },
+      {
+        "symbol": "PreviewListPage",
+        "startLine": 35,
+        "endLine": 106,
+        "summary": "Memuat kelas, pertemuan dan sesi, menyaring pertemuan isPreview, lalu merender daftar pertemuan dan CTA pembelian."
+      }
+    ]
+  },
+  "src/app/kelas/[slug]/pratinjau/[order]/loading.tsx": {
+    "summary": "Skeleton loading PreviewLessonLoading untuk satu materi pratinjau /kelas/:slug/pratinjau/:order: placeholder judul, area video, dan teks."
+  },
+  "src/app/kelas/[slug]/pratinjau/[order]/page.tsx": {
+    "summary": "Halaman satu materi pratinjau gratis /kelas/:slug/pratinjau/:order: dipra-render dari getPreviewLessonParams, menampilkan LessonPlayer dan materi teks bila pertemuan bertanda pratinjau, atau pesan terkunci bila bukan, plus navigasi antar materi gratis dan CTA pembelian (PriceTag, BuyButton). Tidak butuh login.",
+    "sections": [
+      {
+        "symbol": "generateStaticParams",
+        "startLine": 21,
+        "endLine": 25,
+        "summary": "Mengambil pasangan slug dan urutan pertemuan pratinjau untuk pra-render, dengan placeholder bila kosong."
+      },
+      {
+        "symbol": "load",
+        "startLine": 27,
+        "endLine": 34,
+        "summary": "Helper memuat kelas terbit dan pertemuan sesuai urutan dari parameter URL; mengembalikan null bila tidak ditemukan."
+      },
+      {
+        "symbol": "generateMetadata",
+        "startLine": 36,
+        "endLine": 40,
+        "summary": "Judul halaman gabungan judul pertemuan dan judul kelas."
+      },
+      {
+        "symbol": "PreviewLessonPage",
+        "startLine": 42,
+        "endLine": 133,
+        "summary": "Merender materi pratinjau atau layar terkunci, menghitung materi gratis sebelumnya/berikutnya, dan bagian ajakan membeli kelas."
+      },
+      {
+        "symbol": "PreviewNavLink",
+        "startLine": 135,
+        "endLine": 158,
+        "summary": "Tombol tautan ke materi gratis sebelumnya atau berikutnya."
+      }
+    ]
+  },
+  "src/app/kelas-saya/loading.tsx": {
+    "summary": "Skeleton loading MyCoursesLoading untuk halaman Kelas Saya /kelas-saya: placeholder judul dan dua kartu kelas."
+  },
+  "src/app/kelas-saya/page.tsx": {
+    "summary": "Halaman Kelas Saya /kelas-saya (fitur PRD 11, alur langkah 8): wajib login, memuat kelas milik pengguna lewat getMyCourses (parameter ?baru= menandai kelas yang baru dibeli), menampilkan bagian 'Baru saja dibeli' lalu kelas dikelompokkan per jenjang dan mapel via groupByLevel dengan MyCourseCard, serta jumlah kelas selesai. Empty state mengarah ke katalog; dinamis via connection()."
+  },
+  "src/app/layout.tsx": {
+    "summary": "Root layout aplikasi BukaKelas: memuat font Plus Jakarta Sans via next/font, mengimpor globals.css, menetapkan metadata default situs (judul dan deskripsi katalog kelas SD/SMP/SMA), serta merender SiteHeader di atas seluruh halaman dengan html lang id."
+  },
+  "src/app/masuk/loading.tsx": {
+    "summary": "Skeleton loading SignInLoading untuk halaman masuk /masuk: satu kartu placeholder selama target redirect dibaca."
+  },
+  "src/app/masuk/page.tsx": {
+    "summary": "Halaman login /masuk: membaca ?redirect= yang diamankan safeRedirect (default Kelas Saya), langsung mengalihkan bila getSessionUser sudah ada, dan menampilkan AuthShell dengan SignInForm serta tautan ke halaman daftar yang membawa tujuan redirect yang sama."
+  },
+  "src/app/not-found.tsx": {
+    "summary": "Halaman 404 global NotFound: pesan 'Halaman tidak ditemukan' dengan tombol menuju katalog semua kelas."
+  },
+  "src/app/page.tsx": {
+    "summary": "Halaman beranda / katalog kelas (CatalogPage): memuat kelas terbit lewat getPublishedCourses, menampilkan hero singkat tentang harga jelas dan pembayaran QRIS/transfer/kartu, lalu CourseCatalog dengan filter berbasis URL di klien (fallback Suspense berupa CourseGrid penuh) atau CatalogEmptyState bila kosong."
+  },
+  "src/app/pembayaran/[orderId]/loading.tsx": {
+    "summary": "Skeleton loading PaymentLoading untuk instruksi pembayaran /pembayaran/:orderId: placeholder langkah, hitung mundur, instruksi, dan kartu detail pesanan."
+  },
+  "src/app/pembayaran/[orderId]/page.tsx": {
+    "summary": "Halaman instruksi pembayaran /pembayaran/:orderId (fitur PRD 7): wajib login, memuat pesanan milik pengguna via loadOrder (notFound bila bukan miliknya), mengalihkan ke halaman status bila sudah lunas, lalu menampilkan CheckoutSteps, PaymentInstructions dengan sisa waktu bayar, OrderDetailCard, dan tautan untuk mengganti metode pembayaran."
+  },
+  "src/app/pembayaran/[orderId]/status/loading.tsx": {
+    "summary": "Skeleton loading PaymentStatusLoading untuk status pembayaran /pembayaran/:orderId/status: placeholder judul, status, dan kartu detail pesanan."
+  },
+  "src/app/pembayaran/[orderId]/status/page.tsx": {
+    "summary": "Halaman status pembayaran /pembayaran/:orderId/status (fitur PRD 9): wajib login, memuat pesanan via loadOrder lalu merender PaymentStatusView yang menampilkan status menunggu, lunas, atau kedaluwarsa dan diperbarui tanpa reload, dengan OrderDetailCard di samping dan tautan kembali ke detail kelas."
+  },
+  "src/app/pembayaran/[orderId]/ulang/loading.tsx": {
+    "summary": "Skeleton loading RetryPaymentLoading untuk halaman bayar ulang /pembayaran/:orderId/ulang: placeholder judul, ringkasan pesanan lama, pemilih metode, dan kartu harga."
+  },
+  "src/app/pembayaran/[orderId]/ulang/page.tsx": {
+    "summary": "Halaman bayar ulang /pembayaran/:orderId/ulang (fitur PRD 9, alur langkah 10) untuk pesanan kedaluwarsa atau gagal: wajib login, memuat pesanan via findHistoryItem, mengalihkan pesanan pending ke instruksi dan yang lunas ke ruang belajar, menampilkan ringkasan pesanan lama (OrderStatusBadge, alasan, nominal), lalu PaymentMethodPicker dengan metode sebelumnya dan server action retryPayment untuk membuat pesanan baru. Bila kelas tidak lagi dijual atau sudah dimiliki tampil pemberitahuan.",
+    "sections": [
+      {
+        "symbol": "RetryPaymentPage",
+        "startLine": 44,
+        "endLine": 122,
+        "summary": "Komponen server: validasi sesi dan status pesanan, cek ketersediaan kelas (getPublishedCourseBySlug) dan kepemilikan (ownsCourse), lalu render ringkasan pesanan lama dan pemilih metode bayar ulang."
+      },
+      {
+        "symbol": "Notice",
+        "startLine": 124,
+        "endLine": 148,
+        "summary": "Kartu pemberitahuan dengan judul, teks, dan tombol aksi, dipakai saat kelas tidak tersedia atau sudah dimiliki."
+      }
+    ]
+  },
+  "src/components/account/account-tabs.tsx": {
+    "summary": "Client component AccountTabs: navigasi tab area akun (Profil di routes.account dan Riwayat transaksi di routes.accountHistory) yang menandai tab aktif lewat usePathname dan aria-current. Dipakai di layout halaman /akun."
+  },
+  "src/components/account/history-item-card.tsx": {
+    "summary": "Server component HistoryItemCard yang menampilkan satu pesanan di riwayat transaksi akun: badge status (OrderStatusBadge), jenjang/mapel, judul kelas, total Rupiah, metode bayar, waktu (zona Asia/Jakarta) dan nomor pesanan singkat, plus tombol langkah berikutnya. Menerima prop item bertipe HistoryItem dari lib/account/history.",
+    "sections": [
+      {
+        "symbol": "nextLink",
+        "startLine": 20,
+        "endLine": 50,
+        "summary": "Menentukan tautan aksi per status pesanan: pending ke halaman pembayaran (Lanjut bayar), paid ke ruang belajar kelas (Buka kelas), expired/failed ke routes.paymentRetry untuk membuat pesanan baru (Coba lagi)."
+      },
+      {
+        "symbol": "HistoryItemCard",
+        "startLine": 52,
+        "endLine": 97,
+        "summary": "Merender kartu artikel pesanan dengan teks waktu sesuai status (dibayar, batas bayar, atau tanggal pesan) dan tombol Link berlabel aksesibel menuju langkah berikutnya."
+      }
+    ]
+  },
+  "src/components/admin/admin-forbidden.tsx": {
+    "summary": "Komponen AdminForbidden: pesan 'Halaman ini khusus admin' untuk pengguna yang sudah login tetapi tidak berperan admin, dengan tombol kembali ke katalog dan tautan masuk dengan akun admin (routes.adminSignIn). Dipakai halaman-halaman /admin saat guard peran gagal."
+  },
+  "src/components/admin/admin-nav.tsx": {
+    "summary": "Client component AdminNav: menu panel admin berisi Ringkasan (/admin), Kelas & materi (routes.adminCourses), dan Transaksi (routes.adminTransactions). Tampil sebagai baris tab di layar kecil dan menu samping mulai breakpoint lg, menandai bagian aktif dengan aria-current."
+  },
+  "src/components/admin/course-form.tsx": {
+    "summary": "Client component CourseForm untuk menambah atau mengubah kelas di panel admin (fitur PRD 14): judul, slug otomatis dari judul, jenjang, mapel, harga, deskripsi, silabus per baris, URL sampul, dan centang tampil di katalog. Validasi di sisi klien dengan CourseFormSchema lalu menyimpan lewat saveCourse (POST /api/admin/courses atau PATCH /api/admin/courses/:id), menampilkan error per field, lalu kembali ke daftar kelas admin.",
+    "sections": [
+      {
+        "symbol": "CourseFormState / EMPTY_COURSE_FORM",
+        "startLine": 18,
+        "endLine": 58,
+        "summary": "Tipe state form kelas (semua nilai teks kecuali isPublished), urutan field untuk fokus error, nilai kosong default, dan kelas CSS kontrol input bersama."
+      },
+      {
+        "symbol": "CourseForm",
+        "startLine": 60,
+        "endLine": 266,
+        "summary": "Mengelola state nilai, slug yang mengikuti judul sampai diedit manual, validasi CourseFormSchema dengan syllabusFromLines, pemanggilan saveCourse dalam transition, pemetaan error server ke field, dan redirect ke routes.adminCourses setelah sukses; merender fieldset info kelas, isi halaman detail, toggle publikasi, dan tombol Batal/Simpan."
+      },
+      {
+        "symbol": "FieldShell / SelectField / TextareaField",
+        "startLine": 268,
+        "endLine": 360,
+        "summary": "Helper field berlabel dengan hint dan pesan error yang terhubung via aria-describedby: SelectField untuk pilihan LEVELS/SUBJECTS dan TextareaField untuk deskripsi dan silabus."
+      }
+    ]
+  },
+  "src/components/admin/lesson-manager.tsx": {
+    "summary": "Client component LessonManager untuk mengelola pertemuan (lesson) satu kelas di panel admin: tambah, ubah, hapus dengan konfirmasi, dan atur urutan naik/turun yang disimpan sekaligus. Memanggil lessons-client: saveLesson (POST /api/admin/courses/:id/lessons atau PATCH .../:lessonId), deleteLesson (DELETE .../:lessonId), dan reorderLessons (PUT .../lessons/order); membatasi jumlah pratinjau gratis sesuai MAX_PREVIEW_LESSONS.",
+    "sections": [
+      {
+        "symbol": "LessonManager",
+        "startLine": 28,
+        "endLine": 208,
+        "summary": "Menyimpan daftar lesson lokal dan urutan tersimpan; menampilkan banner 'Urutan berubah' dengan Simpan/Batalkan urutan, daftar bernomor dengan badge Video/Teks/Pratinjau gratis, tombol naik/turun/ubah/hapus, konfirmasi hapus inline, dan tombol Tambah pertemuan; pesan status diumumkan lewat aria-live."
+      },
+      {
+        "symbol": "LessonEditor",
+        "startLine": 210,
+        "endLine": 338,
+        "summary": "Form tambah/ubah satu pertemuan: judul, tautan video, materi teks, dan centang pratinjau gratis; validasi LessonFormSchema plus cek batas pratinjau di pertemuan lain, fokus ke field error pertama, lalu memanggil onSave yang mengembalikan pesan error atau null."
+      }
+    ]
+  },
+  "src/components/admin/publish-toggle.tsx": {
+    "summary": "Client component PublishToggle (props courseId, courseTitle, initial): saklar role=switch untuk menayangkan atau menyembunyikan kelas di katalog. Mengubah tampilan secara optimistis lalu memanggil setPublished dari courses-client (PUT /api/admin/courses/:id/publication) dan membalikkan status serta menampilkan alasan bila server menolak."
+  },
+  "src/components/auth/auth-shell.tsx": {
+    "summary": "Komponen AuthShell: kartu terpusat berisi judul, deskripsi, isi form, dan footer yang dipakai bersama oleh halaman daftar (/daftar) dan masuk (/masuk)."
+  },
+  "src/components/auth/form-field.tsx": {
+    "summary": "Client component field form yang aksesibel, dipakai di form auth dan form admin. Hint dan error terhubung ke input lewat aria-describedby dan aria-invalid.",
+    "sections": [
+      {
+        "symbol": "FormField",
+        "startLine": 15,
+        "endLine": 47,
+        "summary": "Input berlabel berbasis komponen Input UI dengan id dari useId, menampilkan hint bila tidak ada error dan pesan error berwarna destructive."
+      },
+      {
+        "symbol": "PasswordField",
+        "startLine": 49,
+        "endLine": 71,
+        "summary": "Varian FormField untuk kata sandi dengan tombol tampilkan/sembunyikan (ikon Eye/EyeOff, aria-pressed)."
+      }
+    ]
+  },
+  "src/components/auth/sign-in-form.tsx": {
+    "summary": "Client component SignInForm (props redirectTo, variant student/admin): form email dan kata sandi yang divalidasi SignInSchema lalu memanggil signIn dari lib/auth/sign-in (POST /api/auth/sign-in/email via Better Auth). Error kredensial memakai satu pesan umum, kata sandi dikosongkan saat gagal, varian admin hanya mengizinkan akun admin, dan setelah sukses router.push ke redirectTo lalu refresh."
+  },
+  "src/components/auth/sign-out-button.tsx": {
+    "summary": "Client component SignOutButton: tombol Keluar yang memanggil signOut dari lib/auth/sign-in (POST /api/auth/sign-out), lalu mengarahkan ke katalog dan me-refresh router; menampilkan pesan bila gagal keluar."
+  },
+  "src/components/auth/sign-up-form.tsx": {
+    "summary": "Client component SignUpForm (prop redirectTo): form daftar nama, email, dan kata sandi. Tiap field divalidasi saat blur dengan SignUpSchema dan lagi saat submit, lalu memanggil signUp dari lib/auth/auth-client (POST /api/auth/sign-up/email); error server dipetakan ke field atau pesan form, dan sukses diarahkan ke redirectTo."
+  },
+  "src/components/checkout/checkout-steps.tsx": {
+    "summary": "Komponen CheckoutSteps (prop current berbasis 0): indikator langkah pembelian Ringkasan, Pembayaran, Selesai dengan tanda centang untuk langkah selesai dan aria-current=step. Dipakai di halaman checkout dan PaymentStatusView."
+  },
+  "src/components/checkout/mock-payment-controls.tsx": {
+    "summary": "Client component MockPaymentControls (props orderId, onSettled): panel mode uji yang meniru kabar penyedia pembayaran selama pembayaran masih tiruan. Tombol 'Tandai sudah dibayar' dan 'Buat kedaluwarsa' memanggil server action simulatePayment dari lib/payments/actions lalu mengembalikan status pesanan ke onSettled. Dipakai di PaymentInstructions dan PaymentStatusView."
+  },
+  "src/components/checkout/order-detail-card.tsx": {
+    "summary": "Komponen OrderDetailCard (prop order bertipe Order): rincian pesanan berisi harga kelas, biaya metode pembayaran, total dalam Rupiah, dan nomor pesanan lengkap. Ditampilkan di samping setiap langkah pembayaran."
+  },
+  "src/components/checkout/order-summary.tsx": {
+    "summary": "Komponen ringkasan checkout langkah 1 (server component): item kelas yang dibeli, rincian harga dari quote server (CheckoutQuote), dan bar bawah untuk ponsel. Tombol lanjut menuju routes.checkoutPayment, berlabel 'Ikuti Kelas' bila total nol.",
+    "sections": [
+      {
+        "symbol": "OrderItem",
+        "startLine": 15,
+        "endLine": 64,
+        "summary": "Menampilkan thumbnail, jenjang, mapel, judul dan jumlah pertemuan kelas, serta email akun penerima akses dengan tautan 'Ganti akun' ke halaman masuk yang kembali ke checkout."
+      },
+      {
+        "symbol": "PriceSummary / Row",
+        "startLine": 66,
+        "endLine": 124,
+        "summary": "Rincian harga (harga kelas, biaya layanan, total dengan PriceTag) beserta tombol lanjut khusus desktop dan catatan keamanan pembayaran."
+      },
+      {
+        "symbol": "ContinueButton / MobileCheckoutBar",
+        "startLine": 126,
+        "endLine": 162,
+        "summary": "Tombol Link ke halaman pembayaran checkout dan bar tetap di bawah layar ponsel yang menampilkan total serta tombol tersebut."
+      }
+    ]
+  },
+  "src/components/checkout/payment-countdown.tsx": {
+    "summary": "Client module hitung mundur pembayaran: format sisa waktu, hook useRemaining yang memakai jam server untuk render pertama lalu jam browser, banner sisa waktu, dan pemberitahuan pesanan kedaluwarsa/gagal. Dipakai PaymentInstructions dan PaymentStatusView.",
+    "sections": [
+      {
+        "symbol": "formatRemaining / useRemaining",
+        "startLine": 20,
+        "endLine": 43,
+        "summary": "formatRemaining mengubah milidetik menjadi format jam:menit:detik; useRemaining menghitung sisa milidetik ke expiresAt dengan interval satu detik, dimulai dari renderedAt agar markup server dan klien cocok."
+      },
+      {
+        "symbol": "CountdownBanner",
+        "startLine": 45,
+        "endLine": 72,
+        "summary": "Banner amber berisi sisa waktu bayar dan batas waktu absolut dalam WIB; angka yang berubah tiap detik disembunyikan dari pembaca layar."
+      },
+      {
+        "symbol": "ExpiredNotice",
+        "startLine": 74,
+        "endLine": 110,
+        "summary": "Pemberitahuan pesanan kedaluwarsa atau ditolak penyedia (prop failed) dengan tombol 'Coba bayar lagi' ke routes.paymentRetry(orderId)."
+      }
+    ]
+  },
+  "src/components/checkout/payment-instructions.tsx": {
+    "summary": "Client component PaymentInstructions (props order, renderedAt) untuk checkout langkah 2b: menampilkan cara bayar sesuai jenis instruksi pesanan (virtual account, QRIS, atau kartu) beserta hitung mundur, dan berubah menjadi ExpiredNotice saat waktu habis atau status expired/failed. Menyertakan tautan cek status ke routes.paymentStatus dan MockPaymentControls yang lalu mengarahkan ke halaman status.",
+    "sections": [
+      {
+        "symbol": "PaymentInstructions",
+        "startLine": 20,
+        "endLine": 68,
+        "summary": "Komponen utama: scroll ke atas saat dibuka, menghitung sisa waktu dengan useRemaining, lalu memilih tampilan VirtualAccount, Qris, atau Card sesuai order.instructions.kind."
+      },
+      {
+        "symbol": "CopyButton / AmountRow / Steps",
+        "startLine": 70,
+        "endLine": 111,
+        "summary": "Tombol salin ke clipboard dengan umpan balik 'Tersalin', baris jumlah yang harus dibayar, dan daftar langkah bernomor."
+      },
+      {
+        "symbol": "VirtualAccount",
+        "startLine": 113,
+        "endLine": 171,
+        "summary": "Menampilkan nomor virtual account bank yang dikelompokkan per empat digit, tombol salin, jumlah bayar, dan panduan lewat m-banking serta ATM."
+      },
+      {
+        "symbol": "QrPattern / Qris",
+        "startLine": 173,
+        "endLine": 235,
+        "summary": "QrPattern menggambar pola SVG mirip QR dari string kode sebagai placeholder gambar QR penyedia; Qris menampilkannya bersama jumlah dan langkah bayar lewat e-wallet atau m-banking."
+      },
+      {
+        "symbol": "Card / CheckStatusLink",
+        "startLine": 237,
+        "endLine": 273,
+        "summary": "Card menjelaskan pembayaran kartu di halaman penyedia dengan tombol yang masih nonaktif; CheckStatusLink menautkan ke halaman status pembayaran yang memperbarui diri otomatis."
+      }
+    ]
+  },
+  "src/components/checkout/payment-method-picker.tsx": {
+    "summary": "Client component PaymentMethodPicker untuk checkout langkah 2: memilih metode bayar QRIS, virtual account bank, atau kartu dari PAYMENT_GROUPS/PAYMENT_METHODS, menghitung biaya metode (paymentFee) ke total, lalu submit ke server action lewat useActionState (default startPayment, atau retryPayment dengan retryOrderId) yang membuat pesanan dan redirect ke instruksi bayar. Props: quote, initialMethodId, action, retryOrderId.",
+    "sections": [
+      {
+        "symbol": "PaymentMethodPicker",
+        "startLine": 27,
+        "endLine": 176,
+        "summary": "Form berisi hidden slug dan orderId, fieldset radio per grup metode dengan keterangan biaya, ringkasan pembayaran yang lengket di desktop dengan pesan error action, dan bar total tetap di bawah untuk ponsel."
+      },
+      {
+        "symbol": "PayButton",
+        "startLine": 178,
+        "endLine": 204,
+        "summary": "Tombol submit yang nonaktif sebelum metode dipilih atau saat pesanan sedang dibuat, berlabel 'Bayar' dengan total Rupiah."
+      }
+    ]
+  },
+  "src/components/checkout/payment-status-view.tsx": {
+    "summary": "Client component PaymentStatusView (props order, renderedAt, aside) untuk halaman status pembayaran (fitur PRD 9): memantau satu pesanan sampai paid, expired, atau failed dengan polling server action checkOrderStatus tiap 5 detik saat tab terlihat dan segera saat pengguna kembali ke tab. Menampilkan langkah checkout, judul status, hitung mundur, dan tombol periksa manual.",
+    "sections": [
+      {
+        "symbol": "PaymentStatusView",
+        "startLine": 36,
+        "endLine": 165,
+        "summary": "Mengelola status, menganggap pending yang lewat batas waktu sebagai expired, menjalankan polling dan listener visibilitychange, mengumumkan hasil lewat role=status, lalu merender PaidNotice, ExpiredNotice, atau panel menunggu pembayaran dengan MockPaymentControls."
+      },
+      {
+        "symbol": "PaidNotice",
+        "startLine": 167,
+        "endLine": 204,
+        "summary": "Pemberitahuan pembayaran berhasil dengan tautan ke Kelas Saya (routes.myCoursesAfterPurchase) dan ke halaman detail kelas."
+      }
+    ]
+  },
+  "src/components/course/active-filters.tsx": {
+    "summary": "Client component ActiveFilters (props filters, shown, total, onRemove, onReset): menampilkan jumlah kelas yang tampil dari total (aria-live) dan chip filter aktif (kata kunci, jenjang, mapel) yang bisa dihapus satu per satu, plus tombol 'Reset semua' bila lebih dari satu filter aktif. Dipakai oleh CourseCatalog."
+  },
+  "src/components/course/buy-button-label.tsx": {
+    "summary": "Client component BuyButtonLabel: memakai useLinkStatus dari next/link untuk menampilkan spinner 'Memproses…' di dalam tautan beli saat navigasi tertunda, agar pengguna di koneksi lambat tidak mengetuk berulang. Dipakai oleh BuyButton di purchase-card."
+  },
+  "src/components/course/catalog-empty-state.tsx": {
+    "summary": "Komponen CatalogEmptyState: keadaan kosong katalog ketika belum ada kelas yang dipublikasikan, berisi pesan bahwa kelas SD, SMP, dan SMA sedang disiapkan."
+  },
+  "src/components/course/catalog-filters.tsx": {
+    "summary": "Client component CatalogFilterPanel (props filters, counts bertipe FacetCounts, subjects, onLevelChange, onSubjectChange): baris chip filter Jenjang (LEVELS) dan Mapel dengan jumlah kelas per facet; mengetuk chip aktif lagi akan menghapus filter. Dipakai oleh CourseCatalog.",
+    "sections": [
+      {
+        "symbol": "CatalogFilterPanel",
+        "startLine": 15,
+        "endLine": 68,
+        "summary": "Merender dua FilterRow: chip 'Semua' plus satu chip per jenjang, dan chip 'Semua' plus satu chip per mapel yang tersedia, masing-masing dengan hitungan dari counts."
+      },
+      {
+        "symbol": "FilterRow / Chip",
+        "startLine": 70,
+        "endLine": 126,
+        "summary": "FilterRow adalah grup berlabel yang bisa digulir menyamping di ponsel; Chip adalah tombol toggle aria-pressed dengan angka jumlah dan gaya redup bila hitungannya nol."
+      }
+    ]
+  },
+  "src/components/course/catalog-search.tsx": {
+    "summary": "Client component CatalogSearch (props value dari URL, onSearch): kotak pencarian judul kelas role=search dengan debounce 300 ms, tombol hapus pencarian, submit langsung saat Enter, dan sinkronisasi ulang draft ketika query di URL berubah dari luar. Dipakai oleh CourseCatalog."
+  },
+  "src/components/course/course-card.tsx": {
+    "summary": "Komponen CourseCard dan tipe CourseCardData: kartu kelas di katalog yang menautkan ke routes.course(slug), menampilkan thumbnail, badge jenjang dan mapel, judul, jumlah pertemuan, dan harga (PriceTag). Berbentuk baris ringkas di ponsel dan kartu vertikal mulai sm."
+  },
+  "src/components/course/course-catalog.tsx": {
+    "summary": "Client component CourseCatalog (prop courses): katalog kelas di beranda yang membaca filter dari search params (parseCatalogFilters), menyaring kelas dengan filterCourses, menghitung facetCounts, dan menulis perubahan filter kembali ke URL lewat router.replace tanpa scroll. Menyusun CatalogSearch, CatalogFilterPanel, ActiveFilters, dan CourseGrid, serta keadaan 'tidak ada hasil' dengan tombol Hapus filter."
+  },
+  "src/components/course/course-grid.tsx": {
+    "summary": "Komponen CourseGrid (prop courses): grid responsif satu sampai tiga kolom yang merender CourseCard untuk setiap kelas. Dipakai oleh CourseCatalog."
+  },
+  "src/components/course/course-overview.tsx": {
+    "summary": "Komponen CourseOverview (prop course berisi description dan syllabus) di halaman detail kelas: bagian 'Tentang kelas ini' yang memecah deskripsi per paragraf kosong dan bagian 'Yang akan dipelajari' dari syllabusTopics, dengan teks pengganti bila keduanya belum diisi."
+  },
+  "src/components/course/course-thumbnail.tsx": {
+    "summary": "Komponen CourseThumbnail (props course, className): menampilkan gambar sampul thumbnailUrl bila ada, atau kotak berwarna dengan ikon lucide sesuai mapel (Matematika, IPA, Fisika, Kimia, Biologi, Bahasa Indonesia, Bahasa Inggris) dari peta SUBJECT_STYLE. Dipakai di kartu kelas, ringkasan checkout, dan kartu pembelian."
+  },
+  "src/components/course/lesson-card.tsx": {
+    "summary": "Komponen baris pertemuan dan tipe UnlockContext: pertemuan pratinjau gratis menjadi tautan, sedangkan pertemuan terkunci menampilkan label 'Terkunci' dan, bila diberi konteks unlock, membuka LockedLessonDialog. Juga mengekspor LessonNumber dan LessonTitle yang dipakai LessonList.",
+    "sections": [
+      {
+        "symbol": "LessonCard",
+        "startLine": 9,
+        "endLine": 59,
+        "summary": "Menentukan tampilan satu pertemuan: Link ke href untuk pratinjau, baris span yang dibungkus LockedLessonDialog untuk pertemuan terkunci dengan konteks unlock, atau baris biasa."
+      },
+      {
+        "symbol": "LessonNumber / LessonTitle / AccessLabel",
+        "startLine": 61,
+        "endLine": 115,
+        "summary": "Nomor urut berbentuk lingkaran, judul dengan keterangan jenis materi (video + materi atau materi teks), dan label akses Gratis atau Terkunci."
+      }
+    ]
+  },
+  "src/components/course/lesson-list.tsx": {
+    "summary": "Komponen LessonList (props lessons, previewHref, unlock) di halaman detail kelas: daftar pertemuan dengan jumlah total dan jumlah pratinjau gratis, tautan ke halaman materi gratis, dan keadaan kosong. Pertemuan pratinjau bisa dibuka inline, yang terkunci dirender lewat LessonCard dengan dialog beli.",
+    "sections": [
+      {
+        "symbol": "LessonList",
+        "startLine": 13,
+        "endLine": 68,
+        "summary": "Menghitung jumlah pratinjau, menambahkan hasPreviews ke konteks unlock, lalu merender daftar bernomor pertemuan."
+      },
+      {
+        "symbol": "PreviewLesson",
+        "startLine": 70,
+        "endLine": 96,
+        "summary": "Pertemuan pratinjau dalam elemen details yang bisa dibuka, menampilkan placeholder video dan isi materi teks."
+      }
+    ]
+  },
+  "src/components/course/lesson-player.tsx": {
+    "summary": "Komponen LessonPlayer (prop lesson dengan title dan videoUrl): memutar video http(s) dengan elemen video bawaan tanpa tombol unduh, atau menampilkan placeholder untuk sumber tiruan (mock://) sampai penyimpanan video tersedia; tidak merender apa pun bila tidak ada video."
+  },
+  "src/components/course/locked-lesson-dialog.tsx": {
+    "summary": "Client component LockedLessonDialog (props lesson, course, signedIn, hasPreviews, children): membungkus baris pertemuan terkunci sebagai pemicu Dialog yang menjelaskan bahwa materi terbuka setelah membeli kelas, menampilkan harga, BuyButton, dan tautan 'Coba materi gratis dulu' ke routes.preview bila ada pratinjau."
+  },
+  "src/components/course/price-tag.tsx": {
+    "summary": "Komponen PriceTag (props amount, className): menampilkan harga dalam format Rupiah via formatRupiah, atau teks 'Gratis' bila harga nol. Dipakai di kartu kelas, checkout, dan kartu pembelian."
+  },
+  "src/components/course/purchase-card.tsx": {
+    "summary": "Komponen pembelian di halaman detail kelas: kartu harga dengan daftar keuntungan, tombol beli, dan bar beli tetap di ponsel. Tujuan tombol bergantung pada signedIn: ke checkout (routes.checkout) bila sudah masuk, atau daftar dulu lalu kembali ke kelas (alur PRD langkah 4).",
+    "sections": [
+      {
+        "symbol": "PurchaseCard",
+        "startLine": 13,
+        "endLine": 69,
+        "summary": "Kartu berisi thumbnail (desktop), harga, catatan biaya metode bayar, BuyButton, tautan Masuk untuk pengguna belum login, serta daftar jumlah pertemuan dan keuntungan PERKS."
+      },
+      {
+        "symbol": "BuyButton",
+        "startLine": 71,
+        "endLine": 90,
+        "summary": "Link tombol 'Beli Kelas' atau 'Ikuti Kelas' (bila gratis) dengan BuyButtonLabel untuk status memproses; juga dipakai LockedLessonDialog."
+      },
+      {
+        "symbol": "MobileBuyBar",
+        "startLine": 92,
+        "endLine": 109,
+        "summary": "Bar tetap di bawah layar ponsel berisi harga kelas dan BuyButton agar tetap terjangkau saat membaca halaman."
+      }
+    ]
+  },
+  "src/components/learning/classroom-lesson-list.tsx": {
+    "summary": "Komponen ClassroomLessonList (props slug, lessons bertipe ClassroomLesson, nextOrder, currentOrder, className) di ruang belajar kelas yang dimiliki: daftar semua pertemuan berurutan yang menautkan ke routes.learnLesson, dengan status selesai (centang hijau), berikutnya, atau sedang dibuka (aria-current).",
+    "sections": [
+      {
+        "symbol": "ClassroomLessonList",
+        "startLine": 8,
+        "endLine": 45,
+        "summary": "Merender daftar bernomor dan menandai pertemuan berikutnya serta yang sedang dibuka berdasarkan orderIndex."
+      },
+      {
+        "symbol": "LessonRow",
+        "startLine": 47,
+        "endLine": 110,
+        "summary": "Satu baris Link pertemuan dengan lingkaran nomor atau centang, judul, jenis Video atau Bacaan, dan label Selesai, Sedang dibuka, atau Berikutnya."
+      }
+    ]
+  },
+  "src/components/learning/classroom-locked.tsx": {
+    "summary": "Tampilan ruang belajar terkunci untuk pengunjung tanpa akses ke kelas: menjelaskan bahwa ruang belajar khusus pemilik kelas tanpa memperlihatkan materi berbayar, dan menawarkan beli kelas, masuk bila sudah membeli, atau mencoba materi gratis.",
+    "sections": [
+      {
+        "symbol": "ClassroomLocked",
+        "startLine": 12,
+        "endLine": 86,
+        "summary": "Server component dengan props course, signedIn, hasPreviews, returnTo: tautan kembali ke detail kelas, pesan sesuai status login, BuyButton, tautan masuk ke routes.signInThen(returnTo), tautan pratinjau, dan harga sekali bayar."
+      },
+      {
+        "symbol": "ClassroomLockedScreen",
+        "startLine": 88,
+        "endLine": 108,
+        "summary": "Async server component yang memuat kelas publik lewat getLockedClassroom(slug), memanggil notFound bila kelas tidak dijual, lalu merender ClassroomLocked."
+      }
+    ]
+  },
+  "src/components/learning/lesson-done-button.tsx": {
+    "summary": "Client component LessonDoneButton (props slug, order, initialDone) di halaman pertemuan: tombol 'Tandai selesai' dan tautan 'Batalkan' yang menyimpan status selesai lewat saveLessonDone dari lib/learning/progress-client (PUT /api/kelas-saya/:slug/progres/:order), lalu me-refresh router agar daftar dan hitungan progres ikut berubah; menampilkan pesan error bila gagal."
+  },
+  "src/components/learning/my-course-card.tsx": {
+    "summary": "Komponen MyCourseCard (props item bertipe MyCourse, grouped) di halaman Kelas Saya: menampilkan satu kelas milik pengguna dengan thumbnail, badge Selesai/Baru dibeli dan jenjang/mapel, ProgressBar pertemuan selesai, pertemuan berikutnya, tanggal beli (zona Asia/Jakarta), dan tombol Mulai/Lanjut belajar atau Ulangi materi ke routes.learn(slug)."
+  },
+  "src/components/learning/progress-bar.tsx": {
+    "summary": "Komponen ProgressBar (props label, completed, total, className): bilah progres role=progressbar yang menampilkan jumlah pertemuan selesai dari total beserta persentase, berwarna hijau saat kelas tuntas. Dipakai di MyCourseCard dan halaman ruang belajar."
+  },
+  "src/components/order-status-badge.tsx": {
+    "summary": "Komponen OrderStatusBadge (prop status bertipe HistoryStatus): badge status pesanan (paid, pending, expired, failed) dengan label dari STATUS_LABEL dan varian warna yang sama untuk pembeli dan admin. Dipakai di riwayat transaksi akun dan halaman transaksi admin."
+  },
+  "src/components/site-header.tsx": {
+    "summary": "Server component SiteHeader: header lengket situs dengan logo BukaKelas yang menautkan ke katalog, dan navigasi akun yang bergantung sesi dibungkus Suspense agar shell tetap statis.",
+    "sections": [
+      {
+        "symbol": "SiteHeader",
+        "startLine": 10,
+        "endLine": 27,
+        "summary": "Merender kerangka header dan logo, lalu HeaderNav di dalam Suspense dengan placeholder."
+      },
+      {
+        "symbol": "HeaderNav",
+        "startLine": 29,
+        "endLine": 79,
+        "summary": "Async component yang memanggil connection() dan getSessionUser: tanpa sesi menampilkan tautan Masuk dan Daftar; dengan sesi menampilkan Kelas Saya, Admin (hanya peran admin), dan Akun."
+      }
+    ]
+  },
+  "src/components/ui/badge.tsx": {
+    "summary": "Komponen UI Badge dan badgeVariants (gaya shadcn berbasis Base UI useRender dan class-variance-authority) dengan varian default, secondary, destructive, success, outline, ghost, dan link. Dipakai untuk label jenjang, mapel, status pesanan, dan pratinjau."
+  },
+  "src/components/ui/button.tsx": {
+    "summary": "Komponen UI Button di atas primitif Base UI Button dan fungsi buttonVariants (class-variance-authority) dengan varian default, outline, secondary, ghost, destructive, link serta ukuran xs sampai icon-lg. buttonVariants juga dipakai untuk menata Link Next.js sebagai tombol, dengan penggabungan kelas agar kelas yang ditimpa terbuang."
+  },
+  "src/components/ui/card.tsx": {
+    "summary": "Komponen UI Card bergaya shadcn beserta CardHeader, CardTitle, CardDescription, CardAction, CardContent, dan CardFooter, dengan ukuran default atau sm lewat variabel spacing kartu."
+  },
+  "src/components/ui/dialog.tsx": {
+    "summary": "Client component UI Dialog bergaya shadcn yang membungkus primitif Base UI Dialog: Dialog, DialogTrigger, DialogPortal, DialogClose, DialogOverlay, DialogContent (dengan tombol tutup opsional berlabel 'Tutup'), DialogHeader, DialogFooter, DialogTitle, dan DialogDescription. Dipakai LockedLessonDialog."
+  },
+  "src/components/ui/input.tsx": {
+    "summary": "Komponen UI Input bergaya shadcn di atas primitif Base UI Input, dengan gaya fokus, nonaktif, dan aria-invalid. Dipakai oleh FormField dan CatalogSearch."
+  },
+  ".bikinpakeaiignore": {
+    "summary": "Daftar pola tambahan (sintaks .gitignore) untuk path yang dikecualikan dari sinkronisasi BikinPakeAI; saat ini hanya berisi komentar contoh, karena secret, node_modules, build output, dan file .env selalu diblokir oleh CLI."
+  },
+  ".claude/skills/bikinpakeai/SKILL.md": {
+    "summary": "Skill agen AI 'bikinpakeai' untuk Claude Code: instruksi menghubungkan, mengindeks, dan menyinkronkan repo dengan BikinPakeAI lewat CLI (doctor, connect, sync --plan, summaries.json, sync, status) serta alur mengerjakan task (task next/start/complete/fail) dan menarik desain. Dokumen data instruksi agen, bukan kode aplikasi."
+  },
+  ".gitignore": {
+    "summary": "Aturan gitignore proyek Next.js: mengabaikan node_modules, .next/out/build, log debug, file .env* (kecuali .env.example), .vercel, tsbuildinfo, next-env.d.ts, folder data lokal, dan file konfigurasi lokal .neon."
+  },
+  "AGENTS.md": {
+    "summary": "Instruksi untuk agen AI coding: peringatan bahwa versi Next.js ini berbeda (baca docs di node_modules/next/dist/docs), pengingat upgrade, dan salinan panduan BikinPakeAI (sync codebase, format summaries.json, aturan keras, loop task next, desain). Data instruksi agen, bukan kode runtime."
+  },
+  "components.json": {
+    "summary": "Konfigurasi shadcn/ui: style base-nova, RSC dan TSX aktif, Tailwind dengan CSS variables di src/app/globals.css, base color neutral, ikon lucide, serta alias @/components, @/components/ui, @/lib, @/lib/utils, dan @/hooks."
+  },
+  "drizzle/0000_init_postgres.sql": {
+    "summary": "Migrasi awal Postgres: membuat tabel courses (slug unik, cek level SD/SMP/SMA dan harga >= 0), lessons (order_index unik per kursus), orders (status pending/paid/expired/failed, total = amount + fee, paid_at konsisten dengan status), payments (method qris/va/card, instructions jsonb), dan enrollments, beserta foreign key dan indeks katalog, pesanan, serta unik provider_ref."
+  },
+  "drizzle/0001_lesson_progress.sql": {
+    "summary": "Migrasi 0001: membuat tabel lesson_progress (enrollment_id, lesson_id, completed_at) dengan foreign key cascade ke enrollments dan lessons, indeks unik per pasangan enrollment-lesson, dan indeks lesson_id."
+  },
+  "drizzle/0002_auth_users.sql": {
+    "summary": "Migrasi 0002 untuk Better Auth: membuat tabel users (email unik, role student/admin), sessions (token unik), accounts (provider_id + account_id unik, hash password kredensial), dan verifications. Mengisi baris users untuk user_id lama di orders/enrollments (akun demo dan placeholder tak bisa login), lalu menambahkan foreign key orders.user_id dan enrollments.user_id ke users."
+  },
+  "drizzle/0003_admin_course_updated.sql": {
+    "summary": "Migrasi 0003: menambahkan kolom courses.updated_at (diisi dari created_at untuk data lama) untuk jejak perubahan dari panel admin, dan indeks orders_created_idx pada orders.created_at untuk daftar transaksi admin."
+  },
+  "drizzle/meta/0000_snapshot.json": {
+    "summary": "Snapshot skema Drizzle (dialek postgresql, versi 7) yang dihasilkan drizzle-kit setelah migrasi 0000_init_postgres: tabel courses, lessons, orders, payments, enrollments beserta kolom, indeks, constraint, dan foreign key."
+  },
+  "drizzle/meta/0001_snapshot.json": {
+    "summary": "Snapshot skema Drizzle hasil drizzle-kit setelah migrasi 0001_lesson_progress: skema awal ditambah tabel lesson_progress beserta foreign key dan indeksnya."
+  },
+  "drizzle/meta/0002_snapshot.json": {
+    "summary": "Snapshot skema Drizzle hasil drizzle-kit setelah migrasi 0002_auth_users: menambahkan tabel users, sessions, accounts, verifications untuk Better Auth dan foreign key user_id pada orders serta enrollments."
+  },
+  "drizzle/meta/0003_snapshot.json": {
+    "summary": "Snapshot skema Drizzle terbaru hasil drizzle-kit setelah migrasi 0003_admin_course_updated: seluruh tabel aplikasi (accounts, courses, enrollments, lesson_progress, lessons, orders, payments, sessions, users, verifications) termasuk kolom courses.updated_at dan indeks orders_created_idx."
+  },
+  "drizzle/meta/_journal.json": {
+    "summary": "Jurnal migrasi drizzle-kit (dialek postgresql): urutan empat migrasi 0000_init_postgres, 0001_lesson_progress, 0002_auth_users, dan 0003_admin_course_updated beserta timestamp pembuatannya."
+  },
+  "drizzle.config.ts": {
+    "summary": "Konfigurasi drizzle-kit: memuat env seperti Next.js lewat loadEnvConfig, memakai koneksi langsung (unpooled) bila ada untuk migrasi, skema dari src/db/schema.ts, dan output migrasi ke folder drizzle dengan dialek postgresql."
+  },
+  "eslint.config.mjs": {
+    "summary": "Konfigurasi ESLint flat config: menggabungkan preset eslint-config-next core-web-vitals dan typescript, serta mengabaikan .next, out, build, dan next-env.d.ts."
+  },
+  "neon.ts": {
+    "summary": "Konfigurasi project Neon (@neon/config): layanan auth Neon dimatikan, branch default tanpa override, dan branch non-default baru otomatis kedaluwarsa setelah 7 hari."
+  },
+  "next.config.ts": {
+    "summary": "Konfigurasi Next.js: mengaktifkan cacheComponents (dipakai 'use cache' di query katalog) dan partialPrefetching, serta aturan Turbopack yang memproses file CSS dengan loader @tailwindcss/turbopack."
+  },
+  "package-lock.json": {
+    "summary": "Lockfile npm (lockfileVersion 3) untuk paket buka-kelas yang mengunci versi semua dependensi: Next.js 16, React 19, better-auth, drizzle-orm/drizzle-kit, pg, zod, shadcn, Tailwind 4, dan dependensi transitifnya."
+  },
+  "package.json": {
+    "summary": "Manifest paket buka-kelas. Script npm: dev, build, start, lint, db:generate, db:migrate, db:studio (drizzle-kit), dan db:seed (tsx scripts/seed.ts). Dependensi utama: next 16.5, react 19, better-auth, drizzle-orm + pg, @neon/config, @vercel/functions, zod, shadcn/base-ui, lucide-react, Tailwind 4."
+  },
+  "README.md": {
+    "summary": "README BukaKelas: deskripsi katalog kursus online SD/SMP/SMA (Next.js App Router, Tailwind + shadcn/ui, Neon Postgres via Drizzle), langkah menjalankan (npm install, neon env pull, db:migrate, db:seed, dev), dan catatan database (skema, migrasi, koneksi pooled untuk aplikasi vs direct untuk migrasi)."
+  },
+  "scripts/seed-transactions.ts": {
+    "summary": "Seeder contoh transaksi untuk panel admin: memasukkan enam pembeli contoh tanpa login ke tabel users, pesanan contoh di orders dan payments (provider mock) dengan semua status dan berbagai metode yang tersebar beberapa hari ke belakang, riwayat pembelian akun siswa demo, serta enrollments untuk pesanan lunas. Aman diulang karena id pesanan tetap.",
+    "sections": [
+      {
+        "symbol": "BUYERS/SAMPLE_ORDERS",
+        "startLine": 29,
+        "endLine": 65,
+        "summary": "Data contoh pembeli dan daftar pesanan (nomor, pembeli, slug kursus, metode, umur pesanan, status, jeda bayar) termasuk pesanan milik siswa demo; helper orderId membuat UUID tetap per nomor."
+      },
+      {
+        "symbol": "seedSampleTransactions",
+        "startLine": 67,
+        "endLine": 125,
+        "summary": "Menyisipkan pembeli, menghitung fee lewat paymentFee dan batas waktu dari PAYMENT_WINDOW_MINUTES, memasukkan orders dan payments yang belum ada, lalu membuat atau menautkan enrollments untuk pesanan berstatus paid."
+      }
+    ]
+  },
+  "scripts/seed.ts": {
+    "summary": "Skrip npm run db:seed: upsert kursus contoh dari MOCK_COURSES (berdasarkan slug) dan pertemuan dari MOCK_LESSONS (berdasarkan kursus+urutan) ke tabel courses dan lessons, menghapus pertemuan berlebih, membuat akun demo siswa dan admin (users + accounts kredensial dengan hash Better Auth), enrollments dan lesson_progress demo, memanggil seedSampleTransactions, lalu memverifikasi hasil. Kredensial demo hanya untuk database lokal/preview.",
+    "sections": [
+      {
+        "symbol": "main",
+        "startLine": 51,
+        "endLine": 117,
+        "summary": "Upsert courses dan lessons, peta slug ke id nyata, hapus lesson dengan order di atas jumlah contoh, lalu jalankan seed akun/enrollment demo, transaksi contoh, dan verifikasi."
+      },
+      {
+        "symbol": "seedDemoUsers",
+        "startLine": 125,
+        "endLine": 162,
+        "summary": "Mendefinisikan akun demo siswa (u-demo) dan admin, menyisipkan ke users, dan membuat baris accounts provider credential berisi hash password."
+      },
+      {
+        "symbol": "seedDemoEnrollments",
+        "startLine": 164,
+        "endLine": 211,
+        "summary": "Memberi siswa demo tiga kursus (berjalan, selesai, belum mulai) di enrollments dan menandai pertemuan selesai di lesson_progress dengan completed_at satu hari per pertemuan."
+      },
+      {
+        "symbol": "verify",
+        "startLine": 213,
+        "endLine": 263,
+        "summary": "Memeriksa tiap kursus contoh yang terbit: punya pertemuan, urutan tanpa celah, ada pratinjau gratis, dan materi pratinjau minimal 300 karakter; melempar error bila ada masalah."
+      }
+    ]
+  },
+  "src/db/index.ts": {
+    "summary": "Modul server-only yang membuat koneksi Drizzle ke Neon Postgres lewat pg Pool dengan DATABASE_URL (pooled), memanggil attachDatabasePool dari @vercel/functions, dan mengekspor db dengan seluruh skema; melempar error bila DATABASE_URL belum diatur."
+  },
+  "src/db/schema.ts": {
+    "summary": "Skema Drizzle ORM seluruh aplikasi: tabel courses, lessons, users, sessions, accounts, verifications (format Better Auth), orders, payments, enrollments, dan lesson_progress beserta indeks, check constraint, relasi, serta tipe Row/NewRow dan konstanta USER_ROLES, ORDER_STATUSES, PAYMENT_GROUPS.",
+    "sections": [
+      {
+        "symbol": "courses/lessons",
+        "startLine": 17,
+        "endLine": 91,
+        "summary": "Tabel courses (slug unik, level, harga Rupiah, is_published, updated_at, indeks katalog) dan lessons (order_index unik per kursus, video/konten, is_preview) beserta relasi dan tipe CourseRow/LessonRow."
+      },
+      {
+        "symbol": "users/sessions/accounts/verifications",
+        "startLine": 93,
+        "endLine": 221,
+        "summary": "Tabel autentikasi bentuk Better Auth: users dengan role student/admin, sessions bertoken unik, accounts dengan hash password provider credential, verifications untuk token sekali pakai, serta relasinya."
+      },
+      {
+        "symbol": "orders/payments",
+        "startLine": 223,
+        "endLine": 333,
+        "summary": "Tabel orders (snapshot amount, fee, total, status, expires_at, paid_at, indeks untuk riwayat dan admin) dan payments (provider, provider_ref unik, method, channel, instructions jsonb)."
+      },
+      {
+        "symbol": "enrollments/lessonProgress",
+        "startLine": 335,
+        "endLine": 441,
+        "summary": "Tabel enrollments (akses unik per user-kursus, order_id null untuk akses dari admin) dan lesson_progress (penanda pertemuan selesai per enrollment), plus relasi orders, payments, enrollments, lessonProgress."
+      }
+    ]
+  },
+  "src/lib/account/history-repository.ts": {
+    "summary": "Repository server-only riwayat pembelian (fitur PRD 10): membaca orders join courses milik user, menambahkan metode dari payment terbaru, dan menampilkan pesanan pending yang lewat batas sebagai expired. Dipakai GET /api/orders dan halaman /akun/riwayat.",
+    "sections": [
+      {
+        "symbol": "listHistory",
+        "startLine": 37,
+        "endLine": 50,
+        "summary": "Daftar HistoryItem semua pesanan user, terbaru dulu."
+      },
+      {
+        "symbol": "findHistoryItem",
+        "startLine": 52,
+        "endLine": 66,
+        "summary": "Satu pesanan milik user berdasarkan orderId (validasi format UUID), atau null bila bukan miliknya."
+      },
+      {
+        "symbol": "withMethods",
+        "startLine": 68,
+        "endLine": 101,
+        "summary": "Mengambil channel payment terbaru per pesanan dari tabel payments, memetakan ke label metode, dan menghitung status efektif (pending lewat batas menjadi expired)."
+      }
+    ]
+  },
+  "src/lib/account/history.ts": {
+    "summary": "Tipe bersama riwayat pembelian: HistoryStatus (pending/paid/expired/failed), HistoryItem (pesanan, kursus, metode, total, timestamp ISO) seperti dikembalikan GET /api/orders, dan STATUS_LABEL berbahasa Indonesia untuk tiap status."
+  },
+  "src/lib/account/summary.ts": {
+    "summary": "Modul server-only getAccountSummary untuk tab profil /akun: menghitung paralel tanggal bergabung dari users, jumlah kursus yang bisa dibuka (enrollments dengan aturan grantsAccess), total transaksi, dan pembayaran pending yang masih berlaku dari orders; null bila user tidak ada."
+  },
+  "src/lib/admin/course-errors.ts": {
+    "summary": "Peta COURSE_ERRORS untuk API kursus admin (not_found 404, slug_taken 409, no_lessons 409, has_orders 409) berisi status HTTP, pesan Indonesia, dan field form terkait, serta courseErrorResponse yang mengubah alasan menjadi Response JSON no-store."
+  },
+  "src/lib/admin/course-schema.ts": {
+    "summary": "Validasi zod form kursus admin: CourseFormSchema (judul, slug, jenjang, mapel, harga maks 10 juta, deskripsi, silabus, thumbnail https, isPublished), CoursePatchSchema untuk PATCH /api/admin/courses/:id, serta helper slugify dan syllabusFromLines.",
+    "sections": [
+      {
+        "symbol": "slugify",
+        "startLine": 8,
+        "endLine": 17,
+        "summary": "Membuat slug URL dari judul: huruf kecil, buang diakritik, gabung kata dengan tanda minus, maksimal 120 karakter."
+      },
+      {
+        "symbol": "CourseFormSchema",
+        "startLine": 19,
+        "endLine": 61,
+        "summary": "Skema form tambah/ubah kursus dengan pesan error Indonesia, dipakai di browser dan server; tipe CourseFormInput/CourseFormValues."
+      },
+      {
+        "symbol": "CoursePatchSchema",
+        "startLine": 63,
+        "endLine": 75,
+        "summary": "Skema parsial ketat untuk PATCH kursus: minimal satu field, field tak dikenal ditolak, tanpa default agar field yang tidak dikirim tidak tertimpa."
+      },
+      {
+        "symbol": "syllabusFromLines",
+        "startLine": 77,
+        "endLine": 84,
+        "summary": "Mengubah textarea silabus satu topik per baris menjadi format tersimpan dipisah titik koma."
+      }
+    ]
+  },
+  "src/lib/admin/courses-client.ts": {
+    "summary": "Helper sisi browser panel admin: saveCourse mengirim POST /api/admin/courses atau PATCH /api/admin/courses/:id, dan setPublished mengirim PUT /api/admin/courses/:id/publication; menerjemahkan jawaban error (401/403, error per field, offline) menjadi SaveCourseResult berpesan Indonesia."
+  },
+  "src/lib/admin/courses-repository.ts": {
+    "summary": "Repository server-only kursus untuk panel admin (fitur PRD 14) di tabel courses, lessons, orders, enrollments: daftar dan cari kursus tayang/tersembunyi, tambah, ubah (termasuk harga dan visibilitas, update updated_at), serta hapus kursus yang belum pernah dipesan.",
+    "sections": [
+      {
+        "symbol": "parsePublicationFilter",
+        "startLine": 15,
+        "endLine": 22,
+        "summary": "Membaca filter ?status=tayang|tersembunyi menjadi PublicationFilter."
+      },
+      {
+        "symbol": "listAdminCourses",
+        "startLine": 24,
+        "endLine": 39,
+        "summary": "Semua kursus terbaru dulu dengan jumlah pertemuan, difilter status publikasi lalu filterCourses (jenjang, mapel, pencarian)."
+      },
+      {
+        "symbol": "findAdminCourse",
+        "startLine": 41,
+        "endLine": 46,
+        "summary": "Satu kursus berdasarkan UUID, tayang maupun tersembunyi."
+      },
+      {
+        "symbol": "createCourse",
+        "startLine": 60,
+        "endLine": 78,
+        "summary": "Menambah kursus baru selalu tersembunyi (menolak tayang tanpa pertemuan) dan mendeteksi slug duplikat dari unique violation."
+      },
+      {
+        "symbol": "updateCourse",
+        "startLine": 80,
+        "endLine": 123,
+        "summary": "Mengubah field kursus dalam transaksi dengan mengunci baris, menolak tayang bila belum ada pertemuan, dan menangani slug_taken."
+      },
+      {
+        "symbol": "deleteCourse",
+        "startLine": 125,
+        "endLine": 149,
+        "summary": "Menghapus kursus hanya bila tidak punya orders atau enrollments; foreign key violation juga dipetakan ke has_orders."
+      }
+    ]
+  },
+  "src/lib/admin/guard.ts": {
+    "summary": "Penjaga akses panel admin (server-only) berbasis getSessionUser dan role dari database.",
+    "sections": [
+      {
+        "symbol": "requireAdmin",
+        "startLine": 8,
+        "endLine": 17,
+        "summary": "Untuk halaman admin: belum masuk dialihkan ke /admin/masuk dengan redirect kembali; masuk tanpa role admin mengembalikan null agar halaman menampilkan AdminForbidden."
+      },
+      {
+        "symbol": "requireAdminApi",
+        "startLine": 19,
+        "endLine": 46,
+        "summary": "Untuk route handler /api/admin/* dan server action: mengembalikan admin atau Response JSON 401 (belum masuk) / 403 (bukan admin)."
+      }
+    ]
+  },
+  "src/lib/admin/lesson-errors.ts": {
+    "summary": "Peta LESSON_ERRORS untuk API pertemuan admin (course_not_found, lesson_not_found, too_many_previews dengan batas MAX_PREVIEW_LESSONS, last_lesson, bad_order) berisi status HTTP dan pesan Indonesia, serta lessonErrorResponse yang menghasilkan Response JSON no-store."
+  },
+  "src/lib/admin/lesson-schema.ts": {
+    "summary": "Validasi zod LessonFormSchema untuk editor pertemuan admin (judul 3-120 karakter, tautan video https opsional, materi teks maks 20.000 karakter, isPreview) yang mewajibkan video atau teks, beserta konstanta MAX_PREVIEW_LESSONS = 2 dan tipe LessonFormValues."
+  },
+  "src/lib/admin/lessons-client.ts": {
+    "summary": "Helper sisi browser untuk endpoint /api/admin/courses/:courseId/lessons: saveLesson (POST atau PATCH), deleteLesson (DELETE), dan reorderLessons (PUT .../order), dengan penanganan error sesi admin, pesan per field, dan offline."
+  },
+  "src/lib/admin/lessons-repository.ts": {
+    "summary": "Repository server-only pertemuan untuk editor admin di tabel lessons dan courses: daftar, tambah, ubah, hapus, dan urutkan ulang pertemuan dalam transaksi yang mengunci baris kursus, menegakkan batas pratinjau gratis dan minimal satu pertemuan untuk kursus tayang.",
+    "sections": [
+      {
+        "symbol": "listAdminLessons",
+        "startLine": 50,
+        "endLine": 59,
+        "summary": "Pertemuan satu kursus terurut order_index sebagai AdminLessonRow."
+      },
+      {
+        "symbol": "lockCourse/previewsBesides/renumber",
+        "startLine": 61,
+        "endLine": 106,
+        "summary": "Helper transaksi: kunci baris kursus FOR UPDATE, hitung pratinjau lain, dan beri nomor ulang 1..n dengan menggeser dulu agar indeks unik tidak bentrok."
+      },
+      {
+        "symbol": "createLesson",
+        "startLine": 108,
+        "endLine": 128,
+        "summary": "Menambah pertemuan di urutan terakhir, menolak bila pratinjau melebihi MAX_PREVIEW_LESSONS."
+      },
+      {
+        "symbol": "updateLesson",
+        "startLine": 130,
+        "endLine": 152,
+        "summary": "Mengganti judul, video, teks, dan flag pratinjau tanpa mengubah urutan."
+      },
+      {
+        "symbol": "deleteLesson",
+        "startLine": 154,
+        "endLine": 178,
+        "summary": "Menghapus pertemuan dan menutup celah penomoran; menolak menghapus pertemuan terakhir kursus yang tayang."
+      },
+      {
+        "symbol": "reorderLessons",
+        "startLine": 180,
+        "endLine": 207,
+        "summary": "Menyusun ulang urutan sesuai daftar id yang harus lengkap dan unik, lalu mengembalikan pertemuan terbaru."
+      }
+    ]
+  },
+  "src/lib/admin/overview-repository.ts": {
+    "summary": "Repository server-only ringkasan dasbor admin (AdminOverview): jumlah kursus tayang/tersembunyi, pesanan hari ini dan pending yang masih berlaku, pendapatan serta jumlah pesanan lunas bulan ini (zona Asia/Jakarta), dan lima transaksi terbaru dari listTransactions.",
+    "sections": [
+      {
+        "symbol": "jakartaPeriodStarts",
+        "startLine": 21,
+        "endLine": 31,
+        "summary": "Menghitung awal hari dan awal bulan waktu Jakarta (UTC+7) sebagai instan."
+      },
+      {
+        "symbol": "getAdminOverview",
+        "startLine": 35,
+        "endLine": 60,
+        "summary": "Menjalankan paralel query agregat ke courses dan orders plus listTransactions, lalu menyusun AdminOverview."
+      }
+    ]
+  },
+  "src/lib/admin/transactions-repository.ts": {
+    "summary": "Repository server-only transaksi admin (fitur PRD 15) di tabel orders, users, courses, payments, enrollments: daftar pesanan dengan pencarian, filter status efektif, paginasi, hitungan per status dan total Rupiah lunas, serta detail pesanan dengan linimasa kejadian.",
+    "sections": [
+      {
+        "symbol": "effectiveStatus/searchCondition",
+        "startLine": 21,
+        "endLine": 41,
+        "summary": "SQL status efektif (pending lewat batas dianggap expired) dan kondisi pencarian ILIKE ter-escape pada nama, email pembeli, judul kursus, atau nomor pesanan."
+      },
+      {
+        "symbol": "paymentsOf/toTransaction",
+        "startLine": 71,
+        "endLine": 106,
+        "summary": "Mengambil percobaan pembayaran per pesanan dan memetakan baris menjadi AdminTransaction dengan metode dan provider_ref pembayaran terbaru."
+      },
+      {
+        "symbol": "listTransactions",
+        "startLine": 108,
+        "endLine": 165,
+        "summary": "Query paralel: agregat per status dan halaman pesanan terbaru (50 per halaman), lalu menyusun TransactionList dengan counts, total, paidTotal, dan pageCount."
+      },
+      {
+        "symbol": "findTransaction",
+        "startLine": 167,
+        "endLine": 191,
+        "summary": "Detail satu pesanan berdasarkan UUID beserta percobaan pembayaran dan waktu enrollment."
+      },
+      {
+        "symbol": "timeline",
+        "startLine": 195,
+        "endLine": 220,
+        "summary": "Menyusun TransactionEvent: pesanan dibuat, pembayaran diulang, ditolak, dikonfirmasi, akses kelas dibuka, atau batas waktu habis."
+      }
+    ]
+  },
+  "src/lib/admin/transactions.ts": {
+    "summary": "Tipe dan parser bersama transaksi admin: TRANSACTION_STATUSES, AdminTransaction, AdminTransactionDetail dengan TransactionEvent, TransactionListQuery, TransactionList, TRANSACTIONS_PAGE_SIZE = 50, dan parseTransactionQuery yang membaca ?status=&q=&page= dengan fallback aman."
+  },
+  "src/lib/auth/auth-client.ts": {
+    "summary": "Klien Better Auth sisi browser (authClient) dan fungsi signUp yang mendaftar via POST /api/auth/sign-up/email lalu otomatis masuk; kode error Better Auth (email sudah terdaftar, format email, panjang kata sandi, VALIDATION_FAILED, 429) diterjemahkan menjadi SignUpResult berpesan Indonesia per field."
+  },
+  "src/lib/auth/auth.ts": {
+    "summary": "Konfigurasi server Better Auth (fitur PRD 5) yang di-mount di /api/auth/*: drizzleAdapter ke tabel users, sessions, accounts, verifications; login email+kata sandi dengan autoSignIn; field role tambahan yang tidak bisa diisi dari request; sesi 30 hari bergeser; hook sebelum sign-up yang memvalidasi dengan SignUpSchema; plugin nextCookies. Mengekspor auth dan tipe AuthSession."
+  },
+  "src/lib/auth/redirect.ts": {
+    "summary": "Fungsi safeRedirect yang menerima nilai query redirect setelah login/daftar hanya bila berupa path internal situs, menolak URL eksternal, protocol-relative, backslash, atau karakter kontrol, dan mengembalikan fallback bila tidak aman."
+  },
+  "src/lib/auth/schemas.ts": {
+    "summary": "Skema zod bersama form dan server: SignUpSchema (nama 2-80 huruf, email dinormalisasi huruf kecil, kata sandi 8-72 karakter berisi huruf dan angka), SignInSchema, tipe SignUpInput/SignInInput, dan helper fieldErrors yang mengambil pesan pertama per field."
+  },
+  "src/lib/auth/session.ts": {
+    "summary": "Modul server-only getSessionUser yang dibungkus React cache: membaca sesi Better Auth dari header request dan mengembalikan SessionUser (id, nama, email, role student/admin) atau null bila belum masuk atau sesi kedaluwarsa."
+  },
+  "src/lib/auth/sign-in.ts": {
+    "summary": "Helper sisi browser signIn (POST /api/auth/sign-in/email) dengan pesan Indonesia untuk kredensial salah, rate limit, dan offline; opsi adminOnly langsung mengeluarkan akun non-admin. Juga signOut (POST /api/auth/sign-out)."
+  },
+  "src/lib/checkout/payment-methods.ts": {
+    "summary": "Daftar metode pembayaran checkout: PAYMENT_GROUPS (QRIS, virtual account, kartu) dan PAYMENT_METHODS (qris, va_bca/bni/bri/mandiri/permata, card) beserta biaya placeholder flat dan persen.",
+    "sections": [
+      {
+        "symbol": "PAYMENT_METHODS",
+        "startLine": 18,
+        "endLine": 48,
+        "summary": "Definisi grup dan metode pembayaran dengan id, label, petunjuk, dan struktur biaya."
+      },
+      {
+        "symbol": "findPaymentMethod/paymentFee",
+        "startLine": 50,
+        "endLine": 60,
+        "summary": "Mencari metode berdasarkan id dan menghitung biaya Rupiah bulat ke atas (via basis poin); kursus gratis tanpa biaya."
+      },
+      {
+        "symbol": "describeFee",
+        "startLine": 62,
+        "endLine": 69,
+        "summary": "Teks deskripsi biaya seperti persen dan/atau Rupiah, atau 'Tanpa biaya'."
+      }
+    ]
+  },
+  "src/lib/checkout/quote.ts": {
+    "summary": "Skema zod request checkout (checkoutRequestSchema untuk POST /api/checkout, retryOrderRequestSchema untuk POST /api/orders/:orderId/retry, createOrderRequestSchema untuk POST /api/orders), tipe CheckoutQuote dalam IDR, dan buildCheckoutQuote yang menghitung amount, fee metode terpilih, dan total dari harga kursus di server."
+  },
+  "src/lib/courses/access.ts": {
+    "summary": "Fungsi withLockStatus yang menandai tiap PublicLessonOutline terkunci atau terbuka: pratinjau gratis terbuka untuk semua, sisanya hanya untuk pemilik, dengan lockReason purchase_required dan URL ke kelas (routes.learnLesson) atau halaman pratinjau (routes.previewLesson)."
+  },
+  "src/lib/courses/filters.ts": {
+    "summary": "Logika filter katalog kursus sisi klien/server: tipe CatalogFilters, EMPTY_FILTERS, kunci query Indonesia FILTER_PARAM (jenjang, mapel, q), parsing, pencocokan teks tanpa diakritik, dan hitungan facet.",
+    "sections": [
+      {
+        "symbol": "parseCatalogFilters",
+        "startLine": 29,
+        "endLine": 51,
+        "summary": "subjectToParam, parseCatalogFilters dari query string, dan hasActiveFilters."
+      },
+      {
+        "symbol": "filterCourses",
+        "startLine": 53,
+        "endLine": 85,
+        "summary": "Normalisasi teks dan pencocokan AND jenjang, mapel, serta setiap kata pencarian pada judul dan mapel."
+      },
+      {
+        "symbol": "facetCounts",
+        "startLine": 87,
+        "endLine": 116,
+        "summary": "Jumlah kursus per opsi jenjang dan mapel dengan mempertimbangkan filter lain yang aktif."
+      }
+    ]
+  },
+  "src/lib/courses/mock-data.ts": {
+    "summary": "Data contoh MOCK_COURSES: sepuluh kursus SD/SMP/SMA (Matematika, IPA, Fisika, Kimia, Biologi, Bahasa Indonesia, Bahasa Inggris) dengan judul, slug, deskripsi, silabus, harga, status terbit (satu draf), tanggal, dan jumlah pertemuan; dipakai scripts/seed.ts dan seed-transactions.ts."
+  },
+  "src/lib/courses/mock-lessons.ts": {
+    "summary": "Pembangkit MOCK_LESSONS dari MOCK_COURSES lewat buildLessons: menyebar topik silabus ke sejumlah pertemuan, menutup dengan sesi latihan soal, menjadikan pertemuan pertama (dan kedua untuk kursus panjang) pratinjau gratis berisi PREVIEW_MATERIAL, dan setiap pertemuan ketiga hanya teks."
+  },
+  "src/lib/courses/preview-material.ts": {
+    "summary": "Konstanta PREVIEW_MATERIAL: teks materi contoh untuk pertemuan pratinjau gratis, berkunci slug kursus dan nomor urut; tiap materi berisi penjelasan singkat, contoh soal yang dibahas, dan satu soal latihan dalam teks biasa."
+  },
+  "src/lib/courses/queries.ts": {
+    "summary": "Query katalog publik server-only dengan 'use cache', cacheTag CATALOG_TAG, dan cacheLife hours atas tabel courses dan lessons; diinvalidasi oleh revalidateCatalog saat admin mengubah kursus.",
+    "sections": [
+      {
+        "symbol": "CATALOG_TAG/LOCKED_VIDEO",
+        "startLine": 12,
+        "endLine": 22,
+        "summary": "Konstanta tag cache katalog dan penanda video terkunci tanpa membocorkan alamatnya."
+      },
+      {
+        "symbol": "getPublishedCourses",
+        "startLine": 24,
+        "endLine": 35,
+        "summary": "Kursus terbit beserta jumlah pertemuan, terbaru dulu."
+      },
+      {
+        "symbol": "getPublishedCourseBySlug",
+        "startLine": 37,
+        "endLine": 49,
+        "summary": "Satu kursus terbit berdasarkan slug yang tervalidasi."
+      },
+      {
+        "symbol": "getLessonsForCourse",
+        "startLine": 51,
+        "endLine": 74,
+        "summary": "Pertemuan kursus berurutan; pratinjau lengkap, yang terkunci hanya judul dan tanda ada video."
+      },
+      {
+        "symbol": "getPreviewLessonParams",
+        "startLine": 76,
+        "endLine": 87,
+        "summary": "Pasangan slug dan nomor semua pertemuan pratinjau kursus terbit untuk prerender halaman pratinjau."
+      }
+    ]
+  },
+  "src/lib/courses/repository.ts": {
+    "summary": "Repository kursus server-only tanpa cache: kolom courseWithCount (dengan subquery jumlah lessons), mapper toCourse, serta query kursus terbit, outline pertemuan publik, dan materi pratinjau.",
+    "sections": [
+      {
+        "symbol": "courseWithCount/toCourse",
+        "startLine": 10,
+        "endLine": 32,
+        "summary": "Seleksi kolom courses plus lessonCount yang dipakai juga repository admin, dan konversi baris ke tipe Course."
+      },
+      {
+        "symbol": "findPublishedCourseBySlug",
+        "startLine": 34,
+        "endLine": 44,
+        "summary": "Kursus terbit berdasarkan slug; draf dianggap tidak ditemukan."
+      },
+      {
+        "symbol": "findPreviewLessonMaterial",
+        "startLine": 46,
+        "endLine": 93,
+        "summary": "Tipe PublicLessonOutline/PreviewLessonMaterial dan pengambilan materi lengkap satu pertemuan yang is_preview, dengan syarat pratinjau di dalam query."
+      },
+      {
+        "symbol": "listLessonOutline",
+        "startLine": 95,
+        "endLine": 113,
+        "summary": "Outline pertemuan berurutan dengan jenis video atau teks, tanpa materinya."
+      },
+      {
+        "symbol": "listCoursesByIds",
+        "startLine": 115,
+        "endLine": 126,
+        "summary": "Kursus berdasarkan daftar id termasuk draf, agar kursus yang ditarik tetap terbuka bagi pembeli."
+      }
+    ]
+  },
+  "src/lib/courses/revalidate.ts": {
+    "summary": "Fungsi server-only revalidateCatalog yang memanggil revalidateTag(CATALOG_TAG) dengan expire 0 setelah admin mengubah kursus atau pertemuan, sehingga harga baru atau kursus yang disembunyikan langsung terlihat."
+  },
+  "src/lib/courses/types.ts": {
+    "summary": "Tipe domain kursus: LEVELS (SD, SMP, SMA), SUBJECTS (tujuh mata pelajaran), tipe Course dan Lesson yang mencerminkan tabel courses dan lessons, serta syllabusTopics yang memecah silabus berpemisah titik koma."
+  },
+  "src/lib/format.ts": {
+    "summary": "Helper formatRupiah yang memformat angka menjadi mata uang Rupiah (locale id-ID, tanpa desimal) dengan Intl.NumberFormat."
+  },
+  "src/lib/http.ts": {
+    "summary": "Helper route handler readJsonBody: mewajibkan Content-Type application/json (415), mem-parse body (400 bila bukan JSON), dan memvalidasi dengan skema zod; mengembalikan data atau Response error berisi daftar issues dan pesan pertama per field."
+  },
+  "src/lib/learning/access-rule.ts": {
+    "summary": "Aturan tunggal akses kursus (server-only): grantsAccess berlaku bila enrollment tanpa order (diberikan admin) atau order-nya berstatus paid, dipakai bersama enrollmentOrderJoin sebagai left join enrollments ke orders di semua pembacaan akses."
+  },
+  "src/lib/learning/access.ts": {
+    "summary": "Pemeriksaan akses kursus server-only atas enrollments, orders, dan lessons dengan aturan grantsAccess.",
+    "sections": [
+      {
+        "symbol": "hasCourseAccess",
+        "startLine": 12,
+        "endLine": 33,
+        "summary": "Apakah user punya enrollment yang memberi akses ke kursus."
+      },
+      {
+        "symbol": "currentUserOwnsCourse",
+        "startLine": 35,
+        "endLine": 39,
+        "summary": "Akses user yang sedang masuk lewat getSessionUser; false bila belum masuk."
+      },
+      {
+        "symbol": "findOwnedLessonMaterial",
+        "startLine": 41,
+        "endLine": 78,
+        "summary": "Materi lengkap satu pertemuan hanya untuk pemilik akses, dengan syarat akses berada di dalam query sehingga tanpa akses hasilnya null."
+      }
+    ]
+  },
+  "src/lib/learning/classroom.ts": {
+    "summary": "Data ruang belajar /belajar (server-only): menggabungkan enrollments milik user, data kursus, dan progres pertemuan.",
+    "sections": [
+      {
+        "symbol": "getClassroom",
+        "startLine": 20,
+        "endLine": 43,
+        "summary": "Satu kursus milik user beserta semua pertemuan dan status selesai; null tanpa akses."
+      },
+      {
+        "symbol": "getLockedClassroom",
+        "startLine": 44,
+        "endLine": 56,
+        "summary": "Info kursus publik dan ada tidaknya pratinjau untuk pengunjung tanpa akses."
+      },
+      {
+        "symbol": "getClassroomLesson",
+        "startLine": 65,
+        "endLine": 92,
+        "summary": "Satu pertemuan kelas dengan materi lengkap (dicek akses lewat findOwnedLessonMaterial) serta pertemuan sebelum dan sesudahnya."
+      }
+    ]
+  },
+  "src/lib/learning/my-courses.ts": {
+    "summary": "Data halaman Kelas Saya (server-only): tipe MyCourse dan NextLesson, daftar kursus milik user dengan progres, dan pengelompokan per jenjang serta mapel.",
+    "sections": [
+      {
+        "symbol": "toMyCourse",
+        "startLine": 37,
+        "endLine": 55,
+        "summary": "Menyusun MyCourse dari enrollment, kursus, dan progres, termasuk pertemuan berikutnya dan penanda baru dibeli."
+      },
+      {
+        "symbol": "getMyCourses",
+        "startLine": 57,
+        "endLine": 85,
+        "summary": "Kursus yang dimiliki user terbaru dulu; parameter newSlug hanya menyorot kursus yang benar-benar dimiliki."
+      },
+      {
+        "symbol": "groupByLevel",
+        "startLine": 87,
+        "endLine": 110,
+        "summary": "Mengelompokkan kursus per jenjang SD sampai SMA lalu per mata pelajaran sesuai urutan katalog."
+      }
+    ]
+  },
+  "src/lib/learning/progress-client.ts": {
+    "summary": "Helper sisi browser saveLessonDone yang memanggil PUT /api/kelas-saya/:slug/progres/:order untuk menandai pertemuan selesai atau belum, dan mengembalikan status tersimpan atau pesan error Indonesia."
+  },
+  "src/lib/learning/progress.ts": {
+    "summary": "Progres belajar server-only di tabel lesson_progress, enrollments, dan lessons.",
+    "sections": [
+      {
+        "symbol": "completedLessons",
+        "startLine": 27,
+        "endLine": 50,
+        "summary": "Pertemuan yang ditandai selesai untuk satu enrollment, hanya yang termasuk kursus enrollment tersebut."
+      },
+      {
+        "symbol": "getCourseProgress",
+        "startLine": 52,
+        "endLine": 74,
+        "summary": "Outline pertemuan kursus dengan status selesai, jumlah selesai, total, dan pertemuan berikutnya."
+      },
+      {
+        "symbol": "setLessonDone",
+        "startLine": 76,
+        "endLine": 151,
+        "summary": "Menandai atau membatalkan selesai satu pertemuan lewat enrollment yang memberi akses; idempoten (insert on conflict do nothing atau delete) lalu mengembalikan progres terbaru."
+      }
+    ]
+  },
+  "src/lib/payments/actions.ts": {
+    "summary": "Server actions pembayaran ('use server') untuk checkout dan halaman pembayaran, memakai getSessionUser dan fungsi di orders.ts.",
+    "sections": [
+      {
+        "symbol": "startPayment",
+        "startLine": 24,
+        "endLine": 52,
+        "summary": "Membuat pesanan untuk metode terpilih lalu redirect ke /pembayaran/:orderId; belum masuk diarahkan ke login, sudah memiliki kursus diarahkan ke Kelas Saya."
+      },
+      {
+        "symbol": "retryPayment",
+        "startLine": 59,
+        "endLine": 89,
+        "summary": "Form bayar ulang: pesanan baru dari pesanan expired/failed lewat retryOrder dengan redirect sesuai alasan."
+      },
+      {
+        "symbol": "checkOrderStatus",
+        "startLine": 91,
+        "endLine": 98,
+        "summary": "Status pesanan milik user untuk polling halaman status."
+      },
+      {
+        "symbol": "simulatePayment",
+        "startLine": 100,
+        "endLine": 116,
+        "summary": "Mode uji: mensimulasikan penyedia membayar (markOrderPaid) atau mengakhiri batas waktu (expireOrder)."
+      }
+    ]
+  },
+  "src/lib/payments/load-order.ts": {
+    "summary": "Fungsi server-only loadOrder yang menunggu connection() agar tidak diprerender, lalu mengambil pesanan user via getOrder bersama timestamp saat dibaca untuk memulai hitung mundur pembayaran."
+  },
+  "src/lib/payments/midtrans.ts": {
+    "summary": "Integrasi notifikasi Midtrans (server-only): skema zod midtransNotificationSchema, verifikasi tanda tangan, dan konversi status ke ProviderNotification untuk applyProviderNotification.",
+    "sections": [
+      {
+        "symbol": "verifyMidtransSignature",
+        "startLine": 22,
+        "endLine": 40,
+        "summary": "Memverifikasi signature_key SHA-512 dari gabungan field notifikasi dan server key dengan perbandingan timing-safe."
+      },
+      {
+        "symbol": "toProviderNotification",
+        "startLine": 42,
+        "endLine": 77,
+        "summary": "Memetakan transaction_status Midtrans (settlement, capture dengan fraud_status, pending, expire, deny/cancel/failure) menjadi paid/pending/expired/failed; refund dan chargeback menghasilkan null."
+      }
+    ]
+  },
+  "src/lib/payments/mock-orders.ts": {
+    "summary": "Penyedia pembayaran tiruan: mockInstructions membuat PaymentInstructions deterministik per pesanan, yaitu nomor virtual account dengan prefix per bank, string QRIS tiruan, atau redirect kartu placeholder, memakai hash stabil dari orderId."
+  },
+  "src/lib/payments/orders.ts": {
+    "summary": "Inti alur pesanan dan pembayaran (server-only) di tabel orders, payments, enrollments, dan courses: membuat pesanan dengan instruksi mock, membaca dan mengakhiri pesanan kedaluwarsa, membayar dan membuka akses, menerapkan notifikasi penyedia, retry, serta daftar kepemilikan kursus.",
+    "sections": [
+      {
+        "symbol": "toOrder/findRecord",
+        "startLine": 29,
+        "endLine": 89,
+        "summary": "Memetakan baris ke tipe Order dan membaca pesanan beserta kursus dan payment terbaru, dibatasi milik user kecuali dipanggil penyedia."
+      },
+      {
+        "symbol": "closeOrder/settle",
+        "startLine": 91,
+        "endLine": 123,
+        "summary": "Mengakhiri pesanan pending dan payment-nya sebagai expired/failed, serta menyimpan pending yang lewat batas sebagai expired saat dibaca."
+      },
+      {
+        "symbol": "createOrder",
+        "startLine": 125,
+        "endLine": 199,
+        "summary": "Membuat order dan payment dengan harga dan fee dari server, menolak metode tidak valid atau kursus yang sudah dimiliki, memakai ulang pesanan pending yang sama, dan langsung membayar kursus gratis."
+      },
+      {
+        "symbol": "findOpenOrder/getOrder",
+        "startLine": 201,
+        "endLine": 232,
+        "summary": "Mencari pesanan pending yang masih berlaku untuk kursus dan metode yang sama, serta getOrder yang mengembalikan Order setelah settle."
+      },
+      {
+        "symbol": "payOrder",
+        "startLine": 234,
+        "endLine": 300,
+        "summary": "Menandai order dan payment paid lalu membuat enrollment (atau memindahkannya ke pesanan ini bila akses lama tidak berlaku), mencatat peringatan bila terbayar ganda."
+      },
+      {
+        "symbol": "markOrderPaid",
+        "startLine": 302,
+        "endLine": 318,
+        "summary": "Mode uji: membayar pesanan pending yang belum kedaluwarsa seperti penyedia."
+      },
+      {
+        "symbol": "applyProviderNotification",
+        "startLine": 320,
+        "endLine": 382,
+        "summary": "Menerapkan notifikasi penyedia yang sudah diverifikasi secara idempoten: cek nominal, simpan provider_ref, paid menang bahkan atas pesanan expired, expired/failed hanya menutup pending."
+      },
+      {
+        "symbol": "retryOrder",
+        "startLine": 384,
+        "endLine": 409,
+        "summary": "Coba lagi (fitur PRD 9): pesanan baru untuk kursus yang sama setelah expired atau failed, dengan metode lama atau baru."
+      },
+      {
+        "symbol": "expireOrder",
+        "startLine": 411,
+        "endLine": 434,
+        "summary": "Mode uji: memajukan batas waktu pesanan pending ke sekarang lalu membacanya sebagai expired."
+      },
+      {
+        "symbol": "ownsCourse/listEnrollments",
+        "startLine": 436,
+        "endLine": 480,
+        "summary": "Cek kepemilikan kursus berdasarkan slug dan daftar enrollment yang memberi akses (aturan grantsAccess), terbaru dulu."
+      },
+      {
+        "symbol": "expireOverdueOrders",
+        "startLine": 482,
+        "endLine": 511,
+        "summary": "Sapuan massal yang menyimpan semua pesanan pending lewat batas beserta payment-nya sebagai expired dan mengembalikan jumlahnya."
+      }
+    ]
+  },
+  "src/lib/payments/types.ts": {
+    "summary": "Tipe pembayaran bersama: OrderStatus, PaymentInstructions (qris dengan qrString, va dengan bank dan nomor VA, card dengan redirectUrl), Order, dan PAYMENT_WINDOW_MINUTES yang menentukan batas waktu bayar per grup (QRIS 15 menit, VA 24 jam, kartu 60 menit)."
+  },
+  "src/lib/routes.ts": {
+    "summary": "Objek routes berisi semua path aplikasi: katalog, detail dan pratinjau kelas (/kelas), checkout, pembayaran (status, ulang), Kelas Saya, ruang belajar (/belajar), akun dan riwayat, panel admin (/admin/kelas, materi, transaksi, masuk), serta login/daftar dengan parameter redirect."
+  },
+  "src/lib/utils.ts": {
+    "summary": "Modul utilitas yang hanya mengekspor ulang fungsi cn dari paket cn untuk menggabungkan className, sesuai alias utils shadcn/ui."
+  },
+  "src/proxy.ts": {
+    "summary": "Proxy Next.js (pengganti middleware) sebagai gerbang pertama panel admin: request ke /admin (kecuali /admin/masuk) dan /api/admin tanpa cookie sesi Better Auth dialihkan ke /admin/masuk dengan redirect, atau dijawab JSON 401 untuk API; pemeriksaan role tetap dilakukan requireAdmin dan requireAdminApi."
+  },
+  "tsconfig.json": {
+    "summary": "Konfigurasi TypeScript strict untuk Next.js: target ES2017, modul esnext dengan resolusi bundler, JSX react-jsx, noEmit, plugin next, dan alias path @/* ke src/*."
+  }
+}
