@@ -23,15 +23,15 @@ export function PurchaseCard({ course, signedIn, className }: Props) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10",
+        "overflow-hidden rounded-2xl border-2 border-foreground bg-card shadow-sticker",
         className,
       )}
     >
-      <CourseThumbnail course={course} className="hidden lg:flex" />
+      <CourseThumbnail course={course} className="hidden border-b-2 border-foreground lg:flex lg:aspect-[2/1]" />
       <div className="flex flex-col gap-4 p-5">
         <div>
           <p className="text-sm text-muted-foreground">Harga kelas</p>
-          <PriceTag amount={course.price} className="text-3xl" />
+          <PriceTag amount={course.price} label className="mt-1 text-3xl" />
           <p className="mt-1 text-xs text-muted-foreground">
             Sekali bayar untuk akses penuh. Biaya metode pembayaran (jika ada)
             ditampilkan sebelum kamu membayar.
@@ -44,7 +44,7 @@ export function PurchaseCard({ course, signedIn, className }: Props) {
               Perlu akun untuk membeli. Sudah punya?{" "}
               <Link
                 href={routes.signInThen(routes.course(course.slug))}
-                className="font-medium text-primary underline-offset-4 hover:underline"
+                className="font-semibold text-primary underline underline-offset-4"
               >
                 Masuk
               </Link>
@@ -53,12 +53,12 @@ export function PurchaseCard({ course, signedIn, className }: Props) {
         </div>
         <ul className="flex flex-col gap-2 text-sm">
           <li className="flex gap-2">
-            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
             {course.lessonCount} pertemuan
           </li>
           {PERKS.map((perk) => (
             <li key={perk} className="flex gap-2">
-              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+              <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
               {perk}
             </li>
           ))}
@@ -79,7 +79,7 @@ export function BuyButton({ course, signedIn, className }: Props) {
       aria-label={`Beli kelas ${course.title}`}
       className={buttonVariants({
         size: "lg",
-        className: cn("h-11 w-full text-base", className),
+        className: cn("h-12 w-full text-base", className),
       })}
     >
       <BuyButtonLabel>
@@ -92,11 +92,11 @@ export function BuyButton({ course, signedIn, className }: Props) {
 /** Phones: price and buy button stay reachable while reading the page. */
 export function MobileBuyBar({ course, signedIn }: Omit<Props, "className">) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-foreground bg-paper px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="mx-auto flex max-w-3xl items-center gap-4">
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">Harga kelas</p>
-          <PriceTag amount={course.price} className="text-lg" />
+          <PriceTag amount={course.price} label className="text-lg" />
         </div>
         <BuyButton
           course={course}

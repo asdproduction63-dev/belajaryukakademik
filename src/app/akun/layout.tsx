@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { Swoosh } from "@/components/brand/swoosh";
 
 import { AccountTabs } from "@/components/account/account-tabs";
 
 export const metadata: Metadata = {
-  title: "Akun — BukaKelas",
+  title: "Akun",
   robots: { index: false },
 };
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function AccountLayout({ children }: LayoutProps<"/akun">) {
   return (
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-6 pb-16">
-      <h1 className="text-2xl font-bold tracking-tight">Akun</h1>
+      <h1 className="text-3xl sm:text-4xl font-bold leading-tight"><Swoosh>Akun</Swoosh></h1>
       <div className="mt-4">
         <AccountTabs />
       </div>

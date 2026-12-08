@@ -1,12 +1,14 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
 import { signUp } from "@/lib/auth/auth-client";
 import { fieldErrors, SignUpSchema, type SignUpInput } from "@/lib/auth/schemas";
+import { routes } from "@/lib/routes";
 
 import { FormField, PasswordField } from "./form-field";
 
@@ -109,6 +111,17 @@ export function SignUpForm({ redirectTo }: { redirectTo: string }) {
         {pending && <Loader2 aria-hidden className="animate-spin" />}
         {pending ? "Membuat akun…" : "Daftar"}
       </Button>
+      <p className="text-center text-xs leading-relaxed text-muted-foreground">
+        Dengan mendaftar, kamu menyetujui{" "}
+        <Link href={routes.terms} target="_blank" className="font-semibold text-primary underline underline-offset-4">
+          Syarat & Ketentuan
+        </Link>{" "}
+        dan{" "}
+        <Link href={routes.privacy} target="_blank" className="font-semibold text-primary underline underline-offset-4">
+          Kebijakan Privasi
+        </Link>
+        .
+      </p>
     </form>
   );
 }

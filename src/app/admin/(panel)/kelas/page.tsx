@@ -12,7 +12,7 @@ import { formatRupiah } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Kelas & materi — Panel admin" };
+export const metadata: Metadata = { title: "Kelas & materi · Panel admin" };
 
 /** Every course, shown or hidden, with its catalog switch and links to edit it. */
 export default async function AdminCoursesPage() {
@@ -26,7 +26,7 @@ export default async function AdminCoursesPage() {
     <div className="flex flex-col gap-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Kelas & materi</h1>
+          <h1 className="text-3xl font-bold leading-tight">Kelas & materi</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {courses.length} kelas · {shown} tayang, {courses.length - shown}{" "}
             disembunyikan
@@ -41,7 +41,7 @@ export default async function AdminCoursesPage() {
         </Link>
       </header>
 
-      <ul className="divide-y rounded-xl ring-1 ring-foreground/10">
+      <ul className="divide-y rounded-2xl border-2 border-foreground/10">
         {courses.map((course) => (
           <li
             key={course.id}

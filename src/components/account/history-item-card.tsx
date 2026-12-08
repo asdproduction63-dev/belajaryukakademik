@@ -60,7 +60,7 @@ export function HistoryItemCard({ item }: { item: HistoryItem }) {
         : `Dipesan ${dateTime.format(new Date(item.createdAt))}`;
 
   return (
-    <article className="flex flex-col gap-3 rounded-xl p-4 ring-1 ring-foreground/10 sm:flex-row sm:items-center sm:justify-between">
+    <article className="flex flex-col gap-3 rounded-2xl p-4 border-2 border-foreground/10 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <OrderStatusBadge status={item.status} />

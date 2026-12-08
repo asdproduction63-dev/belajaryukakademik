@@ -121,7 +121,7 @@ function VirtualAccount({
 }) {
   const grouped = number.replace(/(\d{4})(?=\d)/g, "$1 ");
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">
@@ -146,7 +146,7 @@ function VirtualAccount({
               `Buka aplikasi m-banking ${bank} dan masuk.`,
               "Pilih menu Transfer, lalu Virtual Account.",
               "Masukkan nomor virtual account di atas.",
-              "Pastikan nama BukaKelas dan jumlahnya sesuai, lalu konfirmasi.",
+              "Pastikan nama BelajarYuk Akademik dan jumlahnya sesuai, lalu konfirmasi.",
             ]}
           />
         </div>
@@ -209,7 +209,7 @@ function QrPattern({ code }: { code: string }) {
 
 function Qris({ code, total }: { code: string; total: number }) {
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
       <div className="flex flex-col items-center gap-2">
         <QrPattern code={code} />
         <p className="text-xs text-muted-foreground">
@@ -223,7 +223,7 @@ function Qris({ code, total }: { code: string; total: number }) {
         items={[
           "Buka GoPay, OVO, DANA, ShopeePay, atau m-banking yang mendukung QRIS.",
           "Pilih Scan / Bayar, lalu arahkan kamera ke kode di atas.",
-          "Periksa nama BukaKelas dan jumlahnya, lalu konfirmasi.",
+          "Periksa nama BelajarYuk Akademik dan jumlahnya, lalu konfirmasi.",
         ]}
       />
       <p className="text-xs text-muted-foreground">
@@ -236,11 +236,11 @@ function Qris({ code, total }: { code: string; total: number }) {
 
 function Card({ total }: { total: number }) {
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
       <AmountRow total={total} />
       <p className="text-sm text-muted-foreground">
         Data kartu diisi di halaman aman milik penyedia pembayaran, bukan di
-        BukaKelas. Siapkan kartu dan HP untuk kode verifikasi dari bankmu.
+        BelajarYuk Akademik. Siapkan kartu dan HP untuk kode verifikasi dari bankmu.
       </p>
       {/* The provider's hosted card page is linked once the payment integration lands. */}
       <Button size="lg" disabled className="h-11 w-full text-base">
@@ -254,7 +254,7 @@ function Card({ total }: { total: number }) {
 /** Opens the status page, which follows the payment provider's updates on its own. */
 function CheckStatusLink({ orderId }: { orderId: string }) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl bg-muted/60 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-2 rounded-2xl bg-muted/60 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground">
         Status berubah otomatis setelah pembayaran diterima. Sudah bayar?
       </p>

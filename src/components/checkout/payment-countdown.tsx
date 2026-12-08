@@ -52,7 +52,7 @@ export function CountdownBanner({
 }) {
   return (
     // Timer in its own column, so the label never squeezes it on narrow phones.
-    <div className="flex items-center gap-3 rounded-xl bg-amber-50 px-4 py-3 text-amber-950 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-900">
+    <div className="flex items-center gap-3 rounded-2xl bg-amber-50 px-4 py-3 text-amber-950 ring-1 ring-amber-200 dark:bg-amber-950/40 dark:text-amber-100 dark:ring-amber-900">
       <Clock aria-hidden className="size-5 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <p className="text-sm font-medium">Sisa waktu bayar</p>
@@ -84,9 +84,9 @@ export function ExpiredNotice({
   failed?: boolean;
 }) {
   return (
-    <section className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-12 text-center">
+    <section className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-12 text-center">
       <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-        <TimerOff className="size-6" strokeWidth={1.75} />
+        <TimerOff className="size-6" strokeWidth={2.25} />
       </span>
       <h2 className="font-semibold">
         {failed ? "Pembayaran gagal" : "Pembayaran kedaluwarsa"}

@@ -11,7 +11,7 @@ import { findAdminCourse } from "@/lib/admin/courses-repository";
 import { syllabusTopics } from "@/lib/courses/types";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Ubah kelas — Panel admin" };
+export const metadata: Metadata = { title: "Ubah kelas · Panel admin" };
 
 /** Edit a course's info, price, and whether it shows in the catalog. */
 export default async function EditCoursePage({
@@ -34,7 +34,7 @@ export default async function EditCoursePage({
         Semua kelas
       </Link>
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Ubah kelas</h1>
+        <h1 className="text-3xl font-bold leading-tight">Ubah kelas</h1>
         <p className="mt-1 text-sm text-balance text-muted-foreground">
           {course.title}
         </p>

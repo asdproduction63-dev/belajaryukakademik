@@ -105,7 +105,7 @@ export function LessonManager({
       </p>
 
       {orderChanged && (
-        <div className="sticky top-16 z-10 flex flex-col gap-2 rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200 sm:flex-row sm:items-center sm:justify-between dark:bg-amber-950/40 dark:ring-amber-900">
+        <div className="sticky top-16 z-10 flex flex-col gap-2 rounded-2xl bg-amber-50 p-3 ring-1 ring-amber-200 sm:flex-row sm:items-center sm:justify-between dark:bg-amber-950/40 dark:ring-amber-900">
           <p className="text-sm font-medium">Urutan berubah dan belum disimpan.</p>
           <div className="flex gap-2">
             <Button type="button" variant="outline" onClick={undoOrder} disabled={pending} className={cn(small, "flex-1 sm:flex-none")}>
@@ -120,7 +120,7 @@ export function LessonManager({
       )}
 
       {lessons.length === 0 && editing !== "new" && (
-        <p className="rounded-xl border border-dashed px-6 py-10 text-center text-sm text-muted-foreground">
+        <p className="rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-10 text-center text-sm text-muted-foreground">
           Kelas ini belum punya pertemuan. Tambahkan minimal satu supaya kelas bisa ditayangkan.
         </p>
       )}
@@ -138,7 +138,7 @@ export function LessonManager({
               />
             </li>
           ) : (
-            <li key={lesson.id} className="flex flex-col gap-3 rounded-xl p-3 ring-1 ring-foreground/10 sm:flex-row sm:items-center sm:gap-4">
+            <li key={lesson.id} className="flex flex-col gap-3 rounded-2xl p-3 border-2 border-foreground/10 sm:flex-row sm:items-center sm:gap-4">
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold tabular-nums">
                   {index + 1}
@@ -265,7 +265,7 @@ function LessonEditor({
   };
 
   return (
-    <form noValidate onSubmit={submit} aria-label={heading} className="flex flex-col gap-4 rounded-xl bg-muted/40 p-4 ring-2 ring-primary/40">
+    <form noValidate onSubmit={submit} aria-label={heading} className="flex flex-col gap-4 rounded-2xl bg-muted/40 p-4 ring-2 ring-primary/40">
       <h2 className="font-semibold">{heading}</h2>
       <FormField label="Judul pertemuan" name="title" value={values.title} onChange={onText("title")} error={errors.title} autoFocus />
       <FormField

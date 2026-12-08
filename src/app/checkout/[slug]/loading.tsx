@@ -12,10 +12,10 @@ export default function CheckoutLoading() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-4">
           <div className="h-6 w-44 rounded bg-muted" />
-          <div className="h-32 rounded-xl bg-muted" />
-          <div className="h-12 rounded-xl bg-muted" />
+          <div className="h-32 rounded-2xl bg-muted" />
+          <div className="h-12 rounded-2xl bg-muted" />
         </div>
-        <div className="h-72 rounded-xl bg-muted" />
+        <div className="h-72 rounded-2xl bg-muted" />
       </div>
     </main>
   );

@@ -19,7 +19,7 @@ const DAY = 60 * 60 * 24;
  * origin (it is read from the request when unset).
  */
 export const auth = betterAuth({
-  appName: "BukaKelas",
+  appName: "BelajarYuk Akademik",
   database: drizzleAdapter(db, {
     provider: "pg",
     usePlural: true,

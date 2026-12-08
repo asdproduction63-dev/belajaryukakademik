@@ -35,7 +35,7 @@ export function ActiveFilters({
           type="button"
           onClick={() => onRemove(key)}
           aria-label={`Hapus filter ${label}`}
-          className="inline-flex h-7 max-w-56 items-center gap-1 rounded-full bg-secondary pr-1.5 pl-3 font-medium text-secondary-foreground hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="inline-flex h-11 max-w-56 items-center gap-1 rounded-full bg-secondary pr-2.5 pl-3.5 font-semibold text-secondary-foreground hover:bg-[#e2d4f5] focus-visible:ring-2 sm:h-8 focus-visible:ring-ring focus-visible:outline-none"
         >
           <span className="truncate">{label}</span>
           <X className="size-3.5 shrink-0" />
@@ -45,7 +45,7 @@ export function ActiveFilters({
         <button
           type="button"
           onClick={onReset}
-          className="font-medium text-primary underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
+          className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none sm:min-h-8"
         >
           Reset semua
         </button>

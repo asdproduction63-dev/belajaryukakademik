@@ -10,7 +10,7 @@ import { loadOrder } from "@/lib/payments/load-order";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Status pembayaran — BukaKelas",
+  title: "Status pembayaran",
   robots: { index: false },
 };
 

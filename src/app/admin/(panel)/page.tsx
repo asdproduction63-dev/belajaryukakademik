@@ -28,7 +28,7 @@ export default async function AdminHomePage() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">Ringkasan</h1>
+        <h1 className="text-3xl font-bold leading-tight">Ringkasan</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Halo, {admin.name}. Ini keadaan katalog dan penjualan hari ini.
         </p>
@@ -78,11 +78,11 @@ export default async function AdminHomePage() {
           </Link>
         </div>
         {overview.recentOrders.length === 0 && (
-          <p className="rounded-xl border border-dashed px-6 py-10 text-center text-sm text-muted-foreground">
+          <p className="rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-10 text-center text-sm text-muted-foreground">
             Belum ada pesanan. Pesanan baru muncul di sini begitu siswa checkout.
           </p>
         )}
-        <ul className="divide-y overflow-hidden rounded-xl ring-1 ring-foreground/10 empty:hidden">
+        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/10 empty:hidden">
           {overview.recentOrders.map((order) => (
             <li key={order.orderId}>
               <Link
@@ -139,7 +139,7 @@ function Stat({
     </>
   );
   const box =
-    "flex min-w-0 flex-col gap-1 rounded-xl p-4 ring-1 ring-foreground/10";
+    "flex min-w-0 flex-col gap-1 rounded-2xl p-4 border-2 border-foreground/10";
   return href ? (
     <Link
       href={href}

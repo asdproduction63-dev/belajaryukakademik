@@ -36,11 +36,11 @@ export function ClassroomLocked({
         Detail kelas
       </Link>
 
-      <section className="mt-3 flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-12 text-center">
+      <section className="mt-3 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-12 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-          <Lock aria-hidden className="size-6" strokeWidth={1.75} />
+          <Lock aria-hidden className="size-6" strokeWidth={2.25} />
         </span>
-        <h1 className="text-xl font-semibold text-balance">
+        <h1 className="text-3xl font-bold leading-tight text-balance">
           Ruang belajar ini khusus pemilik kelas
         </h1>
         <p className="max-w-md text-sm text-muted-foreground">

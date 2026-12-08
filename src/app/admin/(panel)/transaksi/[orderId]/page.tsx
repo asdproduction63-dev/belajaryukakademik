@@ -11,7 +11,7 @@ import { findTransaction } from "@/lib/admin/transactions-repository";
 import { formatRupiah } from "@/lib/format";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Detail transaksi — Panel admin" };
+export const metadata: Metadata = { title: "Detail transaksi · Panel admin" };
 
 const dateTime = new Intl.DateTimeFormat("id-ID", {
   day: "numeric",
@@ -46,7 +46,7 @@ export default async function AdminTransactionPage({
 
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="text-2xl font-bold tracking-tight">
+          <h1 className="text-3xl font-bold leading-tight">
             Pesanan {order.orderId.slice(0, 8).toUpperCase()}
           </h1>
           <OrderStatusBadge status={order.status} />
@@ -81,7 +81,7 @@ export default async function AdminTransactionPage({
         <Panel title="Pembayaran">
           <Row label="Metode">{order.method.label}</Row>
           <Row label="Ref. penyedia">
-            <span className="font-mono text-xs">{order.providerRef ?? "—"}</span>
+            <span className="font-mono text-xs">{order.providerRef ?? "Belum ada"}</span>
           </Row>
           <Row label="Dibuat">{at(order.createdAt)}</Row>
           {order.paidAt ? (
@@ -129,7 +129,7 @@ function Panel({
   children: React.ReactNode;
 }) {
   return (
-    <section className={`flex flex-col gap-3 rounded-xl p-4 ring-1 ring-foreground/10 ${className ?? ""}`}>
+    <section className={`flex flex-col gap-3 rounded-2xl p-4 border-2 border-foreground/10 ${className ?? ""}`}>
       <h2 className="font-semibold">{title}</h2>
       <dl className="flex flex-col gap-2 text-sm">{children}</dl>
     </section>

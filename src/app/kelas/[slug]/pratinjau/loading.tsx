@@ -10,7 +10,7 @@ export default function PreviewListLoading() {
       <div className="mt-4 h-4 w-24 rounded bg-muted" />
       <div className="mt-3 h-8 w-3/4 rounded bg-muted" />
       <div className="mt-3 h-4 w-full rounded bg-muted" />
-      <div className="mt-6 flex flex-col gap-px overflow-hidden rounded-xl">
+      <div className="mt-6 flex flex-col gap-px overflow-hidden rounded-2xl">
         {Array.from({ length: 6 }, (_, i) => (
           <div key={i} className="h-16 bg-muted" />
         ))}

@@ -76,13 +76,13 @@ Jika satu rantai DNA berurutan G G A T C T, tuliskan urutan rantai pasangannya.`
 
   "fisika-sma-kelas-10-gerak-dan-hukum-newton#1": `Besaran adalah sesuatu yang dapat diukur dan dinyatakan dengan angka serta satuan. Besaran pokok adalah besaran yang satuannya ditetapkan lebih dulu. Dalam Sistem Internasional (SI) ada tujuh besaran pokok:
 
-1. Panjang — meter (m)
-2. Massa — kilogram (kg)
-3. Waktu — sekon (s)
-4. Kuat arus listrik — ampere (A)
-5. Suhu — kelvin (K)
-6. Jumlah zat — mol (mol)
-7. Intensitas cahaya — kandela (cd)
+1. Panjang: meter (m)
+2. Massa: kilogram (kg)
+3. Waktu: sekon (s)
+4. Kuat arus listrik: ampere (A)
+5. Suhu: kelvin (K)
+6. Jumlah zat: mol (mol)
+7. Intensitas cahaya: kandela (cd)
 
 Besaran turunan disusun dari besaran pokok.
 
@@ -110,11 +110,11 @@ Sebuah mobil bergerak 6 km ke barat, lalu 8 km ke selatan. Berapa besar perpinda
 
   "ipa-kelas-5-tubuh-manusia-dan-lingkungan#1": `Kita bernapas untuk mengambil oksigen dari udara dan membuang karbon dioksida. Udara masuk melewati beberapa organ pernapasan secara berurutan:
 
-1. Hidung — menyaring debu dengan rambut halus dan menghangatkan udara.
-2. Tenggorokan (trakea) — saluran udara menuju paru-paru.
-3. Bronkus — cabang tenggorokan ke paru-paru kanan dan kiri.
-4. Bronkiolus — cabang bronkus yang lebih kecil.
-5. Alveolus — gelembung kecil di paru-paru, tempat oksigen masuk ke darah.
+1. Hidung: menyaring debu dengan rambut halus dan menghangatkan udara.
+2. Tenggorokan (trakea): saluran udara menuju paru-paru.
+3. Bronkus: cabang tenggorokan ke paru-paru kanan dan kiri.
+4. Bronkiolus: cabang bronkus yang lebih kecil.
+5. Alveolus: gelembung kecil di paru-paru, tempat oksigen masuk ke darah.
 
 Contoh:
 Saat menarik napas, otot diafragma turun sehingga rongga dada membesar dan udara masuk. Saat membuang napas, diafragma naik dan udara keluar.

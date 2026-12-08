@@ -78,11 +78,11 @@ export function CourseCatalog({ courses }: { courses: Course[] }) {
       {visible.length > 0 ? (
         <CourseGrid courses={visible} />
       ) : (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center">
+        <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 bg-background px-6 py-14 text-center">
           <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <SearchX className="size-6" strokeWidth={1.75} />
+            <SearchX className="size-6" strokeWidth={2.25} />
           </span>
-          <h3 className="font-semibold">
+          <h3 className="text-xl font-semibold text-balance">
             {filters.query
               ? `Tidak ada kelas yang cocok dengan “${filters.query}”`
               : "Belum ada kelas untuk pilihan ini"}

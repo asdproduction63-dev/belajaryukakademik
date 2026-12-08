@@ -9,7 +9,7 @@ import { safeRedirect } from "@/lib/auth/redirect";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Masuk — BukaKelas",
+  title: "Masuk",
 };
 
 /** Sign-in, then back to `?redirect=`. Signed-in users go there at once. */

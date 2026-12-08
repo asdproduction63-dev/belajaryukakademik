@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import { Swoosh } from "@/components/brand/swoosh";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -12,7 +13,7 @@ import { ownsCourse } from "@/lib/payments/orders";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Pilih metode pembayaran — BukaKelas",
+  title: "Pilih metode pembayaran",
   robots: { index: false },
 };
 
@@ -41,8 +42,8 @@ export default async function PaymentMethodPage({
 
       <header className="mt-4 flex flex-col gap-3">
         <CheckoutSteps current={1} />
-        <h1 className="text-2xl font-bold tracking-tight">
-          Pilih metode pembayaran
+        <h1 className="text-3xl sm:text-4xl font-bold leading-tight">
+          Pilih cara <Swoosh>bayar</Swoosh>
         </h1>
       </header>
 

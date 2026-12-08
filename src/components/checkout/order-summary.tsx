@@ -1,4 +1,5 @@
 import { BookOpen, ShieldCheck } from "lucide-react";
+import { LevelBadge } from "@/components/course/level-badge";
 import Link from "next/link";
 
 import { CourseThumbnail } from "@/components/course/course-thumbnail";
@@ -25,14 +26,14 @@ export function OrderItem({
       <h2 id="order-heading" className="text-lg font-semibold">
         Ringkasan pesanan
       </h2>
-      <div className="flex gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
+      <div className="flex gap-4 rounded-2xl bg-card p-4 border-2 border-foreground/10">
         <CourseThumbnail
           course={course}
           className="aspect-square w-20 shrink-0 self-start rounded-lg sm:w-28 [&>svg]:size-8"
         />
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex flex-wrap gap-1.5">
-            <Badge>{course.level}</Badge>
+            <LevelBadge level={course.level} />
             <Badge variant="secondary">{course.subject}</Badge>
           </div>
           <p className="font-semibold text-balance">{course.title}</p>
@@ -43,7 +44,7 @@ export function OrderItem({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-muted/60 px-4 py-3 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl bg-muted/60 px-4 py-3 text-sm">
         <p className="min-w-0">
           <span className="text-muted-foreground">
             Kelas akan terbuka di akun{" "}
@@ -91,7 +92,7 @@ export function PriceSummary({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10",
+        "flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10",
         className,
       )}
     >
@@ -117,7 +118,7 @@ export function PriceSummary({
       <p className="flex gap-2 text-xs text-muted-foreground">
         <ShieldCheck aria-hidden className="size-4 shrink-0 text-primary" />
         Kelas terbuka otomatis setelah pembayaran berhasil. Data kartu tidak
-        disimpan di BukaKelas.
+        disimpan di BelajarYuk Akademik.
       </p>
     </div>
   );
@@ -146,7 +147,7 @@ function ContinueButton({
 /** Phones: total and the continue button stay in reach below the summary. */
 export function MobileCheckoutBar({ quote }: { quote: CheckoutQuote }) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-paper px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="mx-auto flex max-w-3xl items-center gap-4">
         <div className="shrink-0">
           <p className="text-xs text-muted-foreground">Total</p>

@@ -8,7 +8,7 @@ import { CourseForm } from "@/components/admin/course-form";
 import { requireAdmin } from "@/lib/admin/guard";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Tambah kelas — Panel admin" };
+export const metadata: Metadata = { title: "Tambah kelas · Panel admin" };
 
 /** New course form; the course starts hidden until "Tampilkan di katalog". */
 export default async function NewCoursePage() {
@@ -24,7 +24,7 @@ export default async function NewCoursePage() {
         <ArrowLeft aria-hidden className="size-4" />
         Semua kelas
       </Link>
-      <h1 className="text-2xl font-bold tracking-tight">Tambah kelas</h1>
+      <h1 className="text-3xl font-bold leading-tight">Tambah kelas</h1>
       <CourseForm />
     </div>
   );

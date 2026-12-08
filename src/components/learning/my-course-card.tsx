@@ -1,4 +1,5 @@
 import { CheckCircle2, FileText, PlayCircle } from "lucide-react";
+import { LevelBadge } from "@/components/course/level-badge";
 import Link from "next/link";
 
 import { CourseThumbnail } from "@/components/course/course-thumbnail";
@@ -42,7 +43,7 @@ export function MyCourseCard({
       className={cn(
         // Phone: thumbnail beside the title only, the rest full width.
         // From sm the thumbnail gets its own column.
-        "grid grid-cols-[auto_1fr] gap-3 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:gap-x-4",
+        "grid grid-cols-[auto_1fr] gap-3 rounded-2xl bg-card p-4 border-2 border-foreground/10 sm:gap-x-4",
         isNew && "ring-2 ring-primary",
       )}
     >
@@ -63,7 +64,7 @@ export function MyCourseCard({
             {/* Under a level and subject heading these would repeat it. */}
             {!grouped && (
               <>
-                <Badge variant="secondary">{course.level}</Badge>
+                <LevelBadge level={course.level} />
                 <Badge variant="secondary">{course.subject}</Badge>
               </>
             )}

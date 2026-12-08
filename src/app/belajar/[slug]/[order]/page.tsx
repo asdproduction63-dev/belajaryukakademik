@@ -24,7 +24,7 @@ import {
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Ruang Belajar — BukaKelas",
+  title: "Ruang Belajar",
   robots: { index: false },
 };
 
@@ -73,7 +73,7 @@ export default async function ClassroomLessonPage({
         <p className="text-sm text-muted-foreground">
           Pertemuan {lesson.orderIndex} dari {lessons.length}
         </p>
-        <h1 className="text-2xl font-bold tracking-tight text-balance">
+        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
           {lesson.title}
         </h1>
       </header>
@@ -99,7 +99,7 @@ export default async function ClassroomLessonPage({
           </section>
         ) : (
           !material.videoUrl && (
-            <p className="rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
+            <p className="rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
               Materi pertemuan ini sedang disiapkan pengajar.
             </p>
           )
@@ -139,8 +139,8 @@ export default async function ClassroomLessonPage({
       </article>
 
       {/* Folded: on a phone the full list would push the lesson far up. */}
-      <details className="group mt-8 rounded-xl ring-1 ring-foreground/10 open:ring-0">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 font-semibold hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none group-open:px-0 group-open:hover:bg-transparent [&::-webkit-details-marker]:hidden">
+      <details className="group mt-8 rounded-2xl border-2 border-foreground/10 open:ring-0">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none group-open:px-0 group-open:hover:bg-transparent [&::-webkit-details-marker]:hidden">
           <span>
             Semua pertemuan
             <span className="ml-2 text-sm font-normal text-muted-foreground">

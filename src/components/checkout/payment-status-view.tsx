@@ -86,7 +86,7 @@ export function PaymentStatusView({
     <>
       <header className="mt-4 flex flex-col gap-3">
         <CheckoutSteps current={shown === "paid" ? 2 : 1} />
-        <h1 className="text-2xl font-bold tracking-tight">{HEADING[shown]}</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold leading-tight">{HEADING[shown]}</h1>
         {/* Says the outcome once when it changes; the visible heading is not live. */}
         <p role="status" className="sr-only">
           {shown === "pending" ? "" : HEADING[shown]}
@@ -105,7 +105,7 @@ export function PaymentStatusView({
                 remaining={remaining}
                 expiresAt={order.expiresAt}
               />
-              <section className="flex flex-col items-center gap-3 rounded-xl bg-card px-6 py-10 text-center ring-1 ring-foreground/10">
+              <section className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-10 text-center border-2 border-foreground/10">
                 <span className="relative flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Loader2
                     aria-hidden
@@ -166,9 +166,9 @@ export function PaymentStatusView({
 
 function PaidNotice({ order }: { order: Order }) {
   return (
-    <section className="flex flex-col items-center gap-3 rounded-xl bg-card px-6 py-10 text-center ring-1 ring-foreground/10">
+    <section className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-10 text-center border-2 border-foreground/10">
       <span className="flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-        <CheckCircle2 aria-hidden className="size-7" strokeWidth={1.75} />
+        <CheckCircle2 aria-hidden className="size-7" strokeWidth={2.25} />
       </span>
       <h2 className="font-semibold">Kelas sudah terbuka di akunmu</h2>
       <p className="max-w-sm text-sm text-muted-foreground">

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { AdminNav } from "@/components/admin/admin-nav";
 
 export const metadata: Metadata = {
-  title: "Panel admin — BukaKelas",
+  title: "Panel admin",
   robots: { index: false },
 };
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-16">
-      <p className="text-xs font-semibold tracking-wide text-primary uppercase">
+      <p className="font-display text-lg font-semibold text-primary">
         Panel admin
       </p>
       <div className="mt-4 grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start">

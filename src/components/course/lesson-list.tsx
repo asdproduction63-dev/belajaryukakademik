@@ -47,11 +47,11 @@ export function LessonList({
       )}
 
       {lessons.length === 0 ? (
-        <p className="rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
+        <p className="rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
           Daftar pertemuan sedang disiapkan.
         </p>
       ) : (
-        <ol className="divide-y overflow-hidden rounded-xl ring-1 ring-foreground/10">
+        <ol className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/10">
           {lessons.map((lesson) =>
             lesson.isPreview ? (
               <PreviewLesson key={lesson.id} lesson={lesson} />

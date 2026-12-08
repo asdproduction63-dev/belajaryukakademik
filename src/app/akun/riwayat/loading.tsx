@@ -8,7 +8,7 @@ export default function HistoryLoading() {
       </div>
       <div className="mt-3 flex flex-col gap-3">
         {[0, 1, 2, 3].map((row) => (
-          <div key={row} className="h-32 rounded-xl bg-muted sm:h-28" />
+          <div key={row} className="h-32 rounded-2xl bg-muted sm:h-28" />
         ))}
       </div>
     </div>

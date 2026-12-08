@@ -11,7 +11,7 @@ import { loadOrder } from "@/lib/payments/load-order";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Instruksi pembayaran — BukaKelas",
+  title: "Instruksi pembayaran",
   robots: { index: false },
 };
 
@@ -40,7 +40,7 @@ export default async function PaymentPage({
 
       <header className="mt-4 flex flex-col gap-3">
         <CheckoutSteps current={1} />
-        <h1 className="text-2xl font-bold tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-bold leading-tight">
           Pembayaran pesanan
         </h1>
       </header>

@@ -8,10 +8,10 @@ export default function RetryPaymentLoading() {
     >
       <div className="mt-5 h-5 w-36 rounded bg-muted" />
       <div className="mt-4 h-8 w-40 rounded bg-muted" />
-      <div className="mt-4 h-28 rounded-xl bg-muted" />
+      <div className="mt-4 h-28 rounded-2xl bg-muted" />
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="h-72 rounded-xl bg-muted" />
-        <div className="h-56 rounded-xl bg-muted" />
+        <div className="h-72 rounded-2xl bg-muted" />
+        <div className="h-56 rounded-2xl bg-muted" />
       </div>
     </main>
   );

@@ -42,7 +42,7 @@ export const PAYMENT_METHODS: PaymentMethod[] = [
     id: "card",
     group: "card",
     label: "Visa, Mastercard, JCB",
-    hint: "Data kartu diproses penyedia pembayaran, tidak disimpan di BukaKelas",
+    hint: "Data kartu diproses penyedia pembayaran, tidak disimpan di BelajarYuk Akademik",
     fee: { flat: 2000, percent: 2.9 },
   },
 ];

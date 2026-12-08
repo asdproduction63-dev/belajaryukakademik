@@ -12,7 +12,7 @@ import { findAdminCourse } from "@/lib/admin/courses-repository";
 import { listAdminLessons } from "@/lib/admin/lessons-repository";
 import { routes } from "@/lib/routes";
 
-export const metadata: Metadata = { title: "Pertemuan kelas — Panel admin" };
+export const metadata: Metadata = { title: "Pertemuan kelas · Panel admin" };
 
 /** The lessons of one course: their order, videos, text, and free previews. */
 export default async function AdminLessonsPage({
@@ -41,7 +41,7 @@ export default async function AdminLessonsPage({
       </Link>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight">Pertemuan</h1>
+          <h1 className="text-3xl font-bold leading-tight">Pertemuan</h1>
           <p className="mt-1 text-sm text-balance text-muted-foreground">
             {course.title}
           </p>

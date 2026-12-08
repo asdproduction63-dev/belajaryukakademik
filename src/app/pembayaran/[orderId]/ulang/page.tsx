@@ -18,7 +18,7 @@ import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Bayar ulang — BukaKelas",
+  title: "Bayar ulang",
   robots: { index: false },
 };
 
@@ -68,11 +68,11 @@ export default async function RetryPaymentPage({
         Kembali ke riwayat
       </Link>
 
-      <h1 className="mt-3 text-2xl font-bold tracking-tight">Bayar ulang</h1>
+      <h1 className="mt-3 text-3xl sm:text-4xl font-bold leading-tight">Bayar ulang</h1>
 
       <section
         aria-label="Pesanan sebelumnya"
-        className="mt-4 flex flex-col gap-2 rounded-xl bg-muted/50 p-4 text-sm"
+        className="mt-4 flex flex-col gap-2 rounded-2xl bg-muted/50 p-4 text-sm"
       >
         <div className="flex flex-wrap items-center gap-2">
           <OrderStatusBadge status={item.status} />
@@ -133,7 +133,7 @@ function Notice({
   action: string;
 }) {
   return (
-    <section className="mt-6 flex flex-col items-start gap-3 rounded-xl p-5 ring-1 ring-foreground/10">
+    <section className="mt-6 flex flex-col items-start gap-3 rounded-2xl p-5 border-2 border-foreground/10">
       <h2 className="font-semibold">{title}</h2>
       <p className="text-sm text-muted-foreground">{text}</p>
       <Link

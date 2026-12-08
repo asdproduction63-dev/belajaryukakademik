@@ -71,7 +71,7 @@ export function CourseOverview({
 
 function Fallback({ children }: { children: React.ReactNode }) {
   return (
-    <p className="rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
+    <p className="rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
       {children}
     </p>
   );

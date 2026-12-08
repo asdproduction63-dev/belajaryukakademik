@@ -137,12 +137,16 @@ const DEMO_ENROLLMENTS: [slug: string, enrolledAt: string, lessonsDone: number |
 const DEMO_PASSWORD = "BelajarDemo2026";
 const DEMO_USERS: NewUserRow[] = [
   { id: DEMO_USER_ID, name: "Siswa Demo", email: "siswa@contoh.test", role: "student" },
-  { id: "u-admin", name: "Admin BukaKelas", email: "admin@contoh.test", role: "admin" },
+  { id: "u-admin", name: "Admin BelajarYuk", email: "admin@contoh.test", role: "admin" },
 ];
 
 async function seedDemoUsers() {
-  const result = await db.insert(users).values(DEMO_USERS).onConflictDoNothing();
-  console.log(`Seeded ${result.rowCount ?? 0} demo users.`);
+  // Names follow the seed (the product was renamed); email, role and password stay.
+  const result = await db
+    .insert(users)
+    .values(DEMO_USERS)
+    .onConflictDoUpdate({ target: users.id, set: { name: sql`excluded.name` } });
+  console.log(`Seeded ${result.rowCount ?? 0} demo users (new or renamed).`);
 
   // Better Auth keeps the password hash on a "credential" account per user.
   const hash = await hashPassword(DEMO_PASSWORD);

@@ -9,7 +9,7 @@ export default function PreviewLessonLoading() {
       <div className="mt-5 h-5 w-40 rounded bg-muted" />
       <div className="mt-4 h-4 w-56 rounded bg-muted" />
       <div className="mt-2 h-8 w-2/3 rounded bg-muted" />
-      <div className="mt-5 aspect-video rounded-xl bg-muted" />
+      <div className="mt-5 aspect-video rounded-2xl bg-muted" />
       <div className="mt-5 h-16 rounded bg-muted" />
     </main>
   );

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { headers } from "next/headers";
+import { connection } from "next/server";
 import { cache } from "react";
 
 import type { UserRole } from "@/db/schema";
@@ -20,6 +21,8 @@ export type SessionUser = {
  * its helpers all ask.
  */
 export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
+  // Request-time only: the session lookup hits the database, which reads the clock.
+  await connection();
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
   const { id, name, email, role } = session.user;

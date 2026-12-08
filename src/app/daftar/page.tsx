@@ -9,7 +9,7 @@ import { safeRedirect } from "@/lib/auth/redirect";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Daftar — BukaKelas",
+  title: "Daftar",
 };
 
 /**

@@ -15,7 +15,7 @@ import { formatRupiah } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Transaksi — Panel admin" };
+export const metadata: Metadata = { title: "Transaksi · Panel admin" };
 
 const dateTime = new Intl.DateTimeFormat("id-ID", {
   day: "numeric",
@@ -52,7 +52,7 @@ export default async function AdminTransactionsPage({
   return (
     <div className="flex flex-col gap-4">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">Transaksi</h1>
+        <h1 className="text-3xl font-bold leading-tight">Transaksi</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {list.total} pesanan · lunas{" "}
           <span className="font-medium text-foreground tabular-nums">
@@ -108,7 +108,7 @@ export default async function AdminTransactionsPage({
       </nav>
 
       {shown.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed px-6 py-12 text-center">
+        <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-12 text-center">
           <p className="font-medium">Tidak ada pesanan yang cocok</p>
           <p className="text-sm text-muted-foreground">
             Coba kata kunci lain atau lihat semua status.
@@ -121,7 +121,7 @@ export default async function AdminTransactionsPage({
           </Link>
         </div>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl ring-1 ring-foreground/10">
+        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/10">
           {shown.map((item) => (
             <li key={item.orderId}>
               <Link

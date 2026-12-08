@@ -1,0 +1,60 @@
+import Link from "next/link";
+
+import { LogoLink } from "@/components/brand/logo";
+import { routes } from "@/lib/routes";
+
+const BANKS = ["BCA", "BNI", "BRI", "Mandiri", "Permata"];
+
+/**
+ * Indigo band that closes every page: the logo made for dark backgrounds, the
+ * pages that exist, and how payment works. Only real links.
+ */
+export function SiteFooter() {
+  return (
+    <footer className="mt-auto bg-foreground text-paper">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1.2fr] sm:gap-10 sm:py-12">
+        <div className="flex flex-col gap-3">
+          <LogoLink tone="gelap" className="self-start" />
+          <p className="max-w-xs text-sm leading-relaxed text-paper/80">
+            Kelas online SD, SMP, dan SMA. Harga tertulis di depan, bayar sekali,
+            kelas terbuka selamanya di akunmu.
+          </p>
+        </div>
+
+        <nav aria-label="Halaman" className="flex flex-col gap-1 text-sm">
+          <p className="mb-1 font-display text-base font-semibold">Jelajahi</p>
+          <FooterLink href={routes.catalog}>Katalog kelas</FooterLink>
+          <FooterLink href={routes.myCourses}>Kelas Saya</FooterLink>
+          <FooterLink href={routes.signUp}>Daftar akun</FooterLink>
+          <FooterLink href={routes.signIn}>Masuk</FooterLink>
+          <FooterLink href={routes.terms}>Syarat & Ketentuan</FooterLink>
+          <FooterLink href={routes.privacy}>Kebijakan Privasi</FooterLink>
+        </nav>
+
+        <div className="flex flex-col gap-2 text-sm">
+          <p className="font-display text-base font-semibold">Cara bayar</p>
+          <p className="leading-relaxed text-paper/80">
+            QRIS, virtual account {BANKS.join(", ")}, atau kartu Visa,
+            Mastercard, JCB. Status dicek otomatis, kelas terbuka begitu lunas.
+          </p>
+        </div>
+      </div>
+      <div className="border-t border-paper/15">
+        <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-paper/70">
+          © 2026 BelajarYuk!! Akademik
+        </p>
+      </div>
+    </footer>
+  );
+}
+
+function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="-mx-2 inline-flex min-h-11 items-center self-start rounded-md px-2 text-paper/85 underline-offset-4 hover:text-paper hover:underline focus-visible:ring-2 focus-visible:ring-kunyit focus-visible:outline-none sm:min-h-8"
+    >
+      {children}
+    </Link>
+  );
+}

@@ -1,4 +1,5 @@
 import { GraduationCap, Search } from "lucide-react";
+import { Swoosh } from "@/components/brand/swoosh";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -11,7 +12,7 @@ import { getMyCourses, groupByLevel } from "@/lib/learning/my-courses";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Kelas Saya — BukaKelas",
+  title: "Kelas Saya",
   robots: { index: false },
 };
 
@@ -40,7 +41,7 @@ export default async function MyCoursesPage({
     <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-6 pb-16">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold tracking-tight">Kelas Saya</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold leading-tight">Kelas <Swoosh>Saya</Swoosh></h1>
           {courses.length > 0 && (
             <p className="text-sm text-muted-foreground">
               {courses.length} kelas
@@ -63,9 +64,9 @@ export default async function MyCoursesPage({
       </header>
 
       {courses.length === 0 ? (
-        <section className="mt-8 flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center">
+        <section className="mt-8 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-14 text-center">
           <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-            <GraduationCap className="size-6" strokeWidth={1.75} />
+            <GraduationCap className="size-6" strokeWidth={2.25} />
           </span>
           <h2 className="font-semibold">Belum ada kelas di sini</h2>
           <p className="max-w-sm text-sm text-muted-foreground">

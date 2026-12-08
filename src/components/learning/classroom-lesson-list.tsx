@@ -26,7 +26,7 @@ export function ClassroomLessonList({
   return (
     <ol
       className={cn(
-        "divide-y overflow-hidden rounded-xl ring-1 ring-foreground/10",
+        "divide-y overflow-hidden rounded-2xl border-2 border-foreground/10",
         className,
       )}
     >

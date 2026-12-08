@@ -9,7 +9,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: ui-monospace, monospace;
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+  --color-paper: var(--paper);
+  --color-violet: var(--violet);
+  --color-kunyit: var(--kunyit);
+  --color-kunyit-foreground: var(--kunyit-foreground);
+  --shadow-sticker: 3px 3px 0 0 var(--foreground);
+  --shadow-sticker-sm: 2px 2px 0 0 var(--foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -42,79 +49,54 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-xl: calc(var(--radius) * 1.15);
+  --radius-2xl: calc(var(--radius) * 1.45);
+  --radius-3xl: calc(var(--radius) * 2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+ * BelajarYuk!! Akademik, light theme only (see DESIGN.md).
+ * Cream page, paper surfaces, indigo ink text. Indigo and violet come from the
+ * logo; kunyit (turmeric yellow) is the single accent, kept for prices and SD.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.48 0.15 255);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.62 0.14 255);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #fbf6ec;
+  --foreground: #1f1b4d;
+  --paper: #fffdf8;
+  --card: var(--paper);
+  --card-foreground: #1f1b4d;
+  --popover: var(--paper);
+  --popover-foreground: #1f1b4d;
+  --primary: #4338ca;
+  --primary-foreground: #fffdf8;
+  --violet: #6d28d9;
+  --kunyit: #f6b73c;
+  --kunyit-foreground: #1f1b4d;
+  --secondary: #efe6f9;
+  --secondary-foreground: #4c1d95;
+  --muted: #f3ecdd;
+  --muted-foreground: #5b567e;
+  --accent: #e9e7fb;
+  --accent-foreground: #312a9e;
+  --destructive: #b42318;
+  --border: #e3d8c3;
+  --input: #cbbd9f;
+  --ring: #4338ca;
+  --chart-1: #4338ca;
+  --chart-2: #6d28d9;
+  --chart-3: #f6b73c;
+  --chart-4: #8b86b8;
+  --chart-5: #1f1b4d;
+  --radius: 0.875rem;
+  --sidebar: var(--paper);
+  --sidebar-foreground: #1f1b4d;
+  --sidebar-primary: #4338ca;
+  --sidebar-primary-foreground: #fffdf8;
+  --sidebar-accent: #e9e7fb;
+  --sidebar-accent-foreground: #312a9e;
+  --sidebar-border: #e3d8c3;
+  --sidebar-ring: #4338ca;
 }
 
 @layer base {
@@ -128,5 +110,41 @@
     @apply font-sans;
     /* Rows and buttons draw their own :active feedback on touch screens. */
     -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.005em;
+  }
+  /* Every enabled control says it can be clicked; disabled ones say they cannot. */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="tab"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  /* Icons as thick as the letters of the logo, so they look drawn by the same hand. */
+  svg.lucide {
+    stroke-width: 2.25;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

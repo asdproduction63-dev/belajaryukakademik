@@ -7,7 +7,7 @@ import { CourseOverview } from "@/components/course/course-overview";
 import { CourseThumbnail } from "@/components/course/course-thumbnail";
 import { LessonList } from "@/components/course/lesson-list";
 import { MobileBuyBar, PurchaseCard } from "@/components/course/purchase-card";
-import { Badge } from "@/components/ui/badge";
+import { LevelBadge } from "@/components/course/level-badge";
 import {
   getLessonsForCourse,
   getPublishedCourseBySlug,
@@ -28,12 +28,12 @@ export async function generateMetadata({
 }: PageProps<"/kelas/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const course = await getPublishedCourseBySlug(slug);
-  if (!course) return { title: "Kelas tidak tersedia — BukaKelas" };
+  if (!course) return { title: "Kelas tidak tersedia" };
   return {
-    title: `${course.title} — BukaKelas`,
+    title: `${course.title}`,
     description:
       course.description ||
-      `Kelas ${course.subject} jenjang ${course.level} di BukaKelas, harga jelas dan akses langsung setelah bayar.`,
+      `Kelas ${course.subject} jenjang ${course.level} di BelajarYuk Akademik, harga jelas dan akses langsung setelah bayar.`,
   };
 }
 
@@ -54,7 +54,7 @@ export default async function CourseDetailPage({
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 lg:pb-16">
         <Link
           href={routes.catalog}
-          className="mt-5 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-4" />
           Kembali ke katalog
@@ -65,17 +65,19 @@ export default async function CourseDetailPage({
             <header className="flex flex-col gap-3">
               <CourseThumbnail
                 course={course}
-                className="aspect-[5/2] rounded-xl sm:aspect-[16/9] lg:hidden [&>svg]:size-10 sm:[&>svg]:size-14"
+                className="aspect-[5/2] rounded-2xl border-2 border-foreground/10 sm:aspect-[3/1] lg:hidden"
               />
-              <div className="flex flex-wrap gap-1.5">
-                <Badge>{course.level}</Badge>
-                <Badge variant="secondary">{course.subject}</Badge>
+              <div className="hidden flex-wrap gap-1.5 lg:flex">
+                <LevelBadge level={course.level} />
+                <span className="inline-flex h-6 items-center rounded-md bg-muted px-2 text-sm font-semibold">
+                  {course.subject}
+                </span>
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+              <h1 className="text-3xl leading-tight font-bold text-balance sm:text-[2.6rem]">
                 {course.title}
               </h1>
               <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                <BookOpen className="size-4" />
+                <BookOpen aria-hidden className="size-4" />
                 {course.lessonCount} pertemuan · video dan materi teks
               </p>
             </header>

@@ -76,7 +76,7 @@ function FilterRow({
 }) {
   return (
     <div role="group" aria-label={label} className="flex items-center gap-3">
-      <span className="w-14 shrink-0 text-sm font-medium text-muted-foreground sm:w-16">
+      <span className="w-14 shrink-0 font-display text-base font-semibold sm:w-16">
         {label}
       </span>
       {/* Scrolls sideways on phones instead of wrapping into a tall block. */}
@@ -105,10 +105,10 @@ function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+        "inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border-2 px-4 text-sm font-semibold whitespace-nowrap transition-colors focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none sm:h-10",
         active
-          ? "border-primary bg-primary text-primary-foreground"
-          : "bg-background text-foreground hover:bg-muted",
+          ? "border-foreground bg-foreground text-paper"
+          : "border-foreground/20 bg-paper text-foreground hover:border-foreground/50",
         empty && "text-muted-foreground",
       )}
     >
@@ -116,7 +116,7 @@ function Chip({
       <span
         className={cn(
           "text-xs tabular-nums",
-          active ? "text-primary-foreground/80" : "text-muted-foreground",
+          active ? "text-paper/75" : "text-muted-foreground",
         )}
       >
         {count}

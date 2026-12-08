@@ -224,7 +224,7 @@ export function CourseForm({
         />
       </fieldset>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-xl p-4 ring-1 ring-foreground/10 has-focus-visible:ring-2 has-focus-visible:ring-ring">
+      <label className="flex cursor-pointer items-start gap-3 rounded-2xl p-4 border-2 border-foreground/10 has-focus-visible:ring-2 has-focus-visible:ring-ring">
         <input
           type="checkbox"
           name="isPublished"

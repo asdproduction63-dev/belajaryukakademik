@@ -12,13 +12,13 @@ export default function PaymentMethodLoading() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="flex flex-col gap-2">
           <div className="mb-2 h-6 w-32 rounded bg-muted" />
-          <div className="h-16 rounded-xl bg-muted" />
+          <div className="h-16 rounded-2xl bg-muted" />
           <div className="mt-4 mb-2 h-6 w-48 rounded bg-muted" />
-          <div className="h-16 rounded-xl bg-muted" />
-          <div className="h-16 rounded-xl bg-muted" />
-          <div className="h-16 rounded-xl bg-muted" />
+          <div className="h-16 rounded-2xl bg-muted" />
+          <div className="h-16 rounded-2xl bg-muted" />
+          <div className="h-16 rounded-2xl bg-muted" />
         </div>
-        <div className="h-72 rounded-xl bg-muted" />
+        <div className="h-72 rounded-2xl bg-muted" />
       </div>
     </main>
   );

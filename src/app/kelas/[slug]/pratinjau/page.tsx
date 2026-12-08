@@ -27,7 +27,7 @@ export async function generateMetadata({
   const course = await getPublishedCourseBySlug(slug);
   return {
     title: course
-      ? `Materi gratis: ${course.title} — BukaKelas`
+      ? `Materi gratis: ${course.title}`
       : "Kelas tidak tersedia",
   };
 }
@@ -58,7 +58,7 @@ export default async function PreviewListPage({
 
       <header className="mt-4 flex flex-col gap-2">
         <p className="text-sm font-medium text-primary">Materi gratis</p>
-        <h1 className="text-2xl font-bold tracking-tight text-balance">
+        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
           {course.title}
         </h1>
         <p className="text-muted-foreground">
@@ -69,11 +69,11 @@ export default async function PreviewListPage({
       </header>
 
       {lessons.length === 0 ? (
-        <p className="mt-6 rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
+        <p className="mt-6 rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
           Daftar materi sedang disiapkan.
         </p>
       ) : (
-        <ol className="mt-6 divide-y overflow-hidden rounded-xl ring-1 ring-foreground/10">
+        <ol className="mt-6 divide-y overflow-hidden rounded-2xl border-2 border-foreground/10">
           {lessons.map((lesson) => (
             <li key={lesson.id}>
               <LessonCard
@@ -87,7 +87,7 @@ export default async function PreviewListPage({
         </ol>
       )}
 
-      <section className="mt-6 flex flex-col gap-3 rounded-xl bg-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="mt-6 flex flex-col gap-3 rounded-2xl bg-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold">Buka semua {lessons.length} materi</p>
           <p className="text-sm text-muted-foreground">

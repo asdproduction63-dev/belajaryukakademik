@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import { Swoosh } from "@/components/brand/swoosh";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -16,7 +17,7 @@ import { ownsCourse } from "@/lib/payments/orders";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Ringkasan pesanan — BukaKelas",
+  title: "Ringkasan pesanan",
   robots: { index: false },
 };
 
@@ -48,8 +49,8 @@ export default async function CheckoutPage({
 
         <header className="mt-4 flex flex-col gap-3">
           <CheckoutSteps current={0} />
-          <h1 className="text-2xl font-bold tracking-tight">
-            Periksa pesananmu
+          <h1 className="text-3xl sm:text-4xl font-bold leading-tight">
+            Periksa <Swoosh>pesananmu</Swoosh>
           </h1>
         </header>
 

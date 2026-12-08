@@ -7,9 +7,9 @@ import { routes } from "@/lib/routes";
 /** Shown on admin pages to a signed-in user without the admin role. */
 export function AdminForbidden() {
   return (
-    <section className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center">
+    <section className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-14 text-center">
       <span className="flex size-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-        <ShieldAlert aria-hidden className="size-6" strokeWidth={1.75} />
+        <ShieldAlert aria-hidden className="size-6" strokeWidth={2.25} />
       </span>
       <h2 className="font-semibold">Halaman ini khusus admin</h2>
       <p className="max-w-sm text-sm text-muted-foreground">

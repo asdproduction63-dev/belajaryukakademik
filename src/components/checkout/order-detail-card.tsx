@@ -4,7 +4,7 @@ import type { Order } from "@/lib/payments/types";
 /** What this order costs and its number, shown beside every payment step. */
 export function OrderDetailCard({ order }: { order: Order }) {
   return (
-    <div className="flex flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
       <h2 className="font-semibold">Rincian pesanan</h2>
       <dl className="flex flex-col gap-2 text-sm">
         <div className="flex items-baseline justify-between gap-4">

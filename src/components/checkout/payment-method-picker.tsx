@@ -1,6 +1,7 @@
 "use client";
 
 import { CreditCard, Landmark, QrCode, ShieldCheck } from "lucide-react";
+import Link from "next/link";
 import { useActionState, useState } from "react";
 
 import { PriceTag } from "@/components/course/price-tag";
@@ -15,6 +16,7 @@ import {
   type PaymentGroup,
 } from "@/lib/checkout/payment-methods";
 import { formatRupiah } from "@/lib/format";
+import { routes } from "@/lib/routes";
 import { startPayment, type StartPaymentState } from "@/lib/payments/actions";
 import { cn } from "@/lib/utils";
 
@@ -73,7 +75,7 @@ export function PaymentMethodPicker({
                   (item) => (
                     <label
                       key={item.id}
-                      className="flex cursor-pointer items-center gap-3 rounded-xl bg-card px-4 py-3 ring-1 ring-foreground/10 transition-colors hover:bg-muted/50 has-checked:bg-primary/5 has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
+                      className="flex cursor-pointer items-center gap-3 rounded-2xl bg-card px-4 py-3 border-2 border-foreground/10 transition-colors hover:bg-muted/50 has-checked:bg-primary/5 has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
                     >
                       <input
                         type="radio"
@@ -107,7 +109,7 @@ export function PaymentMethodPicker({
         </div>
 
         <aside className="lg:sticky lg:top-20">
-          <div className="flex flex-col gap-4 rounded-xl bg-card p-5 ring-1 ring-foreground/10">
+          <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
             <h2 className="font-semibold">Rincian pembayaran</h2>
             <dl className="flex flex-col gap-2 text-sm">
               <div className="flex items-baseline justify-between gap-4">
@@ -119,7 +121,7 @@ export function PaymentMethodPicker({
               <div className="flex items-baseline justify-between gap-4 text-muted-foreground">
                 <dt>Biaya {method ? method.label : "metode pembayaran"}</dt>
                 <dd className="shrink-0 tabular-nums">
-                  {method ? formatRupiah(fee) : "—"}
+                  {method ? formatRupiah(fee) : "Pilih metode"}
                 </dd>
               </div>
               <div className="mt-1 flex items-baseline justify-between gap-4 border-t pt-3 text-base font-semibold">
@@ -153,11 +155,18 @@ export function PaymentMethodPicker({
               Status pembayaran diperbarui otomatis. Kelas langsung terbuka
               setelah pembayaran berhasil.
             </p>
+            <p className="text-xs leading-relaxed text-muted-foreground">
+              Dengan membayar, kamu menyetujui{" "}
+              <Link href={routes.terms} target="_blank" className="font-semibold text-primary underline underline-offset-4">
+                Syarat & Ketentuan
+              </Link>
+              , termasuk aturan pengembalian dana.
+            </p>
           </div>
         </aside>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-paper px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="mx-auto flex max-w-3xl items-center gap-4">
           <div className="shrink-0">
             <p className="text-xs text-muted-foreground">Total</p>

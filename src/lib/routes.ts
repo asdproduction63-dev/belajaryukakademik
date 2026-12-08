@@ -31,6 +31,9 @@ export const routes = {
   adminSignIn: "/admin/masuk",
   adminSignInThen: (path: string) =>
     `/admin/masuk?redirect=${encodeURIComponent(path)}`,
+  /** Legal pages, linked from the footer, sign-up and payment. */
+  terms: "/syarat-ketentuan",
+  privacy: "/kebijakan-privasi",
   signIn: "/masuk",
   signUp: "/daftar",
   /** Auth pages that return the user to `path` afterwards (PRD user flow step 4). */

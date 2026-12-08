@@ -41,7 +41,7 @@ export function LessonDoneButton({
   return (
     <section
       aria-label="Status pertemuan"
-      className="flex flex-col gap-3 rounded-xl bg-muted/60 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+      className="flex flex-col gap-3 rounded-2xl bg-muted/60 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
     >
       <p aria-live="polite" className="flex items-center gap-2 text-sm">
         {done ? (

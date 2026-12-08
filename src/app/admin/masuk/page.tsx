@@ -9,7 +9,7 @@ import { safeRedirect } from "@/lib/auth/redirect";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Masuk admin — BukaKelas",
+  title: "Masuk admin",
   robots: { index: false },
 };
 
@@ -31,7 +31,7 @@ export default async function AdminSignInPage({
   return (
     <AuthShell
       title="Masuk panel admin"
-      description="Khusus pengelola BukaKelas: atur kelas, materi, dan pantau transaksi."
+      description="Khusus pengelola BelajarYuk Akademik: atur kelas, materi, dan pantau transaksi."
       footer={
         <>
           Kamu siswa?{" "}

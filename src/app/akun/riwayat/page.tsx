@@ -12,7 +12,7 @@ import { formatRupiah } from "@/lib/format";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Riwayat transaksi — BukaKelas",
+  title: "Riwayat transaksi",
   robots: { index: false },
 };
 
@@ -28,9 +28,9 @@ export default async function HistoryPage() {
 
   if (items.length === 0) {
     return (
-      <section className="flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-14 text-center">
+      <section className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-14 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
-          <Receipt aria-hidden className="size-6" strokeWidth={1.75} />
+          <Receipt aria-hidden className="size-6" strokeWidth={2.25} />
         </span>
         <h2 className="font-semibold">Belum ada transaksi</h2>
         <p className="max-w-sm text-sm text-muted-foreground">

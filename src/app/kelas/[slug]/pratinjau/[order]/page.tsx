@@ -35,8 +35,8 @@ async function load(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const data = await load(params);
-  if (!data) return { title: "Materi tidak ditemukan — BukaKelas" };
-  return { title: `${data.lesson.title} · ${data.course.title} — BukaKelas` };
+  if (!data) return { title: "Materi tidak ditemukan" };
+  return { title: `${data.lesson.title} · ${data.course.title}` };
 }
 
 export default async function PreviewLessonPage({ params }: Props) {
@@ -67,7 +67,7 @@ export default async function PreviewLessonPage({ params }: Props) {
         <p className="text-sm text-muted-foreground">
           {course.title} · Pertemuan {lesson.orderIndex} dari {lessons.length}
         </p>
-        <h1 className="text-2xl font-bold tracking-tight text-balance">
+        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
           {lesson.title}
         </h1>
       </header>
@@ -98,9 +98,9 @@ export default async function PreviewLessonPage({ params }: Props) {
           </nav>
         </article>
       ) : (
-        <div className="mt-5 flex flex-col items-center gap-3 rounded-xl border border-dashed px-6 py-12 text-center">
+        <div className="mt-5 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-12 text-center">
           <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
-            <Lock className="size-6" strokeWidth={1.75} />
+            <Lock className="size-6" strokeWidth={2.25} />
           </span>
           <h2 className="font-semibold">
             Materi ini terbuka setelah kamu membeli kelas
@@ -112,7 +112,7 @@ export default async function PreviewLessonPage({ params }: Props) {
         </div>
       )}
 
-      <section className="mt-8 flex flex-col gap-3 rounded-xl bg-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="mt-8 flex flex-col gap-3 rounded-2xl bg-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold">
             Lanjut belajar semua {lessons.length} pertemuan

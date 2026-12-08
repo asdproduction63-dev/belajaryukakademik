@@ -33,7 +33,7 @@ export default async function AccountPage() {
     <div className="flex flex-col gap-6">
       <section
         aria-labelledby="profile-heading"
-        className="flex flex-wrap items-center gap-4 rounded-xl p-5 ring-1 ring-foreground/10"
+        className="flex flex-wrap items-center gap-4 rounded-2xl p-5 border-2 border-foreground/10"
       >
         <span
           aria-hidden
@@ -98,7 +98,7 @@ function SummaryLink({
   return (
     <Link
       href={href}
-      className="flex min-h-16 flex-col gap-1.5 rounded-xl p-3 ring-1 sm:flex-row sm:items-center sm:gap-3 sm:p-4 ring-foreground/10 transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      className="flex min-h-16 flex-col gap-1.5 rounded-2xl p-3 ring-1 sm:flex-row sm:items-center sm:gap-3 sm:p-4 ring-foreground/10 transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
     >
       <Icon
         aria-hidden

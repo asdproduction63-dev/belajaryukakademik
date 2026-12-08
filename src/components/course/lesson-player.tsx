@@ -22,13 +22,13 @@ export function LessonPlayer({
         preload="metadata"
         playsInline
         aria-label={`Video: ${lesson.title}`}
-        className="aspect-video w-full rounded-xl bg-black"
+        className="aspect-video w-full rounded-2xl bg-black"
       />
     );
   }
 
   return (
-    <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl bg-foreground/90 text-background">
+    <div className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-2xl bg-foreground/90 text-background">
       <PlayCircle aria-hidden className="size-14" strokeWidth={1.25} />
       <p className="px-6 text-center text-sm text-background/80">
         Video contoh untuk {lesson.title}

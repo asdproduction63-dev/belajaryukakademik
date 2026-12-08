@@ -27,7 +27,7 @@ export function MockPaymentControls({
   return (
     <aside
       aria-label="Mode uji pembayaran"
-      className="flex flex-col gap-3 rounded-xl border border-dashed border-amber-400 bg-amber-50/50 p-4 text-sm dark:bg-amber-950/20"
+      className="flex flex-col gap-3 rounded-2xl border-2 border-dashed border-foreground/20 border-amber-400 bg-amber-50/50 p-4 text-sm dark:bg-amber-950/20"
     >
       <p className="flex items-center gap-2 font-medium">
         <FlaskConical aria-hidden className="size-4 text-amber-600" />
