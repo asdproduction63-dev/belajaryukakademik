@@ -1,7 +1,8 @@
-import { ChevronRight, FileText, Lock, PlayCircle } from "lucide-react";
+import { CalendarClock, ChevronRight, FileText, Lock, PlayCircle } from "lucide-react";
 import Link from "next/link";
 
 import type { Course, Lesson } from "@/lib/courses/types";
+import { formatSchedule } from "@/lib/meetings";
 import { cn } from "@/lib/utils";
 
 import { LockedLessonDialog } from "./locked-lesson-dialog";
@@ -78,7 +79,12 @@ export function LessonNumber({
 }
 
 export function LessonTitle({ lesson }: { lesson: Lesson }) {
-  const Icon = lesson.videoUrl ? PlayCircle : FileText;
+  const Icon = lesson.videoUrl ? PlayCircle : lesson.startsAt !== null ? CalendarClock : FileText;
+  const kindLabel = lesson.videoUrl
+    ? "Rekaman + materi"
+    : lesson.startsAt !== null
+      ? `Live ${formatSchedule(lesson.startsAt)}`
+      : "Materi teks";
   return (
     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
       <span
@@ -93,7 +99,7 @@ export function LessonTitle({ lesson }: { lesson: Lesson }) {
       <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1">
           <Icon aria-hidden className="size-3.5" />
-          {lesson.videoUrl ? "Video + materi" : "Materi teks"}
+          {kindLabel}
         </span>
         <AccessLabel isPreview={lesson.isPreview} />
       </span>

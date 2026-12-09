@@ -24,6 +24,7 @@ export default async function SignUpPage({ searchParams }: PageProps<"/daftar">)
   const buying = redirectTo.startsWith("/kelas/") || redirectTo.startsWith("/checkout/");
   return (
     <AuthShell
+      variant="signup"
       title="Buat akun"
       description={
         buying

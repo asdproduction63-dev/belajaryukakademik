@@ -32,6 +32,7 @@ function buildLessons(course: Course): Lesson[] {
       content:
         (isPreview && PREVIEW_MATERIAL[`${course.slug}#${i + 1}`]) || summary,
       isPreview,
+      startsAt: null,
     });
   }
   if (taught < total) {
@@ -44,6 +45,7 @@ function buildLessons(course: Course): Lesson[] {
       content:
         "Kumpulan soal campuran dari semua topik beserta pembahasan lengkap.",
       isPreview: false,
+      startsAt: null,
     });
   }
   return lessons;

@@ -51,8 +51,11 @@ export type PublicLessonOutline = {
   id: string;
   title: string;
   orderIndex: number;
+  /** "video": the meeting has a recording. */
   kind: "video" | "text";
   isPreview: boolean;
+  /** Live session start (ms); the schedule is public, the meeting link is not. */
+  startsAt: number | null;
 };
 
 export type PreviewLessonMaterial = {
@@ -102,13 +105,15 @@ export async function listLessonOutline(
       orderIndex: lessons.orderIndex,
       hasVideo: sql<boolean>`${lessons.videoUrl} is not null`,
       isPreview: lessons.isPreview,
+      startsAt: lessons.startsAt,
     })
     .from(lessons)
     .where(eq(lessons.courseId, courseId))
     .orderBy(asc(lessons.orderIndex));
-  return rows.map(({ hasVideo, ...lesson }) => ({
+  return rows.map(({ hasVideo, startsAt, ...lesson }) => ({
     ...lesson,
     kind: hasVideo ? "video" : "text",
+    startsAt: startsAt?.getTime() ?? null,
   }));
 }
 

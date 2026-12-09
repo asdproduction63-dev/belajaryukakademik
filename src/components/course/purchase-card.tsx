@@ -13,7 +13,8 @@ import { PriceTag } from "./price-tag";
 const PERKS = [
   "Kelas terbuka otomatis setelah pembayaran berhasil",
   "Bayar lewat QRIS, virtual account, atau kartu",
-  "Akses materi kapan saja dari HP atau laptop",
+  "Pertemuan live via Zoom atau Google Meet sesuai jadwal",
+  "Rekaman setiap pertemuan bisa diputar ulang kapan saja",
 ];
 
 /** `signedIn` decides where buying starts: checkout, or sign-up first (PRD flow step 4). */

@@ -335,7 +335,7 @@ function SelectField({
   );
 }
 
-function TextareaField({
+export function TextareaField({
   label,
   hint,
   error,

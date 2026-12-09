@@ -11,14 +11,27 @@ import {
   type Level,
   type Subject,
 } from "@/lib/courses/types";
+import { LIVE_WINDOW_MS, meetingPlatform, type MeetingPlatform } from "@/lib/meetings";
 import { listEnrollments } from "@/lib/payments/orders";
 
+import { listMeetingLinks } from "./meeting-links";
 import { getCourseProgress, type CourseProgress } from "./progress";
 
 export type NextLesson = Pick<
   PublicLessonOutline,
   "orderIndex" | "title" | "kind"
 >;
+
+/** The next live session that still has a link to join. */
+export type NextLive = {
+  orderIndex: number;
+  title: string;
+  startsAt: number;
+  meetingUrl: string;
+  platform: MeetingPlatform;
+};
+
+export type LatestRecording = { orderIndex: number; title: string };
 
 export type MyCourse = {
   course: Course;
@@ -30,7 +43,37 @@ export type MyCourse = {
   nextLesson: NextLesson | null;
   /** Just bought: arrived here from a successful payment. */
   isNew: boolean;
+  /** Upcoming (or still running) live session; null when none is scheduled. */
+  nextLive: NextLive | null;
+  /** The recording of the latest meeting, by course order; null before the first. */
+  latestRecording: LatestRecording | null;
+  recordingCount: number;
 };
+
+/** Live and recording state of a course, from its lessons and their owner-only links. */
+function meetingState(
+  progress: CourseProgress,
+  links: Map<string, string>,
+  now: number,
+): Pick<MyCourse, "nextLive" | "latestRecording" | "recordingCount"> {
+  let nextLive: NextLive | null = null;
+  for (const lesson of progress.lessons) {
+    const url = links.get(lesson.id);
+    const platform = url ? meetingPlatform(url) : null;
+    if (!url || !platform || lesson.startsAt === null) continue;
+    if (lesson.startsAt + LIVE_WINDOW_MS < now) continue;
+    if (!nextLive || lesson.startsAt < nextLive.startsAt) {
+      nextLive = { orderIndex: lesson.orderIndex, title: lesson.title, startsAt: lesson.startsAt, meetingUrl: url, platform };
+    }
+  }
+  const recordings = progress.lessons.filter((lesson) => lesson.kind === "video");
+  const latest = recordings.at(-1);
+  return {
+    nextLive,
+    latestRecording: latest ? { orderIndex: latest.orderIndex, title: latest.title } : null,
+    recordingCount: recordings.length,
+  };
+}
 
 type Enrollment = Awaited<ReturnType<typeof listEnrollments>>[number];
 
@@ -39,7 +82,7 @@ export function toMyCourse(
   enrollment: Enrollment,
   course: Course,
   progress: CourseProgress,
-  newSlug?: string,
+  { newSlug, links = new Map(), now }: { newSlug?: string; links?: Map<string, string>; now: number },
 ): MyCourse {
   const next = progress.nextLesson;
   return {
@@ -51,6 +94,7 @@ export function toMyCourse(
       ? { orderIndex: next.orderIndex, title: next.title, kind: next.kind }
       : null,
     isNew: enrollment.slug === newSlug,
+    ...meetingState(progress, links, now),
   };
 }
 
@@ -63,6 +107,8 @@ export async function getMyCourses(
   { newSlug }: { newSlug?: string } = {},
 ): Promise<MyCourse[]> {
   const owned = await listEnrollments(userId);
+  const now = Date.now();
+  const links = await listMeetingLinks(owned.map((item) => item.courseId));
   const byId = new Map(
     (await listCoursesByIds(owned.map((item) => item.courseId))).map(
       (course) => [course.id, course],
@@ -76,7 +122,7 @@ export async function getMyCourses(
         enrollment.enrollmentId,
         course.id,
       );
-      return toMyCourse(enrollment, course, progress, newSlug);
+      return toMyCourse(enrollment, course, progress, { newSlug, links, now });
     }),
   );
   return mine

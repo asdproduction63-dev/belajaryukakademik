@@ -36,6 +36,7 @@ export default function PrivacyPage() {
           <li><strong>Sesi masuk:</strong> alamat IP dan jenis browser/perangkat saat kamu masuk, untuk menjaga keamanan akun.</li>
           <li><strong>Pembelian:</strong> kelas yang dipesan, harga, biaya, metode pembayaran yang dipilih, status, dan waktu pembayaran.</li>
           <li><strong>Belajar:</strong> kelas yang kamu miliki dan pertemuan yang sudah kamu selesaikan.</li>
+          <li><strong>Rekaman sesi live:</strong> setiap sesi direkam agar bisa diputar ulang oleh pembeli kelas yang sama. Jika kamu menyalakan kamera, mikrofon, atau menulis di chat saat sesi, itu bisa ikut terekam. Matikan kamera dan mikrofon bila tidak ingin tampil di rekaman.</li>
         </ul>
       ),
     },
@@ -70,6 +71,7 @@ export default function PrivacyPage() {
           <p>Kami tidak menjual datamu. Data hanya dibagikan seperlunya kepada:</p>
           <ul>
             <li><strong>Midtrans</strong>, penyedia pembayaran: menerima nomor pesanan dan jumlah tagihan, serta data yang kamu masukkan sendiri di halaman pembayarannya (misalnya data kartu).</li>
+            <li><strong>Zoom atau Google Meet</strong>, tempat pertemuan live berlangsung. Saat bergabung, nama, suara, dan video yang kamu tampilkan diproses oleh layanan itu sesuai kebijakan privasinya sendiri. Kami tidak mengirim data akunmu ke sana.</li>
             <li><strong>Penyedia hosting dan database</strong> tempat aplikasi dan data disimpan.</li>
             <li>Pihak berwenang, bila diwajibkan oleh hukum.</li>
           </ul>

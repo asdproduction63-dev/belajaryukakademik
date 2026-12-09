@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 
 import { db } from "@/db";
@@ -70,6 +70,7 @@ export async function getLessonsForCourse(courseId: string): Promise<Lesson[]> {
     isPreview: row.isPreview,
     videoUrl: row.isPreview ? row.videoUrl : row.videoUrl ? LOCKED_VIDEO : null,
     content: row.isPreview ? row.content : null,
+    startsAt: row.startsAt?.getTime() ?? null,
   }));
 }
 
@@ -84,4 +85,29 @@ export async function getPreviewLessonParams(): Promise<{ slug: string; order: s
     .innerJoin(courses, eq(courses.id, lessons.courseId))
     .where(and(eq(courses.isPublished, true), eq(lessons.isPreview, true)));
   return rows.map((row) => ({ slug: row.slug, order: String(row.order) }));
+}
+
+/**
+ * Free-preview lessons per published course: how many, and the first one (to
+ * open straight away). Courses without a preview are left out.
+ */
+export async function getPreviewSummary(): Promise<
+  Record<string, { count: number; firstOrder: number }>
+> {
+  "use cache";
+  cacheTag(CATALOG_TAG);
+  cacheLife("hours");
+  const rows = await db
+    .select({
+      courseId: lessons.courseId,
+      count: sql<number>`count(*)`,
+      firstOrder: sql<number>`min(${lessons.orderIndex})`,
+    })
+    .from(lessons)
+    .innerJoin(courses, eq(courses.id, lessons.courseId))
+    .where(and(eq(courses.isPublished, true), eq(lessons.isPreview, true)))
+    .groupBy(lessons.courseId);
+  return Object.fromEntries(
+    rows.map((row) => [row.courseId, { count: Number(row.count), firstOrder: Number(row.firstOrder) }]),
+  );
 }

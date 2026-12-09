@@ -1,8 +1,9 @@
 "use client";
 
-import { BookOpen, LayoutDashboard, Receipt } from "lucide-react";
+import { BookOpen, GraduationCap, LayoutDashboard, Receipt } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -10,21 +11,36 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { href: routes.admin, label: "Ringkasan", icon: LayoutDashboard },
   { href: routes.adminCourses, label: "Kelas & materi", icon: BookOpen },
+  { href: routes.adminTeachers, label: "Pengajar", icon: GraduationCap },
   { href: routes.adminTransactions, label: "Transaksi", icon: Receipt },
 ] as const;
 
 /**
  * Admin sections: a tab row under the title on phones and tablets, a side
  * menu from lg up. The current section is marked for screen readers too.
+ * The path is only known at request time, so the menu is prerendered without
+ * a current item and the marked one streams in.
  */
 export function AdminNav() {
-  const pathname = usePathname();
+  return (
+    <Suspense fallback={<NavList pathname={null} />}>
+      <CurrentNav />
+    </Suspense>
+  );
+}
+
+function CurrentNav() {
+  return <NavList pathname={usePathname()} />;
+}
+
+function NavList({ pathname }: { pathname: string | null }) {
   return (
     <nav aria-label="Menu admin" className="max-lg:border-b">
       <ul className="-mb-px flex gap-1 overflow-x-auto lg:mb-0 lg:flex-col">
         {ITEMS.map(({ href, label, icon: Icon }) => {
           const current =
-            href === routes.admin ? pathname === href : pathname.startsWith(href);
+            pathname !== null &&
+            (href === routes.admin ? pathname === href : pathname.startsWith(href));
           return (
             <li key={href} className="shrink-0">
               <Link

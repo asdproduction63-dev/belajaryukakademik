@@ -1,7 +1,8 @@
-import { Check, ChevronRight, FileText, PlayCircle } from "lucide-react";
+import { CalendarClock, Check, ChevronRight, FileText, PlayCircle } from "lucide-react";
 import Link from "next/link";
 
 import type { ClassroomLesson } from "@/lib/learning/classroom";
+import { formatSchedule } from "@/lib/meetings";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -55,7 +56,14 @@ function LessonRow({
   isNext: boolean;
   isCurrent: boolean;
 }) {
-  const KindIcon = lesson.kind === "video" ? PlayCircle : FileText;
+  // A recording wins; before it exists, the live schedule describes the meeting.
+  const KindIcon = lesson.kind === "video" ? PlayCircle : lesson.startsAt !== null ? CalendarClock : FileText;
+  const kindLabel =
+    lesson.kind === "video"
+      ? "Rekaman"
+      : lesson.startsAt !== null
+        ? `Live ${formatSchedule(lesson.startsAt)}`
+        : "Materi teks";
   return (
     <Link
       href={routes.learnLesson(slug, lesson.orderIndex)}
@@ -86,7 +94,7 @@ function LessonRow({
         <span className="flex flex-wrap items-center gap-x-1 text-xs text-muted-foreground">
           <KindIcon aria-hidden className="size-3.5" />
           Pertemuan {lesson.orderIndex} ·{" "}
-          {lesson.kind === "video" ? "Video" : "Bacaan"}
+          {kindLabel}
           {lesson.done && (
             <span className="font-medium text-emerald-700 dark:text-emerald-400">
               · Selesai

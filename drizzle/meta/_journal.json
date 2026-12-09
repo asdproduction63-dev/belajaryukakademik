@@ -29,6 +29,20 @@
       "when": 1796746447384,
       "tag": "0003_admin_course_updated",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796791815740,
+      "tag": "0004_lesson_meetings",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796802729926,
+      "tag": "0005_teachers",
+      "breakpoints": true
     }
   ]
 }

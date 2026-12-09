@@ -30,7 +30,8 @@ export default function TermsPage() {
             BelajarYuk!! Akademik adalah layanan kelas online untuk siswa SD,
             SMP, dan SMA yang dikelola oleh <Fact value={LEGAL.operator} />,
             berkedudukan di <Fact value={LEGAL.city} />. Setiap kelas berisi
-            sejumlah pertemuan berupa video dan/atau materi teks.
+            sejumlah pertemuan live lewat Zoom atau Google Meet sesuai jadwal,
+            beserta rekaman dan/atau materi teksnya.
           </p>
           <p>
             Dengan membuat akun atau membeli kelas, kamu menyetujui syarat ini
@@ -84,8 +85,15 @@ export default function TermsPage() {
         <>
           <p>
             Begitu pembayaran dinyatakan berhasil oleh penyedia pembayaran, kelas
-            terbuka otomatis di Kelas Saya. Kamu dapat membuka materinya tanpa
-            batas waktu selama layanan BelajarYuk!! Akademik beroperasi.
+            terbuka otomatis di Kelas Saya, lengkap dengan jadwal dan tautan
+            pertemuan live. Rekaman dan materi dapat kamu buka tanpa batas waktu
+            selama layanan BelajarYuk!! Akademik beroperasi.
+          </p>
+          <p>
+            Tautan Zoom atau Google Meet hanya untuk pemilik akun yang membeli
+            kelas; jangan dibagikan. Jadwal dapat berubah, dan jadwal terbaru
+            selalu tampil di Kelas Saya. Pertemuan yang terlewat dapat diikuti
+            lewat rekamannya.
           </p>
           <p>
             Kami dapat memperbarui atau memperbaiki isi kelas. Jika sebuah kelas
@@ -103,8 +111,9 @@ export default function TermsPage() {
           <ul>
             <li>
               kamu memintanya paling lambat {LEGAL.refundDays} hari setelah
-              pembayaran berhasil <strong>dan</strong> belum membuka pertemuan
-              berbayar di kelas itu (pertemuan pratinjau gratis tidak dihitung);
+              pembayaran berhasil <strong>dan</strong> belum mengikuti sesi live
+              maupun membuka rekaman berbayar di kelas itu (pertemuan pratinjau
+              gratis tidak dihitung);
             </li>
             <li>kamu terbayar dua kali untuk kelas yang sama; atau</li>
             <li>kelas tidak dapat dibuka karena kesalahan di pihak kami dan tidak dapat kami perbaiki.</li>
@@ -124,7 +133,7 @@ export default function TermsPage() {
       body: (
         <ul>
           <li>Materi hanya untuk belajar pribadi pemilik akun.</li>
-          <li>Dilarang mengunduh ulang, merekam, menjual, atau membagikan video dan materi kepada orang lain tanpa izin tertulis dari kami.</li>
+          <li>Dilarang merekam sesi live sendiri, mengunduh ulang rekaman, menjual, atau membagikan rekaman, materi, dan tautan meeting kepada orang lain tanpa izin tertulis dari kami.</li>
           <li>Hak cipta materi tetap milik kami atau pengajar yang membuatnya.</li>
         </ul>
       ),
@@ -174,8 +183,8 @@ export default function TermsPage() {
         <p>
           Ringkasnya: harga tertulis di depan, biaya metode bayar ditunjukkan
           sebelum membayar, kelas terbuka otomatis setelah lunas, dan kamu bisa
-          minta uang kembali dalam {LEGAL.refundDays} hari selama belum membuka
-          pertemuan berbayar. Rinciannya di bawah.
+          minta uang kembali dalam {LEGAL.refundDays} hari selama belum mengikuti
+          sesi live atau membuka rekaman berbayar. Rinciannya di bawah.
         </p>
       }
       sections={sections}

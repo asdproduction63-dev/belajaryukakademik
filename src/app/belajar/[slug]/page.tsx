@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronRight, RotateCcw } from "lucide-react";
+import { ArrowLeft, CalendarClock, PlayCircle } from "lucide-react";
 import { LevelBadge } from "@/components/course/level-badge";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -6,6 +6,7 @@ import { connection } from "next/server";
 
 import { ClassroomLessonList } from "@/components/learning/classroom-lesson-list";
 import { ClassroomLockedScreen } from "@/components/learning/classroom-locked";
+import { NextLivePanel } from "@/components/learning/next-live";
 import { ProgressBar } from "@/components/learning/progress-bar";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -19,8 +20,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * Classroom home of an owned course (PRD feature 12): overall progress, where
- * to pick up, and every lesson. Anyone else sees the locked view.
+ * Classroom home of an owned course (PRD feature 12): the next live session on
+ * Zoom or Google Meet, the latest recording, progress, and every lesson. Anyone else sees the locked view.
  */
 export default async function ClassroomPage({
   params,
@@ -39,7 +40,7 @@ export default async function ClassroomPage({
     );
   }
 
-  const { course, lessons, completedLessons, nextLesson } = classroom;
+  const { course, lessons, completedLessons, nextLesson, nextLive, latestRecording, recordingCount } = classroom;
   const total = lessons.length;
   const finished = total > 0 && completedLessons >= total;
 
@@ -72,56 +73,50 @@ export default async function ClassroomPage({
 
       {total === 0 ? (
         <p className="mt-6 rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
-          Materi kelas ini sedang disiapkan pengajar. Kamu akan bisa mulai
-          belajar begitu pertemuan pertama terbit.
+          Pertemuan kelas ini sedang dijadwalkan pengajar. Jadwal live dan
+          rekamannya akan muncul di sini.
         </p>
       ) : (
         <>
-          <section
-            aria-label={finished ? "Kelas selesai" : "Lanjutkan belajar"}
-            className="mt-6 flex flex-col gap-3 rounded-2xl bg-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between"
-          >
-            {finished || !nextLesson ? (
-              <>
-                <div>
-                  <p className="font-semibold">Semua pertemuan sudah selesai</p>
-                  <p className="text-sm text-muted-foreground">
-                    Materi tetap bisa kamu buka lagi kapan saja.
-                  </p>
-                </div>
-                <Link
-                  href={routes.learnLesson(course.slug, 1)}
-                  className={buttonVariants({
-                    variant: "outline",
-                    className: "h-11 sm:h-9 sm:px-5",
-                  })}
-                >
-                  <RotateCcw aria-hidden />
-                  Ulangi dari awal
-                </Link>
-              </>
+          <section aria-label="Live dan rekaman" className="mt-6 flex flex-col gap-3">
+            {nextLive ? (
+              <NextLivePanel live={nextLive} courseTitle={course.title} className="p-4" />
             ) : (
-              <>
-                <div className="min-w-0">
-                  <p className="text-sm text-muted-foreground">
-                    {completedLessons > 0 ? "Lanjutkan" : "Mulai dari"}{" "}
-                    pertemuan {nextLesson.orderIndex}
-                  </p>
-                  <p className="font-semibold text-balance">
-                    {nextLesson.title}
-                  </p>
-                </div>
-                <Link
-                  href={routes.learnLesson(course.slug, nextLesson.orderIndex)}
-                  className={buttonVariants({
-                    className: "h-11 shrink-0 text-base sm:h-9 sm:px-5 sm:text-sm",
-                  })}
-                >
-                  {completedLessons > 0 ? "Lanjut belajar" : "Mulai belajar"}
-                  <ChevronRight aria-hidden />
-                </Link>
-              </>
+              <p className="flex items-start gap-2 rounded-xl bg-muted/60 p-4 text-sm text-muted-foreground">
+                <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0" />
+                {finished
+                  ? "Semua pertemuan sudah selesai. Rekamannya tetap bisa kamu putar ulang."
+                  : "Jadwal live berikutnya belum diumumkan."}
+              </p>
             )}
+            <div className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 bg-paper p-4 sm:flex-row sm:items-center sm:justify-between">
+              {latestRecording ? (
+                <>
+                  <div className="min-w-0">
+                    <p className="text-sm text-muted-foreground">
+                      Rekaman pertemuan terbaru · {recordingCount} rekaman tersedia
+                    </p>
+                    <p className="font-semibold text-balance">
+                      Pertemuan {latestRecording.orderIndex} · {latestRecording.title}
+                    </p>
+                  </div>
+                  <Link
+                    href={routes.learnLesson(course.slug, latestRecording.orderIndex)}
+                    className={buttonVariants({
+                      variant: nextLive ? "outline" : "default",
+                      className: "h-11 shrink-0 text-base sm:h-9 sm:px-5 sm:text-sm",
+                    })}
+                  >
+                    <PlayCircle aria-hidden />
+                    Tonton rekaman
+                  </Link>
+                </>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  Rekaman pertemuan muncul di sini setelah sesi live selesai.
+                </p>
+              )}
+            </div>
           </section>
 
           <section aria-labelledby="lessons-heading" className="mt-8">

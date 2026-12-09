@@ -26,11 +26,20 @@ export const routes = {
   adminCourseNew: "/admin/kelas/baru",
   adminCourseEdit: (id: string) => `/admin/kelas/${id}/ubah`,
   adminCourseLessons: (id: string) => `/admin/kelas/${id}/materi`,
+  adminTeachers: "/admin/pengajar",
+  adminTeacherNew: "/admin/pengajar/baru",
+  adminTeacherEdit: (id: string) => `/admin/pengajar/${id}/ubah`,
   adminTransactions: "/admin/transaksi",
   adminTransaction: (orderId: string) => `/admin/transaksi/${orderId}`,
   adminSignIn: "/admin/masuk",
   adminSignInThen: (path: string) =>
     `/admin/masuk?redirect=${encodeURIComponent(path)}`,
+  /** Public profiles of the teachers. */
+  teachers: "/pengajar",
+  /** Promotion of the other BelajarYuk!! programs (agama, tahsin & tahfidz). */
+  otherPrograms: "/program-lain",
+  /** The free courses and free previews on the home page. */
+  freeSection: "/#gratis",
   /** Legal pages, linked from the footer, sign-up and payment. */
   terms: "/syarat-ketentuan",
   privacy: "/kebijakan-privasi",

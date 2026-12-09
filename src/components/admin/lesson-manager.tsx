@@ -13,6 +13,7 @@ import {
 } from "@/lib/admin/lesson-schema";
 import { deleteLesson, reorderLessons, saveLesson } from "@/lib/admin/lessons-client";
 import { fieldErrors } from "@/lib/auth/schemas";
+import { formatSchedule, meetingPlatform, wibInputToDate } from "@/lib/meetings";
 import { cn } from "@/lib/utils";
 
 export type AdminLesson = {
@@ -21,6 +22,9 @@ export type AdminLesson = {
   videoUrl: string;
   content: string;
   isPreview: boolean;
+  meetingUrl: string;
+  /** Jakarta time, as the datetime-local input takes it, or "". */
+  startsAt: string;
 };
 
 const small = "h-11 sm:h-8";
@@ -146,7 +150,12 @@ export function LessonManager({
                 <div className="flex min-w-0 flex-col gap-1">
                   <p className="text-sm leading-snug font-medium">{lesson.title}</p>
                   <div className="flex flex-wrap gap-1">
-                    {lesson.videoUrl && <Badge variant="secondary">Video</Badge>}
+                    {lesson.startsAt && (
+                      <Badge variant="secondary">
+                        Live {meetingPlatform(lesson.meetingUrl) ?? ""} · {formatSchedule(wibInputToDate(lesson.startsAt) ?? new Date(0))}
+                      </Badge>
+                    )}
+                    {lesson.videoUrl && <Badge variant="secondary">Rekaman</Badge>}
                     {lesson.content && <Badge variant="secondary">Teks</Badge>}
                     {lesson.isPreview && <Badge variant="success">Pratinjau gratis</Badge>}
                   </div>
@@ -207,7 +216,8 @@ export function LessonManager({
   );
 }
 
-type EditorField = "title" | "videoUrl" | "content" | "isPreview";
+type EditorField = "title" | "meetingUrl" | "startsAt" | "videoUrl" | "content" | "isPreview";
+type TextField = "title" | "meetingUrl" | "startsAt" | "videoUrl" | "content";
 
 /** Add or edit one lesson; returns to the list when saved or cancelled. */
 function LessonEditor({
@@ -231,18 +241,26 @@ function LessonEditor({
     videoUrl: initial?.videoUrl ?? "",
     content: initial?.content ?? "",
     isPreview: initial?.isPreview ?? false,
+    meetingUrl: initial?.meetingUrl ?? "",
+    startsAt: initial?.startsAt ?? "",
   });
   const [errors, setErrors] = useState<Partial<Record<EditorField, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
   const onText =
-    (field: "title" | "videoUrl" | "content") =>
+    (field: TextField) =>
     (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const value = event.target.value;
       setValues((current) => ({ ...current, [field]: value }));
-      // Video and text satisfy the same rule, so either clears its error.
-      setErrors((current) => ({ ...current, [field]: undefined, ...(field !== "title" && { content: undefined }) }));
+      // Live, recording and text satisfy the same rule, so any clears its error;
+      // link and schedule are required together, so either clears the other.
+      setErrors((current) => ({
+        ...current,
+        [field]: undefined,
+        ...(field !== "title" && { content: undefined }),
+        ...((field === "meetingUrl" || field === "startsAt") && { meetingUrl: undefined, startsAt: undefined }),
+      }));
     };
 
   const submit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -253,7 +271,7 @@ function LessonEditor({
     if (values.isPreview && previewsElsewhere >= MAX_PREVIEW_LESSONS) {
       found.isPreview = `Maksimal ${MAX_PREVIEW_LESSONS} pertemuan jadi pratinjau gratis. Matikan pratinjau di pertemuan lain dulu.`;
     }
-    const first = (["title", "videoUrl", "content", "isPreview"] as const).find((f) => found[f]);
+    const first = (["title", "meetingUrl", "startsAt", "videoUrl", "content", "isPreview"] as const).find((f) => found[f]);
     if (first || !parsed.success) {
       setErrors(found);
       if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
@@ -268,15 +286,38 @@ function LessonEditor({
     <form noValidate onSubmit={submit} aria-label={heading} className="flex flex-col gap-4 rounded-2xl bg-muted/40 p-4 ring-2 ring-primary/40">
       <h2 className="font-semibold">{heading}</h2>
       <FormField label="Judul pertemuan" name="title" value={values.title} onChange={onText("title")} error={errors.title} autoFocus />
+      <fieldset className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 bg-paper p-3">
+        <legend className="px-1 text-sm font-semibold">Pertemuan live</legend>
+        <FormField
+          label="Tautan Zoom atau Google Meet"
+          name="meetingUrl"
+          type="url"
+          inputMode="url"
+          value={values.meetingUrl}
+          onChange={onText("meetingUrl")}
+          error={errors.meetingUrl}
+          hint="Hanya terlihat oleh siswa yang sudah membeli kelas."
+          autoCapitalize="none"
+          spellCheck={false}
+        />
+        <FormField
+          label="Jadwal mulai (WIB)"
+          name="startsAt"
+          type="datetime-local"
+          value={values.startsAt}
+          onChange={onText("startsAt")}
+          error={errors.startsAt}
+        />
+      </fieldset>
       <FormField
-        label="Tautan video (opsional)"
+        label="Tautan rekaman (opsional)"
         name="videoUrl"
         type="url"
         inputMode="url"
         value={values.videoUrl}
         onChange={onText("videoUrl")}
         error={errors.videoUrl}
-        hint="Tautan https:// dari layanan video yang dipakai."
+        hint="Tautan https:// rekaman pertemuan. Isi setelah pertemuan live selesai."
         autoCapitalize="none"
         spellCheck={false}
       />

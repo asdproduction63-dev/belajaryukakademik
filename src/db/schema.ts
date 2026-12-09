@@ -63,6 +63,10 @@ export const lessons = pgTable(
     videoUrl: text("video_url"),
     content: text("content"),
     isPreview: boolean("is_preview").notNull().default(false),
+    /** Live session link (Zoom or Google Meet); owners only, never in public queries. */
+    meetingUrl: text("meeting_url"),
+    /** When the live session starts; video_url then holds its recording. */
+    startsAt: timestamp("starts_at", { withTimezone: true }),
   },
   (table) => [
     uniqueIndex("lessons_course_order_unique").on(
@@ -439,3 +443,33 @@ export const lessonProgressRelations = relations(lessonProgress, ({ one }) => ({
     references: [lessons.id],
   }),
 }));
+
+/**
+ * Teachers shown on the public "Pengajar" page, managed in the admin panel.
+ * Not linked to accounts: a profile is what visitors read, not a login.
+ * Subjects and levels hold values of SUBJECTS and LEVELS.
+ */
+export const teachers = pgTable(
+  "teachers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    /** One line under the name, e.g. "Guru Matematika SMP". */
+    headline: text("headline").notNull(),
+    subjects: text("subjects").array().notNull().default(sql`'{}'::text[]`),
+    levels: text("levels").array().notNull().default(sql`'{}'::text[]`),
+    bio: text("bio").notNull().default(""),
+    /** Schooling or certificates, as the teacher wants it written. */
+    education: text("education"),
+    photoUrl: text("photo_url"),
+    /** Smaller first on the page; ties keep the oldest first. */
+    sortOrder: integer("sort_order").notNull().default(0),
+    isPublished: boolean("is_published").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("teachers_public_idx").on(table.isPublished, table.sortOrder)],
+);
+
+export type TeacherRow = typeof teachers.$inferSelect;
+export type NewTeacherRow = typeof teachers.$inferInsert;

@@ -78,7 +78,7 @@ export default async function CourseDetailPage({
               </h1>
               <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                 <BookOpen aria-hidden className="size-4" />
-                {course.lessonCount} pertemuan · video dan materi teks
+                {course.lessonCount} pertemuan live via Zoom atau Google Meet · rekaman bisa diputar ulang
               </p>
             </header>
 

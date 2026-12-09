@@ -16,14 +16,17 @@ export function SiteFooter() {
         <div className="flex flex-col gap-3">
           <LogoLink tone="gelap" className="self-start" />
           <p className="max-w-xs text-sm leading-relaxed text-paper/80">
-            Kelas online SD, SMP, dan SMA. Harga tertulis di depan, bayar sekali,
-            kelas terbuka selamanya di akunmu.
+            Kelas online SD, SMP, dan SMA, live lewat Zoom atau Google Meet.
+            Harga tertulis di depan, rekaman bisa diputar ulang.
           </p>
         </div>
 
         <nav aria-label="Halaman" className="flex flex-col gap-1 text-sm">
           <p className="mb-1 font-display text-base font-semibold">Jelajahi</p>
           <FooterLink href={routes.catalog}>Katalog kelas</FooterLink>
+          <FooterLink href={routes.freeSection}>Kelas gratis</FooterLink>
+          <FooterLink href={routes.teachers}>Pengajar</FooterLink>
+          <FooterLink href={routes.otherPrograms}>Agama, Tahsin &amp; Tahfidz</FooterLink>
           <FooterLink href={routes.myCourses}>Kelas Saya</FooterLink>
           <FooterLink href={routes.signUp}>Daftar akun</FooterLink>
           <FooterLink href={routes.signIn}>Masuk</FooterLink>

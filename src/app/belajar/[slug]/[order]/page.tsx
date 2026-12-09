@@ -1,4 +1,6 @@
 import {
+  CalendarClock,
+  PlayCircle,
   ArrowLeft,
   ChevronDown,
   ChevronLeft,
@@ -14,6 +16,7 @@ import { LessonPlayer } from "@/components/course/lesson-player";
 import { ClassroomLessonList } from "@/components/learning/classroom-lesson-list";
 import { ClassroomLockedScreen } from "@/components/learning/classroom-locked";
 import { LessonDoneButton } from "@/components/learning/lesson-done-button";
+import { NextLivePanel } from "@/components/learning/next-live";
 import { buttonVariants } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
 import {
@@ -21,6 +24,7 @@ import {
   getClassroomLesson,
   type ClassroomLesson,
 } from "@/lib/learning/classroom";
+import { formatSchedule } from "@/lib/meetings";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -57,7 +61,8 @@ export default async function ClassroomLessonPage({
   if (!view) notFound();
 
   const { classroom, lesson, material, prev, next } = view;
-  const { course, lessons, nextLesson } = classroom;
+  const { course, lessons, nextLesson, nextLive } = classroom;
+  const liveHere = nextLive?.orderIndex === lesson.orderIndex ? nextLive : null;
 
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16">
@@ -79,8 +84,20 @@ export default async function ClassroomLessonPage({
       </header>
 
       <article className="mt-5 flex flex-col gap-5">
+        {liveHere && <NextLivePanel live={liveHere} courseTitle={course.title} className="p-4" />}
         {material.videoUrl ? (
-          <LessonPlayer lesson={material} />
+          <section aria-label="Rekaman pertemuan" className="flex flex-col gap-2">
+            <p className="flex items-center gap-2 text-sm font-semibold">
+              <PlayCircle aria-hidden className="size-4 text-violet" />
+              Rekaman pertemuan
+            </p>
+            <LessonPlayer lesson={material} />
+          </section>
+        ) : lesson.startsAt !== null ? (
+          <p className="flex items-start gap-2 rounded-xl bg-muted/60 p-4 text-sm text-muted-foreground">
+            <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0" />
+            Sesi live {formatSchedule(lesson.startsAt)}. Rekamannya muncul di sini setelah sesi selesai.
+          </p>
         ) : (
           <p className="flex items-center gap-2 text-sm text-muted-foreground">
             <FileText aria-hidden className="size-4" />
@@ -98,7 +115,7 @@ export default async function ClassroomLessonPage({
             </div>
           </section>
         ) : (
-          !material.videoUrl && (
+          !material.videoUrl && lesson.startsAt === null && (
             <p className="rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
               Materi pertemuan ini sedang disiapkan pengajar.
             </p>

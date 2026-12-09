@@ -2,10 +2,12 @@ import type { Course } from "@/lib/courses/types";
 import { cn } from "@/lib/utils";
 
 import { LEVEL_STYLE } from "./level-badge";
+import { SubjectArt } from "./subject-art";
 
 /**
  * A course without a photo gets a cover made of what parents look for first:
- * the subject, large, on its level's color. No stock icon: the words are the picture.
+ * the level and the subject, large, on its level's color, beside a drawing of
+ * the subject (SubjectArt) whose formula matches the level.
  */
 export function CourseThumbnail({
   course,
@@ -38,9 +40,20 @@ export function CourseThumbnail({
         className,
       )}
     >
+      <SubjectArt
+        subject={course.subject}
+        level={course.level}
+        className={cn(
+          // Small covers (phone rows): the drawing fills the space under the level.
+          "absolute inset-x-2 top-9 bottom-2",
+          // Wider covers: it takes the right side, beside the subject name.
+          "@[7rem]:inset-x-auto @[7rem]:top-3 @[7rem]:right-3 @[7rem]:bottom-3 @[7rem]:w-[52%]",
+          style.ink,
+        )}
+      />
       <span
         className={cn(
-          "self-start rounded-md px-2 py-0.5 font-display text-sm font-semibold",
+          "relative self-start rounded-md px-2 py-0.5 font-display text-sm font-semibold",
           style.solid,
         )}
       >
@@ -49,7 +62,7 @@ export function CourseThumbnail({
       <span
         className={cn(
           // Too narrow to set the word whole (small covers): the level alone carries it.
-          "hidden font-display leading-[0.95] font-bold text-balance @[7rem]:block",
+          "relative hidden max-w-[58%] font-display leading-[0.95] font-bold text-balance @[7rem]:block",
           "text-lg @[14rem]:text-[2rem]",
           style.ink,
         )}

@@ -1,14 +1,15 @@
-import { CheckCircle2, FileText, PlayCircle } from "lucide-react";
-import { LevelBadge } from "@/components/course/level-badge";
+import { CalendarClock, CheckCircle2, PlayCircle } from "lucide-react";
 import Link from "next/link";
 
 import { CourseThumbnail } from "@/components/course/course-thumbnail";
+import { LevelBadge } from "@/components/course/level-badge";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import type { MyCourse } from "@/lib/learning/my-courses";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
+import { NextLivePanel } from "./next-live";
 import { ProgressBar } from "./progress-bar";
 
 const purchasedFormat = new Intl.DateTimeFormat("id-ID", {
@@ -18,7 +19,13 @@ const purchasedFormat = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
 });
 
-/** One owned course: what it is, how far along, what comes next, and the way back in. */
+const action = "h-11 w-full text-base sm:h-9 sm:w-fit sm:px-4 sm:text-sm";
+
+/**
+ * One owned course. Classes meet live on Zoom or Google Meet, so the card
+ * leads with the next session and its join link, then the latest recording
+ * to watch again.
+ */
 export function MyCourseCard({
   item,
   grouped = false,
@@ -27,29 +34,23 @@ export function MyCourseCard({
   /** Sits under a subject heading inside a level section. */
   grouped?: boolean;
 }) {
-  const { course, completedLessons, nextLesson, isNew } = item;
+  const { course, completedLessons, isNew, nextLive, latestRecording, recordingCount } = item;
   const Title = grouped ? "h4" : "h3";
   const total = course.lessonCount;
   const done = total > 0 && completedLessons >= total;
-  const action = done
-    ? "Ulangi materi"
-    : completedLessons > 0
-      ? "Lanjut belajar"
-      : "Mulai belajar";
-  const NextIcon = nextLesson?.kind === "text" ? FileText : PlayCircle;
 
   return (
     <article
       className={cn(
         // Phone: thumbnail beside the title only, the rest full width.
         // From sm the thumbnail gets its own column.
-        "grid grid-cols-[auto_1fr] gap-3 rounded-2xl bg-card p-4 border-2 border-foreground/10 sm:gap-x-4",
-        isNew && "ring-2 ring-primary",
+        "grid grid-cols-[auto_1fr] gap-3 rounded-2xl border-2 border-foreground/10 bg-card p-4 sm:gap-x-4",
+        isNew && "border-primary",
       )}
     >
       <CourseThumbnail
         course={course}
-        className="aspect-square w-14 self-start rounded-lg sm:row-span-2 sm:w-24 [&>svg]:size-6 sm:[&>svg]:size-7"
+        className="aspect-square w-14 self-start rounded-lg sm:row-span-2 sm:w-24"
       />
       <div className="flex min-w-0 flex-col gap-1.5">
         {(done || isNew || !grouped) && (
@@ -70,17 +71,57 @@ export function MyCourseCard({
             )}
           </div>
         )}
-        <Title className="leading-snug font-semibold text-balance">
-          {course.title}
-        </Title>
+        <Title className="leading-snug font-semibold text-balance">{course.title}</Title>
       </div>
 
-      <div className="col-span-2 flex min-w-0 flex-col gap-2 sm:col-span-1 sm:col-start-2">
-        {total === 0 ? (
-          <p className="text-xs text-muted-foreground">
-            Materi sedang disiapkan pengajar.
-          </p>
+      <div className="col-span-2 flex min-w-0 flex-col gap-3 sm:col-span-1 sm:col-start-2">
+        {nextLive ? (
+          <NextLivePanel live={nextLive} courseTitle={course.title} className="sm:flex-col sm:items-start" />
         ) : (
+          !done && (
+            <p className="flex items-start gap-2 text-sm text-muted-foreground">
+              <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0" />
+              Jadwal live berikutnya belum diumumkan.
+            </p>
+          )
+        )}
+
+        <div className="flex flex-col gap-2">
+          <p className="flex items-start gap-2 text-sm">
+            <PlayCircle aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            {latestRecording ? (
+              <span className="min-w-0">
+                <span className="text-muted-foreground">Rekaman pertemuan terbaru:</span>{" "}
+                <span className="font-medium">
+                  Pertemuan {latestRecording.orderIndex} · {latestRecording.title}
+                </span>
+                <span className="block text-xs text-muted-foreground">
+                  {recordingCount} rekaman tersedia
+                </span>
+              </span>
+            ) : (
+              <span className="text-muted-foreground">
+                Rekaman pertemuan muncul di sini setelah sesi live selesai.
+              </span>
+            )}
+          </p>
+          <Link
+            href={
+              latestRecording
+                ? routes.learnLesson(course.slug, latestRecording.orderIndex)
+                : routes.learn(course.slug)
+            }
+            aria-label={`${latestRecording ? "Tonton rekaman" : "Lihat pertemuan"}: ${course.title}`}
+            className={buttonVariants({
+              variant: nextLive ? "outline" : "default",
+              className: action,
+            })}
+          >
+            {latestRecording ? "Tonton rekaman" : "Lihat pertemuan"}
+          </Link>
+        </div>
+
+        {total > 0 && (
           <ProgressBar
             label={`Progres ${course.title}`}
             completed={completedLessons}
@@ -88,37 +129,10 @@ export function MyCourseCard({
           />
         )}
 
-        {nextLesson && (
-          <p className="flex items-start gap-1.5 text-sm">
-            <NextIcon
-              aria-hidden
-              className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-            />
-            <span className="min-w-0">
-              <span className="text-muted-foreground">
-                {completedLessons > 0 ? "Berikutnya" : "Mulai dari"} pertemuan{" "}
-                {nextLesson.orderIndex}:
-              </span>{" "}
-              <span className="font-medium">{nextLesson.title}</span>
-            </span>
-          </p>
-        )}
-
         <p className="text-xs text-muted-foreground">
           {isNew ? "Baru saja dibeli" : `Dibeli ${purchasedFormat.format(item.purchasedAt)}`}
-          {" · Akses selamanya"}
+          {" · Rekaman bisa diputar ulang kapan saja"}
         </p>
-
-        <Link
-          href={routes.learn(course.slug)}
-          aria-label={`${action}: ${course.title}`}
-          className={buttonVariants({
-            variant: done ? "outline" : "default",
-            className: "mt-1 h-11 w-full text-base sm:h-8 sm:w-fit sm:px-4 sm:text-sm",
-          })}
-        >
-          {action}
-        </Link>
       </div>
     </article>
   );

@@ -5,10 +5,12 @@ import { Sparkle, Swoosh } from "@/components/brand/swoosh";
 import { CatalogEmptyState } from "@/components/course/catalog-empty-state";
 import { CourseCatalog } from "@/components/course/course-catalog";
 import { CourseGrid } from "@/components/course/course-grid";
+import { CourseThumbnail } from "@/components/course/course-thumbnail";
 import { LEVEL_STYLE } from "@/components/course/level-badge";
 import { PriceTag } from "@/components/course/price-tag";
 import { FILTER_PARAM } from "@/lib/courses/filters";
-import { getPublishedCourses } from "@/lib/courses/queries";
+import { getPreviewSummary, getPublishedCourses } from "@/lib/courses/queries";
+import { routes } from "@/lib/routes";
 import { formatRupiah } from "@/lib/format";
 import { LEVELS, type Course, type Level } from "@/lib/courses/types";
 import { PAYMENT_WINDOW_MINUTES } from "@/lib/payments/types";
@@ -29,8 +31,13 @@ function levelSummary(courses: Course[]) {
 }
 
 export default async function CatalogPage() {
-  const courses = await getPublishedCourses();
+  const [courses, previews] = await Promise.all([getPublishedCourses(), getPreviewSummary()]);
   const levels = levelSummary(courses);
+  const freeCourses = courses.filter((course) => course.price === 0);
+  const previewCourses = courses
+    .filter((course) => course.price > 0 && previews[course.id])
+    .map((course) => ({ course, ...previews[course.id]! }));
+  const hasFree = freeCourses.length > 0 || previewCourses.length > 0;
 
   return (
     <main className="flex-1">
@@ -44,12 +51,18 @@ export default async function CatalogPage() {
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Pilih kelas, lihat harganya, bayar lewat QRIS, transfer bank, atau
-            kartu. Begitu lunas, kelas langsung terbuka di akunmu tanpa menunggu
-            admin.
+            kartu. Belajarnya live lewat Zoom atau Google Meet, dan rekaman
+            setiap pertemuan bisa kamu putar ulang.
           </p>
-          <p className="mt-3 max-w-xl text-sm font-medium text-foreground">
-            Ragu dulu? Banyak kelas punya pertemuan pratinjau yang bisa dibuka gratis sebelum membeli.
-          </p>
+          {hasFree && (
+            <p className="mt-3 max-w-xl text-sm font-medium text-foreground">
+              Ragu dulu?{" "}
+              <a href="#gratis" className="text-primary underline underline-offset-4 hover:decoration-2">
+                Coba kelas dan pertemuan gratisnya
+              </a>{" "}
+              sebelum membeli.
+            </p>
+          )}
         </div>
 
         <nav aria-label="Pilih jenjang" className="flex flex-col gap-3">
@@ -92,6 +105,8 @@ export default async function CatalogPage() {
         </nav>
       </section>
 
+      {hasFree && <FreeToTry freeCourses={freeCourses} previewCourses={previewCourses} />}
+
       <section
         id="katalog"
         aria-labelledby="catalog-heading"
@@ -113,7 +128,111 @@ export default async function CatalogPage() {
       </section>
 
       <HowBuyingWorks />
+      <MoreFromUs />
     </main>
+  );
+}
+
+const PREVIEW_ROWS = 6;
+
+/**
+ * Two ways in without paying: whole courses priced Rp0 (cards, like the
+ * catalog), then paid courses that open some meetings for free (a list that
+ * goes straight to the first free meeting). Hidden when there is neither.
+ */
+function FreeToTry({
+  freeCourses,
+  previewCourses,
+}: {
+  freeCourses: Course[];
+  previewCourses: { course: Course; count: number; firstOrder: number }[];
+}) {
+  return (
+    <section id="gratis" aria-labelledby="free-heading" className="scroll-mt-20 border-t-2 border-foreground/10">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
+        <div className="mb-6 flex flex-col gap-2 sm:mb-8">
+          <h2 id="free-heading" className="text-3xl font-bold sm:text-4xl">
+            Coba dulu, <Swoosh>gratis</Swoosh>.
+          </h2>
+          <p className="max-w-2xl text-muted-foreground">
+            Tanpa bayar dan tanpa kartu. Kelas gratis cukup daftar akun; pertemuan
+            pratinjau bahkan bisa dibuka tanpa akun.
+          </p>
+        </div>
+
+        {freeCourses.length > 0 && (
+          <div className="mb-10">
+            <h3 className="mb-3 font-display text-xl font-semibold">
+              Kelas gratis penuh · {freeCourses.length} kelas
+            </h3>
+            <CourseGrid courses={freeCourses} />
+          </div>
+        )}
+
+        {previewCourses.length > 0 && (
+          <div>
+            <h3 className="mb-3 font-display text-xl font-semibold">
+              Pertemuan gratis dari kelas berbayar
+            </h3>
+            <ul className="grid gap-3 md:grid-cols-2">
+              {previewCourses.slice(0, PREVIEW_ROWS).map(({ course, count, firstOrder }) => (
+                <li key={course.id} className="flex">
+                  <Link
+                    href={routes.previewLesson(course.slug, firstOrder)}
+                    className="group flex w-full items-center gap-3 rounded-2xl border-2 border-foreground/12 bg-card p-3 pr-4 transition-[border-color,box-shadow,translate] hover:-translate-y-0.5 hover:border-foreground hover:shadow-sticker focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
+                  >
+                    <CourseThumbnail course={course} className="w-24 shrink-0 rounded-xl sm:w-28" />
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span className="line-clamp-2 leading-snug font-semibold">{course.title}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {count} dari {course.lessonCount} pertemuan gratis
+                      </span>
+                    </span>
+                    <span className="hidden shrink-0 text-sm font-semibold text-primary group-hover:underline sm:inline">
+                      Buka gratis
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {previewCourses.length > PREVIEW_ROWS && (
+              <p className="mt-3 text-sm text-muted-foreground">
+                Masih ada {previewCourses.length - PREVIEW_ROWS} kelas lain dengan
+                pertemuan gratis. Buka kelasnya dari katalog di bawah.
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+/** The rest of BelajarYuk!!: who teaches, and the other programs. */
+function MoreFromUs() {
+  return (
+    <section aria-label="Lainnya dari BelajarYuk!!" className="border-t-2 border-foreground/10 bg-paper">
+      <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-10 sm:py-12 md:grid-cols-2">
+        <Link
+          href={routes.teachers}
+          className="group flex flex-col gap-1 rounded-2xl border-2 border-foreground bg-background p-5 transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-sticker focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
+        >
+          <span className="font-display text-2xl font-bold">Kenali pengajarnya</span>
+          <span className="text-muted-foreground">
+            Siapa yang memandu sesi live, mapel dan jenjang yang mereka ajar.
+          </span>
+        </Link>
+        <Link
+          href={routes.otherPrograms}
+          className="group flex flex-col gap-1 rounded-2xl border-2 border-foreground bg-background p-5 transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-sticker focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
+        >
+          <span className="font-display text-2xl font-bold">BelajarYuk!! Agama dan Tahsin &amp; Tahfidz</span>
+          <span className="text-muted-foreground">
+            Program ngaji dan belajar agama, offline di tempat atau online dari rumah.
+          </span>
+        </Link>
+      </div>
+    </section>
   );
 }
 
@@ -133,7 +252,7 @@ function HowBuyingWorks() {
     },
     {
       title: "Kelas terbuka sendiri",
-      body: "Sistem membaca status pembayaran otomatis. Begitu lunas, kelas muncul di Kelas Saya dan bisa dibuka selamanya.",
+      body: "Sistem membaca status pembayaran otomatis. Begitu lunas, kelas muncul di Kelas Saya lengkap dengan jadwal dan link Zoom atau Google Meet. Rekaman pertemuan menyusul setelah sesi selesai.",
     },
   ];
 

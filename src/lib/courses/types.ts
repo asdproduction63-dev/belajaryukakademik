@@ -45,4 +45,6 @@ export type Lesson = {
   videoUrl: string | null;
   content: string | null;
   isPreview: boolean;
+  /** Live session start (ms), public; the meeting link never leaves owner-only queries. */
+  startsAt: number | null;
 };

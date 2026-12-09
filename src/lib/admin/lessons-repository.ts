@@ -5,6 +5,8 @@ import { and, asc, eq, ne, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { courses, lessons } from "@/db/schema";
 
+import { dateToWibInput, wibInputToDate } from "@/lib/meetings";
+
 import { MAX_PREVIEW_LESSONS, type LessonFormValues } from "./lesson-schema";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -16,6 +18,9 @@ export type AdminLessonRow = {
   videoUrl: string;
   content: string;
   isPreview: boolean;
+  meetingUrl: string;
+  /** Jakarta time as the datetime-local input takes it, or "". */
+  startsAt: string;
 };
 
 export type LessonFailureReason =
@@ -35,6 +40,8 @@ function toRow(row: typeof lessons.$inferSelect): AdminLessonRow {
     videoUrl: row.videoUrl ?? "",
     content: row.content ?? "",
     isPreview: row.isPreview,
+    meetingUrl: row.meetingUrl ?? "",
+    startsAt: dateToWibInput(row.startsAt),
   };
 }
 
@@ -44,6 +51,8 @@ function toColumns(values: LessonFormValues) {
     videoUrl: values.videoUrl || null,
     content: values.content || null,
     isPreview: values.isPreview,
+    meetingUrl: values.meetingUrl || null,
+    startsAt: wibInputToDate(values.startsAt),
   };
 }
 

@@ -10,6 +10,7 @@ import type { Course } from "@/lib/courses/types";
 import { listEnrollments } from "@/lib/payments/orders";
 
 import { findOwnedLessonMaterial } from "./access";
+import { listMeetingLinks } from "./meeting-links";
 import { toMyCourse, type MyCourse } from "./my-courses";
 import { getCourseProgress, type LessonWithProgress } from "./progress";
 
@@ -30,13 +31,14 @@ export async function getClassroom(
     (item) => item.slug === slug,
   );
   if (!enrollment) return null;
-  const [[course], progress] = await Promise.all([
+  const [[course], progress, links] = await Promise.all([
     listCoursesByIds([enrollment.courseId]),
     getCourseProgress(enrollment.enrollmentId, enrollment.courseId),
+    listMeetingLinks([enrollment.courseId]),
   ]);
   if (!course) return null;
   return {
-    ...toMyCourse(enrollment, course, progress),
+    ...toMyCourse(enrollment, course, progress, { links, now: Date.now() }),
     lessons: progress.lessons,
   };
 }
