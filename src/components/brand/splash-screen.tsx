@@ -1,10 +1,11 @@
 import { SplashOverlay } from "./splash-overlay";
 
 /*
- * Runs before the first paint: a visitor who already saw the splash in this
- * tab (sessionStorage) skips it on later full reloads.
+ * Runs before the first paint and picks the splash: the first visit in a tab
+ * gets the running light ("trace"); a refresh in the same tab gets the shorter
+ * fill (sessionStorage remembers the first one).
  */
-const SKIP_SCRIPT = `try{if(sessionStorage.getItem("by-splash")){document.documentElement.dataset.splash="seen"}else{sessionStorage.setItem("by-splash","1")}}catch(e){}`;
+const MODE_SCRIPT = `try{var d=document.documentElement;if(sessionStorage.getItem("by-splash")){d.dataset.splash="fill"}else{sessionStorage.setItem("by-splash","1");d.dataset.splash="trace"}}catch(e){}`;
 
 /*
  * Outlines of the By icon (public/brand/ikon.png), traced on its 640×640 grid:
@@ -20,15 +21,16 @@ const OUTLINES = [
 ];
 
 /**
- * Opening screen when someone enters the app: the faint outline of the By
- * icon, with a streak of light running round every line, over and over, until
- * the page is ready. Lives in the root layout, so client-side navigation does
+ * Opening screen. First visit: the faint outline of the By icon, with a streak
+ * of light running round every line, over and over, until the page is ready.
+ * Refresh: the same outline fills with the icon from the bottom up, a line of
+ * light riding on the surface. Lives in the root layout, so client-side navigation does
  * not show it again.
  */
 export function SplashScreen() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: SKIP_SCRIPT }} />
+      <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
       <SplashOverlay>
         <svg viewBox="0 0 640 640" aria-hidden className="splash-mark">
           <g className="splash-base">
@@ -42,6 +44,11 @@ export function SplashScreen() {
             ))}
           </g>
         </svg>
+        <div aria-hidden className="splash-fill">
+          {/* eslint-disable-next-line @next/next/no-img-element -- 10 KB, shown before React; no optimizer round-trip */}
+          <img src="/brand/ikon-isi.webp" alt="" width={416} height={416} className="splash-fill-icon" />
+          <div className="splash-fill-surface" />
+        </div>
       </SplashOverlay>
     </>
   );

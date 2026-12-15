@@ -3,6 +3,9 @@ import type { SignInInput } from "./schemas";
 
 export type SignInResult = { ok: true } | { ok: false; error: string };
 
+/** The one message for a wrong email or a wrong password. */
+export const WRONG_CREDENTIALS = "Email atau kata sandi salah.";
+
 /**
  * Signs in with email and password (POST /api/auth/sign-in/email). A wrong
  * email and a wrong password get the same message. With `adminOnly`, a
@@ -22,7 +25,7 @@ export async function signIn(
         return { ok: false, error: "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi." };
       }
       if (error.code === "INVALID_EMAIL_OR_PASSWORD" || error.status === 401) {
-        return { ok: false, error: "Email atau kata sandi salah." };
+        return { ok: false, error: WRONG_CREDENTIALS };
       }
       return { ok: false, error: "Gagal masuk. Coba lagi sebentar lagi." };
     }
