@@ -1,8 +1,9 @@
-import { BookOpen, LayoutDashboard, UserRound } from "lucide-react";
+import { BookOpen, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { UserAvatar } from "@/components/account/user-avatar";
 import { LogoLink } from "@/components/brand/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
@@ -29,7 +30,7 @@ const navLink = cn(
   "h-11 px-3 text-[0.95rem] font-semibold max-sm:px-2.5",
 );
 
-/** Signed in: Kelas Saya, Akun (and Admin for admins). Signed out: Masuk and Daftar. */
+/** Signed in: Kelas Saya, the account photo (and Admin for admins). Signed out: Masuk and Daftar. */
 async function HeaderNav() {
   await connection();
   const user = await getSessionUser();
@@ -62,9 +63,13 @@ async function HeaderNav() {
           <span className="max-sm:hidden">Admin</span>
         </Link>
       )}
-      <Link href={routes.account} aria-label={`Akun: ${user.name}`} className={cn(navLink, "max-sm:w-11")}>
-        <UserRound aria-hidden />
-        <span className="max-sm:hidden">Akun</span>
+      <Link
+        href={routes.account}
+        aria-label={`Akun: ${user.name}`}
+        title={user.name}
+        className="ml-1.5 inline-flex size-11 items-center justify-center rounded-full transition-transform hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:translate-y-0"
+      >
+        <UserAvatar name={user.name} image={user.image} />
       </Link>
     </nav>
   );

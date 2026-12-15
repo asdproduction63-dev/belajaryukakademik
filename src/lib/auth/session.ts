@@ -13,6 +13,8 @@ export type SessionUser = {
   name: string;
   email: string;
   role: UserRole;
+  /** Profile photo URL, when the account has one. */
+  image: string | null;
 };
 
 /**
@@ -25,6 +27,6 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   await connection();
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
-  const { id, name, email, role } = session.user;
-  return { id, name, email, role: role === "admin" ? "admin" : "student" };
+  const { id, name, email, role, image } = session.user;
+  return { id, name, email, role: role === "admin" ? "admin" : "student", image: image ?? null };
 });

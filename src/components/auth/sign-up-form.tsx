@@ -65,6 +65,7 @@ export function SignUpForm({ redirectTo }: { redirectTo: string }) {
         return;
       }
       router.push(redirectTo);
+      router.refresh(); // The header and pages read the new session.
     });
   };
 

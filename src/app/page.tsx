@@ -5,6 +5,7 @@ import { Sparkle, Swoosh } from "@/components/brand/swoosh";
 import { CatalogEmptyState } from "@/components/course/catalog-empty-state";
 import { CourseCatalog } from "@/components/course/course-catalog";
 import { CourseGrid } from "@/components/course/course-grid";
+import { LiveSessions } from "@/components/course/live-sessions";
 import { CourseThumbnail } from "@/components/course/course-thumbnail";
 import { LEVEL_STYLE } from "@/components/course/level-badge";
 import { PriceTag } from "@/components/course/price-tag";
@@ -104,6 +105,11 @@ export default async function CatalogPage() {
           ))}
         </nav>
       </section>
+
+      {/* Request-time: which sessions are live depends on the clock. */}
+      <Suspense fallback={null}>
+        <LiveSessions />
+      </Suspense>
 
       {hasFree && <FreeToTry freeCourses={freeCourses} previewCourses={previewCourses} />}
 

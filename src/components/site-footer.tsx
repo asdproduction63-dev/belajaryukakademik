@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { LogoLink } from "@/components/brand/logo";
+import { getSessionUser } from "@/lib/auth/session";
 import { routes } from "@/lib/routes";
 
 const BANKS = ["BCA", "BNI", "BRI", "Mandiri", "Permata"];
@@ -28,8 +30,9 @@ export function SiteFooter() {
           <FooterLink href={routes.teachers}>Pengajar</FooterLink>
           <FooterLink href={routes.otherPrograms}>Agama, Tahsin &amp; Tahfidz</FooterLink>
           <FooterLink href={routes.myCourses}>Kelas Saya</FooterLink>
-          <FooterLink href={routes.signUp}>Daftar akun</FooterLink>
-          <FooterLink href={routes.signIn}>Masuk</FooterLink>
+          <Suspense>
+            <FooterAccountLinks />
+          </Suspense>
           <FooterLink href={routes.terms}>Syarat & Ketentuan</FooterLink>
           <FooterLink href={routes.privacy}>Kebijakan Privasi</FooterLink>
         </nav>
@@ -48,6 +51,18 @@ export function SiteFooter() {
         </p>
       </div>
     </footer>
+  );
+}
+
+/** Signed out: Daftar and Masuk. Signed in: the account page instead. */
+async function FooterAccountLinks() {
+  const user = await getSessionUser();
+  if (user) return <FooterLink href={routes.account}>Akun saya</FooterLink>;
+  return (
+    <>
+      <FooterLink href={routes.signUp}>Daftar akun</FooterLink>
+      <FooterLink href={routes.signIn}>Masuk</FooterLink>
+    </>
   );
 }
 

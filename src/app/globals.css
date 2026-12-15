@@ -377,6 +377,68 @@
     }
   }
 
+  /*
+   * Splash screen (components/brand/splash-screen.tsx). Shown once per tab:
+   * the faint outline of the By icon on deep indigo, and a streak of light
+   * running round each line, looping until the page is ready. The 8s fade is
+   * only a safety net; normally splash-overlay.tsx starts it once loaded.
+   */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at center, #241a5e 0%, #100b27 55%);
+    animation: splash-out 500ms cubic-bezier(0.22, 1, 0.36, 1) 8s forwards;
+  }
+  .splash.splash-leave {
+    animation: splash-out 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  [data-splash="seen"] .splash {
+    display: none;
+  }
+  .splash-mark {
+    width: min(52vw, 13rem);
+    height: auto;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: splash-fade-in 500ms ease both;
+  }
+  .splash-base {
+    stroke: color-mix(in srgb, var(--paper) 16%, transparent);
+    stroke-width: 3;
+  }
+  .splash-light {
+    stroke: var(--paper);
+    stroke-width: 4.5;
+    filter: drop-shadow(0 0 6px #a78bfa) drop-shadow(0 0 14px #6d28d9);
+  }
+  .splash-light path {
+    stroke-dasharray: 16 84;
+    animation: splash-trace 1.8s linear infinite;
+  }
+  @keyframes splash-trace {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes splash-fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes splash-out {
+    to { opacity: 0; visibility: hidden; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* No running light: show the outline whole and still instead. */
+    .splash-light path {
+      animation: none;
+      stroke-dasharray: none;
+      opacity: 0.5;
+    }
+  }
+
   @keyframes art-settle {
     from {
       opacity: 0;

@@ -5,6 +5,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { db } from "@/db";
 import { courses, lessons } from "@/db/schema";
+import { LIVE_WINDOW_MS, meetingPlatform, type MeetingPlatform } from "@/lib/meetings";
 
 import { courseWithCount, toCourse } from "./repository";
 import type { Course, Lesson } from "./types";
@@ -110,4 +111,67 @@ export async function getPreviewSummary(): Promise<
   return Object.fromEntries(
     rows.map((row) => [row.courseId, { count: Number(row.count), firstOrder: Number(row.firstOrder) }]),
   );
+}
+
+/** A scheduled live session of a published course, as the home page shows it. */
+export type ScheduledSession = {
+  course: Course;
+  lessonTitle: string;
+  orderIndex: number;
+  startsAt: number;
+  /** Named from the link on the server; the link itself stays owner-only. */
+  platform: MeetingPlatform | null;
+};
+
+/**
+ * Live sessions of published courses that may still be running (started
+ * within LIVE_WINDOW_MS) or start in the next 7 days, soonest first. Cached
+ * for minutes; the page sorts them into "live now" and "next" at request time.
+ */
+export async function getScheduledSessions(): Promise<ScheduledSession[]> {
+  "use cache";
+  cacheTag(CATALOG_TAG);
+  cacheLife("minutes");
+  const windowSeconds = LIVE_WINDOW_MS / 1000;
+  const rows = await db
+    .select({
+      course: courseWithCount,
+      lessonTitle: lessons.title,
+      orderIndex: lessons.orderIndex,
+      startsAt: lessons.startsAt,
+      meetingUrl: lessons.meetingUrl,
+    })
+    .from(lessons)
+    .innerJoin(courses, eq(lessons.courseId, courses.id))
+    .where(
+      and(
+        eq(courses.isPublished, true),
+        sql`${lessons.startsAt} > now() - make_interval(secs => ${windowSeconds})`,
+        sql`${lessons.startsAt} < now() + interval '7 days'`,
+      ),
+    )
+    .orderBy(asc(lessons.startsAt))
+    .limit(24);
+  return rows.map((row) => ({
+    course: toCourse(row.course),
+    lessonTitle: row.lessonTitle,
+    orderIndex: row.orderIndex,
+    startsAt: row.startsAt!.getTime(),
+    platform: row.meetingUrl ? meetingPlatform(row.meetingUrl) : null,
+  }));
+}
+
+/** Scheduled sessions split at request time into running now and still to come. */
+export async function getLiveBoard(): Promise<{
+  now: number;
+  live: ScheduledSession[];
+  upcoming: ScheduledSession[];
+}> {
+  const sessions = await getScheduledSessions();
+  const now = Date.now();
+  return {
+    now,
+    live: sessions.filter((s) => s.startsAt <= now && now < s.startsAt + LIVE_WINDOW_MS),
+    upcoming: sessions.filter((s) => s.startsAt > now),
+  };
 }
