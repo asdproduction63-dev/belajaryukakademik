@@ -18,8 +18,9 @@ export function SiteFooter() {
         <div className="flex flex-col gap-3">
           <LogoLink tone="gelap" className="self-start" />
           <p className="max-w-xs text-sm leading-relaxed text-paper/80">
-            Kelas online SD, SMP, dan SMA, live lewat Zoom atau Google Meet.
-            Harga tertulis di depan, rekaman bisa diputar ulang.
+            Kelas online SD, SMP, dan SMA, live di Ruang BelajarYuk atau lewat
+            Zoom dan Google Meet. Harga tertulis di depan, rekaman bisa diputar
+            ulang.
           </p>
         </div>
 

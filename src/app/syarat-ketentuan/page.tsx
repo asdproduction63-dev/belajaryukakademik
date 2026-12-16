@@ -30,7 +30,8 @@ export default function TermsPage() {
             BelajarYuk!! Akademik adalah layanan kelas online untuk siswa SD,
             SMP, dan SMA yang dikelola oleh <Fact value={LEGAL.operator} />,
             berkedudukan di <Fact value={LEGAL.city} />. Setiap kelas berisi
-            sejumlah pertemuan live lewat Zoom atau Google Meet sesuai jadwal,
+            sejumlah pertemuan live lewat Ruang BelajarYuk di situs ini, Zoom,
+            atau Google Meet sesuai jadwal,
             beserta rekaman dan/atau materi teksnya.
           </p>
           <p>
@@ -90,7 +91,7 @@ export default function TermsPage() {
             selama layanan BelajarYuk!! Akademik beroperasi.
           </p>
           <p>
-            Tautan Zoom atau Google Meet hanya untuk pemilik akun yang membeli
+            Ruang live dan tautan pertemuan hanya untuk pemilik akun yang membeli
             kelas; jangan dibagikan. Jadwal dapat berubah, dan jadwal terbaru
             selalu tampil di Kelas Saya. Pertemuan yang terlewat dapat diikuti
             lewat rekamannya.

@@ -13,7 +13,7 @@ import { PriceTag } from "./price-tag";
 const PERKS = [
   "Kelas terbuka otomatis setelah pembayaran berhasil",
   "Bayar lewat QRIS, virtual account, atau kartu",
-  "Pertemuan live via Zoom atau Google Meet sesuai jadwal",
+  "Pertemuan live di Ruang BelajarYuk atau via Zoom dan Google Meet sesuai jadwal",
   "Rekaman setiap pertemuan bisa diputar ulang kapan saja",
 ];
 

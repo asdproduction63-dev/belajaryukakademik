@@ -26,8 +26,9 @@ export default async function TeachersPage() {
           Yang mengajar di <Swoosh>kelas</Swoosh> kami.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Setiap pertemuan live dipandu langsung oleh pengajar di bawah ini, lewat
-          Zoom atau Google Meet. Rekamannya bisa kamu putar ulang kapan saja.
+          Setiap pertemuan live dipandu langsung oleh pengajar di bawah ini, di
+          Ruang BelajarYuk atau lewat Zoom dan Google Meet. Rekamannya bisa kamu
+          putar ulang kapan saja.
         </p>
       </section>
 

@@ -54,7 +54,7 @@ export default async function AdminLessonsPage({
           Ubah info kelas
         </Link>
       </header>
-      <LessonManager courseId={course.id} initial={lessons} />
+      <LessonManager courseId={course.id} courseSlug={course.slug} initial={lessons} />
     </div>
   );
 }

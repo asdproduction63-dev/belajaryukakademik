@@ -24,7 +24,7 @@ export const LessonFormSchema = z
     meetingUrl: z
       .string()
       .trim()
-      .refine((url) => url === "" || meetingPlatform(url) !== null, "Pakai tautan https:// dari Zoom (zoom.us) atau Google Meet (meet.google.com).")
+      .refine((url) => url === "" || meetingPlatform(url) !== null, "Pilih Ruang BelajarYuk, atau pakai tautan https:// dari Zoom (zoom.us) atau Google Meet (meet.google.com).")
       .default(""),
     /** Jakarta time from a datetime-local input, or "". */
     startsAt: z
@@ -35,11 +35,11 @@ export const LessonFormSchema = z
   })
   .refine((lesson) => lesson.meetingUrl === "" || lesson.startsAt !== "", {
     path: ["startsAt"],
-    message: "Isi jadwal untuk tautan meeting ini.",
+    message: "Isi jadwal mulai pertemuan live ini.",
   })
   .refine((lesson) => lesson.startsAt === "" || lesson.meetingUrl !== "", {
     path: ["meetingUrl"],
-    message: "Isi tautan Zoom atau Google Meet untuk jadwal ini.",
+    message: "Pilih Ruang BelajarYuk, atau isi tautan Zoom atau Google Meet untuk jadwal ini.",
   })
   .refine(
     (lesson) => lesson.meetingUrl !== "" || lesson.videoUrl !== "" || lesson.content !== "",

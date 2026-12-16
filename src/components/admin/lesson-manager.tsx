@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Loader2, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Loader2, Pencil, Plus, Trash2, Video } from "lucide-react";
+import Link from "next/link";
 import { useId, useState, useTransition } from "react";
 
 import { FormField } from "@/components/auth/form-field";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   LessonFormSchema,
   MAX_PREVIEW_LESSONS,
@@ -13,7 +14,8 @@ import {
 } from "@/lib/admin/lesson-schema";
 import { deleteLesson, reorderLessons, saveLesson } from "@/lib/admin/lessons-client";
 import { fieldErrors } from "@/lib/auth/schemas";
-import { formatSchedule, meetingPlatform, wibInputToDate } from "@/lib/meetings";
+import { formatSchedule, LIVE_ROOM, meetingPlatform, wibInputToDate } from "@/lib/meetings";
+import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
 export type AdminLesson = {
@@ -35,9 +37,11 @@ const small = "h-11 sm:h-8";
  */
 export function LessonManager({
   courseId,
+  courseSlug,
   initial,
 }: {
   courseId: string;
+  courseSlug: string;
   initial: AdminLesson[];
 }) {
   const [lessons, setLessons] = useState(initial);
@@ -178,7 +182,18 @@ export function LessonManager({
                   </div>
                 </div>
               ) : (
-                <div className="flex gap-1 self-end sm:self-auto">
+                <div className="flex flex-wrap justify-end gap-1 self-end sm:self-auto">
+                  {lesson.meetingUrl === LIVE_ROOM && (
+                    <Link
+                      // The room is addressed by the saved order, not by moves still pending here.
+                      href={routes.liveRoom(courseSlug, savedOrder.indexOf(lesson.id) + 1)}
+                      aria-label={`Buka ruang live: ${lesson.title}`}
+                      className={buttonVariants({ size: "sm", className: small })}
+                    >
+                      <Video aria-hidden />
+                      Ruang live
+                    </Link>
+                  )}
                   <Button type="button" variant="ghost" size="icon" onClick={() => move(index, -1)} disabled={index === 0 || pending} aria-label={`Naikkan: ${lesson.title}`} className="size-11 sm:size-8">
                     <ArrowUp aria-hidden />
                   </Button>
@@ -244,6 +259,7 @@ function LessonEditor({
     meetingUrl: initial?.meetingUrl ?? "",
     startsAt: initial?.startsAt ?? "",
   });
+  const inRoom = values.meetingUrl === LIVE_ROOM;
   const [errors, setErrors] = useState<Partial<Record<EditorField, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -288,18 +304,44 @@ function LessonEditor({
       <FormField label="Judul pertemuan" name="title" value={values.title} onChange={onText("title")} error={errors.title} autoFocus />
       <fieldset className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 bg-paper p-3">
         <legend className="px-1 text-sm font-semibold">Pertemuan live</legend>
-        <FormField
-          label="Tautan Zoom atau Google Meet"
-          name="meetingUrl"
-          type="url"
-          inputMode="url"
-          value={values.meetingUrl}
-          onChange={onText("meetingUrl")}
-          error={errors.meetingUrl}
-          hint="Hanya terlihat oleh siswa yang sudah membeli kelas."
-          autoCapitalize="none"
-          spellCheck={false}
-        />
+        <div role="radiogroup" aria-label="Tempat pertemuan live" className="flex flex-col gap-1 sm:flex-row sm:gap-5">
+          {([
+            [true, "Ruang BelajarYuk (di situs ini)"],
+            [false, "Zoom atau Google Meet"],
+          ] as const).map(([room, label]) => (
+            <label key={label} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium sm:min-h-8">
+              <input
+                type="radio"
+                name="livePlace"
+                checked={inRoom === room}
+                onChange={() => {
+                  setValues((current) => ({ ...current, meetingUrl: room ? LIVE_ROOM : "" }));
+                  setErrors((current) => ({ ...current, meetingUrl: undefined, startsAt: undefined, content: undefined }));
+                }}
+                className="size-5 shrink-0 accent-primary"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+        {inRoom ? (
+          <p className="text-xs text-muted-foreground">
+            Siswa yang sudah membeli kelas bertatap muka langsung di situs ini. Ruang dibuka 15 menit sebelum jadwal dan ditutup 2 jam setelah mulai. Sesi tidak direkam otomatis.
+          </p>
+        ) : (
+          <FormField
+            label="Tautan Zoom atau Google Meet"
+            name="meetingUrl"
+            type="url"
+            inputMode="url"
+            value={values.meetingUrl}
+            onChange={onText("meetingUrl")}
+            error={errors.meetingUrl}
+            hint="Hanya terlihat oleh siswa yang sudah membeli kelas."
+            autoCapitalize="none"
+            spellCheck={false}
+          />
+        )}
         <FormField
           label="Jadwal mulai (WIB)"
           name="startsAt"

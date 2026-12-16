@@ -22,9 +22,9 @@ const purchasedFormat = new Intl.DateTimeFormat("id-ID", {
 const action = "h-11 w-full text-base sm:h-9 sm:w-fit sm:px-4 sm:text-sm";
 
 /**
- * One owned course. Classes meet live on Zoom or Google Meet, so the card
- * leads with the next session and its join link, then the latest recording
- * to watch again.
+ * One owned course. Classes meet live in the site's room, on Zoom or on Google
+ * Meet, so the card leads with the next session and its join link, then the
+ * latest recording to watch again.
  */
 export function MyCourseCard({
   item,

@@ -63,7 +63,7 @@ export const lessons = pgTable(
     videoUrl: text("video_url"),
     content: text("content"),
     isPreview: boolean("is_preview").notNull().default(false),
-    /** Live session link (Zoom or Google Meet); owners only, never in public queries. */
+    /** Zoom or Google Meet link, or LIVE_ROOM (lib/meetings.ts) for our own room; owners only, never in public queries. */
     meetingUrl: text("meeting_url"),
     /** When the live session starts; video_url then holds its recording. */
     startsAt: timestamp("starts_at", { withTimezone: true }),

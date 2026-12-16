@@ -71,7 +71,7 @@ export default async function MyCoursesPage({
           <h2 className="font-semibold">Belum ada kelas di sini</h2>
           <p className="max-w-sm text-sm text-muted-foreground">
             Kelas yang kamu beli muncul di sini, lengkap dengan jadwal live,
-            link Zoom atau Google Meet, dan rekamannya.
+            tombol masuk ruang pertemuan, dan rekamannya.
           </p>
           <Link
             href={routes.catalog}

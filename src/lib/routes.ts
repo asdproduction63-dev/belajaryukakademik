@@ -17,6 +17,8 @@ export const routes = {
   learn: (slug: string) => `/belajar/${slug}`,
   /** One lesson inside the classroom, by its order in the course. */
   learnLesson: (slug: string, order: number) => `/belajar/${slug}/${order}`,
+  /** The live room of a lesson (video call inside the site). */
+  liveRoom: (slug: string, order: number) => `/belajar/${slug}/${order}/live`,
   /** Account: profile, and below it the purchase history. */
   account: "/akun",
   accountHistory: "/akun/riwayat",

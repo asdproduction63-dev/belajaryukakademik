@@ -20,8 +20,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * Classroom home of an owned course (PRD feature 12): the next live session on
- * Zoom or Google Meet, the latest recording, progress, and every lesson. Anyone else sees the locked view.
+ * Classroom home of an owned course (PRD feature 12): the next live session in
+ * the site's room, on Zoom or on Google Meet, the latest recording, progress,
+ * and every lesson. Anyone else sees the locked view.
  */
 export default async function ClassroomPage({
   params,

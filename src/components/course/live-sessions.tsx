@@ -56,7 +56,7 @@ export async function LiveSessions() {
           </h2>
           <p className="max-w-2xl text-muted-foreground">
             {isLive
-              ? "Sesi ini sedang berjalan lewat Zoom atau Google Meet. Sudah punya kelasnya? Gabung dari Kelas Saya."
+              ? "Sesi ini sedang berjalan. Sudah punya kelasnya? Gabung dari Kelas Saya."
               : "Belum ada sesi yang berjalan sekarang. Ini sesi live terdekat yang bisa kamu ikuti."}
           </p>
         </div>

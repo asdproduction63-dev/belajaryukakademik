@@ -11,7 +11,7 @@ export const LEGAL = {
   /** City (or full address) of the operator; also decides the governing court. */
   city: "[KOTA]",
   /** Date of the current text, shown on both pages. Update when the text changes. */
-  updatedAt: "9 Desember 2026",
+  updatedAt: "16 Desember 2026",
   /** Refund window chosen by the owner (days after paying, before opening a paid lesson). */
   refundDays: 7,
 } as const;

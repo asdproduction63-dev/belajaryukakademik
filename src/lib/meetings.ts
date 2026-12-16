@@ -1,13 +1,20 @@
 /**
- * Live sessions run on Zoom or Google Meet; this module names the platform
- * from a link and moves times between the admin form (WIB) and the database.
+ * Live sessions run in our own room (Agora) or on Zoom or Google Meet; this
+ * module names the platform from lessons.meeting_url and moves times between the admin form (WIB) and the database.
  * Safe for client and server.
  */
 
-export type MeetingPlatform = "Zoom" | "Google Meet";
+export type MeetingPlatform = "Ruang BelajarYuk" | "Zoom" | "Google Meet";
 
-/** The platform of a meeting link, or null when it is neither Zoom nor Google Meet. */
+/**
+ * Stored in lessons.meeting_url when the session runs in the site's own room.
+ * Not a link: who may enter is decided per request (see lib/live/room.ts).
+ */
+export const LIVE_ROOM = "belajaryuk:room";
+
+/** The platform of a stored meeting_url, or null when it is none we support. */
 export function meetingPlatform(url: string): MeetingPlatform | null {
+  if (url === LIVE_ROOM) return "Ruang BelajarYuk";
   let host: string;
   try {
     const parsed = new URL(url);
@@ -23,6 +30,9 @@ export function meetingPlatform(url: string): MeetingPlatform | null {
 
 /** A meeting counts as upcoming until this long after it started (it may still be running). */
 export const LIVE_WINDOW_MS = 2 * 60 * 60 * 1000;
+
+/** The site's own room opens this long before the scheduled start. */
+export const LIVE_EARLY_MS = 15 * 60 * 1000;
 
 const WIB_OFFSET = "+07:00";
 const INPUT_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;

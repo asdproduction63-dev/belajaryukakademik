@@ -11,8 +11,9 @@ import {
   type Level,
   type Subject,
 } from "@/lib/courses/types";
-import { LIVE_WINDOW_MS, meetingPlatform, type MeetingPlatform } from "@/lib/meetings";
+import { LIVE_ROOM, LIVE_WINDOW_MS, meetingPlatform, type MeetingPlatform } from "@/lib/meetings";
 import { listEnrollments } from "@/lib/payments/orders";
+import { routes } from "@/lib/routes";
 
 import { listMeetingLinks } from "./meeting-links";
 import { getCourseProgress, type CourseProgress } from "./progress";
@@ -27,7 +28,8 @@ export type NextLive = {
   orderIndex: number;
   title: string;
   startsAt: number;
-  meetingUrl: string;
+  /** Where to join: a Zoom or Google Meet link, or a path to the room on this site. */
+  joinUrl: string;
   platform: MeetingPlatform;
 };
 
@@ -52,6 +54,7 @@ export type MyCourse = {
 
 /** Live and recording state of a course, from its lessons and their owner-only links. */
 function meetingState(
+  slug: string,
   progress: CourseProgress,
   links: Map<string, string>,
   now: number,
@@ -63,7 +66,13 @@ function meetingState(
     if (!url || !platform || lesson.startsAt === null) continue;
     if (lesson.startsAt + LIVE_WINDOW_MS < now) continue;
     if (!nextLive || lesson.startsAt < nextLive.startsAt) {
-      nextLive = { orderIndex: lesson.orderIndex, title: lesson.title, startsAt: lesson.startsAt, meetingUrl: url, platform };
+      nextLive = {
+        orderIndex: lesson.orderIndex,
+        title: lesson.title,
+        startsAt: lesson.startsAt,
+        joinUrl: url === LIVE_ROOM ? routes.liveRoom(slug, lesson.orderIndex) : url,
+        platform,
+      };
     }
   }
   const recordings = progress.lessons.filter((lesson) => lesson.kind === "video");
@@ -94,7 +103,7 @@ export function toMyCourse(
       ? { orderIndex: next.orderIndex, title: next.title, kind: next.kind }
       : null,
     isNew: enrollment.slug === newSlug,
-    ...meetingState(progress, links, now),
+    ...meetingState(course.slug, progress, links, now),
   };
 }
 

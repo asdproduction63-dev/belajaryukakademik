@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { AuthBrandPanel } from "./auth-brand-panel";
 
 const DEFAULT_TAGLINE =
-  "Kelas SD, SMP, dan SMA live lewat Zoom atau Google Meet. Rekaman setiap pertemuan bisa kamu putar ulang.";
+  "Kelas SD, SMP, dan SMA live di Ruang BelajarYuk atau lewat Zoom dan Google Meet. Rekaman setiap pertemuan bisa kamu putar ulang.";
 
 /**
  * Sign-up and sign-in pages: a diagonal split screen. Phones: the indigo panel

@@ -52,8 +52,9 @@ export default async function CatalogPage() {
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             Pilih kelas, lihat harganya, bayar lewat QRIS, transfer bank, atau
-            kartu. Belajarnya live lewat Zoom atau Google Meet, dan rekaman
-            setiap pertemuan bisa kamu putar ulang.
+            kartu. Belajarnya live di Ruang BelajarYuk pada situs ini, atau
+            lewat Zoom dan Google Meet, dan rekaman setiap pertemuan bisa kamu
+            putar ulang.
           </p>
           {hasFree && (
             <p className="mt-3 max-w-xl text-sm font-medium text-foreground">
@@ -258,7 +259,7 @@ function HowBuyingWorks() {
     },
     {
       title: "Kelas terbuka sendiri",
-      body: "Sistem membaca status pembayaran otomatis. Begitu lunas, kelas muncul di Kelas Saya lengkap dengan jadwal dan link Zoom atau Google Meet. Rekaman pertemuan menyusul setelah sesi selesai.",
+      body: "Sistem membaca status pembayaran otomatis. Begitu lunas, kelas muncul di Kelas Saya lengkap dengan jadwal dan cara bergabung ke setiap pertemuan. Rekaman pertemuan menyusul setelah sesi selesai.",
     },
   ];
 
