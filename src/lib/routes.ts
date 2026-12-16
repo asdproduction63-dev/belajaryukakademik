@@ -22,12 +22,13 @@ export const routes = {
   /** Account: profile, and below it the purchase history. */
   account: "/akun",
   accountHistory: "/akun/riwayat",
-  /** Admin panel: overview, courses and lessons, transactions. */
+  /** Admin panel: overview, courses and lessons, accounts, transactions. */
   admin: "/admin",
   adminCourses: "/admin/kelas",
   adminCourseNew: "/admin/kelas/baru",
   adminCourseEdit: (id: string) => `/admin/kelas/${id}/ubah`,
   adminCourseLessons: (id: string) => `/admin/kelas/${id}/materi`,
+  adminUsers: "/admin/pengguna",
   adminTeachers: "/admin/pengajar",
   adminTeacherNew: "/admin/pengajar/baru",
   adminTeacherEdit: (id: string) => `/admin/pengajar/${id}/ubah`,

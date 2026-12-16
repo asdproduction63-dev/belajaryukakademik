@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, GraduationCap, LayoutDashboard, Receipt } from "lucide-react";
+import { BookOpen, GraduationCap, LayoutDashboard, Receipt, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const ITEMS = [
   { href: routes.admin, label: "Ringkasan", icon: LayoutDashboard },
   { href: routes.adminCourses, label: "Kelas & materi", icon: BookOpen },
+  { href: routes.adminUsers, label: "Pengguna", icon: Users },
   { href: routes.adminTeachers, label: "Pengajar", icon: GraduationCap },
   { href: routes.adminTransactions, label: "Transaksi", icon: Receipt },
 ] as const;
