@@ -19,6 +19,7 @@ export default async function AccountPage() {
   await connection();
   const user = await getSessionUser();
   if (!user) redirect(routes.signInThen(routes.account));
+  if (user.role === "guru") redirect(routes.teacherPanel);
 
   const summary = await getAccountSummary(user.id);
   if (!summary) notFound();

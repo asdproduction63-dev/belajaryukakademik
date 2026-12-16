@@ -21,6 +21,7 @@ export default async function HistoryPage() {
   await connection();
   const user = await getSessionUser();
   if (!user) redirect(routes.signInThen(routes.accountHistory));
+  if (user.role === "guru") redirect(routes.teacherPanel);
 
   const items = await listHistory(user.id);
   const paid = items.filter((item) => item.status === "paid");

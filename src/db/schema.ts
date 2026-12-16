@@ -101,7 +101,7 @@ export type NewLessonRow = typeof lessons.$inferInsert;
  * accounts.password (provider "credential"), never in users.
  */
 
-export const USER_ROLES = ["student", "admin"] as const;
+export const USER_ROLES = ["student", "guru", "admin"] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 export const users = pgTable(
@@ -123,7 +123,7 @@ export const users = pgTable(
       .defaultNow(),
   },
   (table) => [
-    check("users_role_check", sql`${table.role} in ('student', 'admin')`),
+    check("users_role_check", sql`${table.role} in ('student', 'guru', 'admin')`),
   ],
 );
 

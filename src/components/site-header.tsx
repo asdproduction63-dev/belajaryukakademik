@@ -1,4 +1,4 @@
-import { BookOpen, LayoutDashboard } from "lucide-react";
+import { BookOpen, GraduationCap, LayoutDashboard } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -57,12 +57,21 @@ async function HeaderNav() {
         <BookOpen aria-hidden />
         Kelas Saya
       </Link>
-      {user.role === "admin" && (
+      {user.role === "admin" ? (
         <Link href={routes.admin} aria-label="Panel admin" className={cn(navLink, "max-sm:w-11")}>
           <LayoutDashboard aria-hidden />
           <span className="max-sm:hidden">Admin</span>
         </Link>
-      )}
+      ) : user.role === "guru" ? (
+        <Link
+          href={routes.teacherPanel}
+          aria-label="Panel guru"
+          className={cn(navLink, "max-sm:w-11")}
+        >
+          <GraduationCap aria-hidden />
+          <span className="max-sm:hidden">Panel guru</span>
+        </Link>
+      ) : null}
       <Link
         href={routes.account}
         aria-label={`Akun: ${user.name}`}

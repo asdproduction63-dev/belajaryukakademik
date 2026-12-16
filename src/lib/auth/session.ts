@@ -28,5 +28,6 @@ export const getSessionUser = cache(async (): Promise<SessionUser | null> => {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) return null;
   const { id, name, email, role, image } = session.user;
-  return { id, name, email, role: role === "admin" ? "admin" : "student", image: image ?? null };
+  const knownRole = role === "admin" || role === "guru" ? role : "student";
+  return { id, name, email, role: knownRole, image: image ?? null };
 });

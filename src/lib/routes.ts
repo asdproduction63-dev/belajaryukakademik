@@ -22,6 +22,8 @@ export const routes = {
   /** Account: profile, and below it the purchase history. */
   account: "/akun",
   accountHistory: "/akun/riwayat",
+  /** Teacher panel: the teacher account can only change its password. */
+  teacherPanel: "/guru",
   /** Admin panel: overview, courses and lessons, accounts, transactions. */
   admin: "/admin",
   adminCourses: "/admin/kelas",
@@ -29,6 +31,7 @@ export const routes = {
   adminCourseEdit: (id: string) => `/admin/kelas/${id}/ubah`,
   adminCourseLessons: (id: string) => `/admin/kelas/${id}/materi`,
   adminUsers: "/admin/pengguna",
+  adminUserNew: "/admin/pengguna/baru",
   adminTeachers: "/admin/pengajar",
   adminTeacherNew: "/admin/pengajar/baru",
   adminTeacherEdit: (id: string) => `/admin/pengajar/${id}/ubah`,

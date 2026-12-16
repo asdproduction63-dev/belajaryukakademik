@@ -1,5 +1,15 @@
 import type { UserRole } from "@/db/schema";
 
+/** How each role is called in the admin panel. */
+export const ROLE_LABEL: Record<UserRole, string> = {
+  student: "Murid",
+  guru: "Guru",
+  admin: "Admin",
+};
+
+/** The role dropdown in the admin panel, in the order it is offered. */
+export const ROLE_OPTIONS: readonly UserRole[] = ["guru", "student", "admin"];
+
 /** One registered account as the admin list shows it. */
 export type AdminUser = {
   id: string;

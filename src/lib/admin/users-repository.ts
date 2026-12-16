@@ -1,10 +1,12 @@
 import "server-only";
 
+import { hashPassword } from "better-auth/crypto";
 import { asc, desc, eq, inArray, or, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db";
-import { courses, enrollments, users } from "@/db/schema";
+import { accounts, courses, enrollments, users, type UserRole } from "@/db/schema";
 
+import type { CreateUserInput } from "./user-schema";
 import {
   USERS_PAGE_SIZE,
   type AdminUserList,
@@ -52,7 +54,7 @@ export async function listAdminUsers(query: UserListQuery): Promise<AdminUserLis
       .offset((query.page - 1) * USERS_PAGE_SIZE),
   ]);
 
-  const counts = { all: 0, student: 0, admin: 0 };
+  const counts = { all: 0, student: 0, guru: 0, admin: 0 };
   for (const group of grouped) {
     counts[group.role] = group.n;
     counts.all += group.n;
@@ -90,4 +92,73 @@ export async function listAdminUsers(query: UserListQuery): Promise<AdminUserLis
     page: query.page,
     pageCount: Math.max(1, Math.ceil(counts.all / USERS_PAGE_SIZE)),
   };
+}
+
+function isUniqueViolation(error: unknown): boolean {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    "code" in error &&
+    (error as { code?: string }).code === "23505"
+  );
+}
+
+export type NewUserResult =
+  | { ok: true; user: { id: string; name: string; email: string; role: UserRole } }
+  | { ok: false; field: "email"; error: string };
+
+/**
+ * An account made by an admin: a users row plus the credential login Better
+ * Auth expects, hashed the same way as sign-up. The admin stays signed in:
+ * this creates the rows directly instead of going through the sign-up route.
+ */
+export async function createUserAccount(input: CreateUserInput): Promise<NewUserResult> {
+  // The schema already trims and lowercases the email.
+  const email = input.email;
+  const [existing] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(eq(users.email, email))
+    .limit(1);
+  if (existing) return { ok: false, field: "email", error: "Email ini sudah terdaftar." };
+
+  const id = crypto.randomUUID();
+  const password = await hashPassword(input.password);
+
+  try {
+    await db.transaction(async (tx) => {
+      await tx.insert(users).values({
+        id,
+        name: input.name,
+        email,
+        emailVerified: true,
+        role: input.role,
+      });
+      await tx.insert(accounts).values({
+        id: crypto.randomUUID(),
+        userId: id,
+        accountId: id,
+        providerId: "credential",
+        password,
+      });
+    });
+  } catch (error) {
+    // Two admins adding the same email at once: the unique index decides.
+    if (isUniqueViolation(error)) {
+      return { ok: false, field: "email", error: "Email ini sudah terdaftar." };
+    }
+    throw error;
+  }
+
+  return { ok: true, user: { id, name: input.name, email, role: input.role } };
+}
+
+/** Sets an account's role; false when the account does not exist. */
+export async function updateUserRole(id: string, role: UserRole): Promise<boolean> {
+  const rows = await db
+    .update(users)
+    .set({ role, updatedAt: new Date() })
+    .where(eq(users.id, id))
+    .returning({ id: users.id });
+  return rows.length > 0;
 }

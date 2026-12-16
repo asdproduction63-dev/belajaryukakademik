@@ -1,14 +1,15 @@
-import { BookOpen, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight, Plus, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 
 import { AdminForbidden } from "@/components/admin/admin-forbidden";
+import { UserRoleSelect } from "@/components/admin/user-role-select";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { requireAdmin } from "@/lib/admin/guard";
-import { parseUserQuery } from "@/lib/admin/users";
+import { ROLE_LABEL, parseUserQuery } from "@/lib/admin/users";
 import { listAdminUsers } from "@/lib/admin/users-repository";
 import { routes } from "@/lib/routes";
 
@@ -37,7 +38,8 @@ export default async function AdminUsersPage({
   searchParams,
 }: PageProps<"/admin/pengguna">) {
   await connection();
-  if (!(await requireAdmin(routes.adminUsers))) return <AdminForbidden />;
+  const admin = await requireAdmin(routes.adminUsers);
+  if (!admin) return <AdminForbidden />;
 
   const params = await searchParams;
   const query = parseUserQuery({
@@ -48,12 +50,21 @@ export default async function AdminUsersPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <header>
-        <h1 className="text-3xl font-bold leading-tight">Pengguna</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {list.counts.all} akun terdaftar · {list.counts.student} siswa ·{" "}
-          {list.counts.admin} admin
-        </p>
+      <header className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-3xl font-bold leading-tight">Pengguna</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {list.counts.all} akun terdaftar · {list.counts.student} murid ·{" "}
+            {list.counts.guru} guru · {list.counts.admin} admin
+          </p>
+        </div>
+        <Link
+          href={routes.adminUserNew}
+          className={buttonVariants({ className: "h-11 w-full sm:h-9 sm:w-auto" })}
+        >
+          <Plus aria-hidden />
+          Tambah akun
+        </Link>
       </header>
 
       <form role="search" action={routes.adminUsers} className="flex gap-2">
@@ -104,10 +115,19 @@ export default async function AdminUsersPage({
                 <div className="flex min-w-0 flex-col gap-0.5">
                   <p className="flex flex-wrap items-center gap-2 leading-snug font-medium">
                     {user.name}
-                    {user.role === "admin" ? (
-                      <Badge>Admin</Badge>
-                    ) : (
-                      <Badge variant="outline">Siswa</Badge>
+                    <Badge
+                      variant={
+                        user.role === "admin"
+                          ? "default"
+                          : user.role === "guru"
+                            ? "success"
+                            : "outline"
+                      }
+                    >
+                      {ROLE_LABEL[user.role]}
+                    </Badge>
+                    {user.id === admin.id && (
+                      <span className="text-xs font-normal text-muted-foreground">(kamu)</span>
                     )}
                   </p>
                   <p className="truncate text-xs text-muted-foreground">{user.email}</p>
@@ -116,23 +136,30 @@ export default async function AdminUsersPage({
                   </p>
                 </div>
               </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:max-w-[45%] sm:justify-end">
-                {user.courses.length === 0 ? (
-                  <span className="text-xs text-muted-foreground">
-                    Belum punya akses kelas
-                  </span>
-                ) : (
-                  user.courses.map((course) => (
-                    <Link
-                      key={course.id}
-                      href={routes.course(course.slug)}
-                      className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full bg-muted px-2.5 text-xs font-medium transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                    >
-                      <BookOpen aria-hidden className="size-3.5 shrink-0" />
-                      <span className="truncate">{course.title}</span>
-                    </Link>
-                  ))
-                )}
+              <div className="flex shrink-0 flex-col gap-2 sm:items-end">
+                <UserRoleSelect
+                  userId={user.id}
+                  role={user.role}
+                  isSelf={user.id === admin.id}
+                />
+                <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                  {user.courses.length === 0 ? (
+                    <span className="text-xs text-muted-foreground">
+                      Belum punya akses kelas
+                    </span>
+                  ) : (
+                    user.courses.map((course) => (
+                      <Link
+                        key={course.id}
+                        href={routes.course(course.slug)}
+                        className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full bg-muted px-2.5 text-xs font-medium transition-colors hover:bg-muted/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                      >
+                        <BookOpen aria-hidden className="size-3.5 shrink-0" />
+                        <span className="truncate">{course.title}</span>
+                      </Link>
+                    ))
+                  )}
+                </div>
               </div>
             </li>
           ))}
