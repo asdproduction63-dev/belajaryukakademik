@@ -4,7 +4,7 @@ import { hashPassword } from "better-auth/crypto";
 import { asc, desc, eq, inArray, or, sql, type SQL } from "drizzle-orm";
 
 import { db } from "@/db";
-import { accounts, courses, enrollments, users, type UserRole } from "@/db/schema";
+import { accounts, courses, enrollments, loginLocks, users, type UserRole } from "@/db/schema";
 
 import type { CreateUserInput } from "./user-schema";
 import {
@@ -25,7 +25,7 @@ function searchCondition(q: string): SQL | undefined {
 }
 
 /**
- * Registered accounts for the admin list, newest first, searched by name or
+ * Registered accounts for the admin list, locked ones first and then newest, searched by name or
  * email, with the courses each one can open. Never the password hash: that
  * lives in accounts, which this query does not touch.
  */
@@ -34,8 +34,9 @@ export async function listAdminUsers(query: UserListQuery): Promise<AdminUserLis
 
   const [grouped, rows] = await Promise.all([
     db
-      .select({ role: users.role, n: sql<number>`count(*)::int` })
+      .select({ role: users.role, n: sql<number>`count(*)::int`, locked: sql<number>`count(${loginLocks.lockedAt})::int` })
       .from(users)
+      .leftJoin(loginLocks, eq(loginLocks.userId, users.id))
       .where(search)
       .groupBy(users.role),
     db
@@ -46,16 +47,20 @@ export async function listAdminUsers(query: UserListQuery): Promise<AdminUserLis
         role: users.role,
         emailVerified: users.emailVerified,
         createdAt: users.createdAt,
+        locked: sql<boolean>`${loginLocks.lockedAt} is not null`,
       })
       .from(users)
+      .leftJoin(loginLocks, eq(loginLocks.userId, users.id))
       .where(search)
-      .orderBy(desc(users.createdAt), asc(users.id))
+      .orderBy(desc(sql`${loginLocks.lockedAt} is not null`), desc(users.createdAt), asc(users.id))
       .limit(USERS_PAGE_SIZE)
       .offset((query.page - 1) * USERS_PAGE_SIZE),
   ]);
 
   const counts = { all: 0, student: 0, guru: 0, admin: 0 };
+  let lockedCount = 0;
   for (const group of grouped) {
+    lockedCount += group.locked;
     counts[group.role] = group.n;
     counts.all += group.n;
   }
@@ -89,6 +94,7 @@ export async function listAdminUsers(query: UserListQuery): Promise<AdminUserLis
       courses: byUser.get(row.id) ?? [],
     })),
     counts,
+    lockedCount,
     page: query.page,
     pageCount: Math.max(1, Math.ceil(counts.all / USERS_PAGE_SIZE)),
   };

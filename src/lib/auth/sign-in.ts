@@ -1,7 +1,8 @@
 import { authClient } from "./auth-client";
+import { MAX_SIGN_IN_ATTEMPTS } from "./password";
 import type { SignInInput } from "./schemas";
 
-export type SignInResult = { ok: true } | { ok: false; error: string };
+export type SignInResult = { ok: true } | { ok: false; error: string; locked?: boolean };
 
 /** The one message for a wrong email or a wrong password. */
 export const WRONG_CREDENTIALS = "Email atau kata sandi salah.";
@@ -23,6 +24,13 @@ export async function signIn(
     if (error) {
       if (error.status === 429) {
         return { ok: false, error: "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi." };
+      }
+      if (error.code === "ACCOUNT_LOCKED") {
+        return {
+          ok: false,
+          locked: true,
+          error: `Akun ini terkunci karena kata sandi salah ${MAX_SIGN_IN_ATTEMPTS} kali.`,
+        };
       }
       if (error.code === "INVALID_EMAIL_OR_PASSWORD" || error.status === 401) {
         return { ok: false, error: WRONG_CREDENTIALS };

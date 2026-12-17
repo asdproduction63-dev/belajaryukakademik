@@ -21,6 +21,11 @@ npm run dev
 - Aplikasi memakai `DATABASE_URL` (pooled); migrasi memakai `DATABASE_URL_UNPOOLED` (direct).
 - Konfigurasi project Neon: `neon.ts` dan `.neon`.
 
+## Akun terkunci
+
+Setelah 3 kali salah kata sandi berturut-turut, akun terkunci (`login_locks`) sampai admin menekan "Reset kata sandi" di menu Pengguna. Berlaku juga untuk admin.
+Jika satu-satunya admin terkunci: `npm run user:reset-password -- email@admin` (memakai `DATABASE_URL` di `.env.local`).
+
 ## Ruang live (Agora)
 
 Pertemuan dengan tempat "Ruang BelajarYuk" berlangsung di `/belajar/<slug>/<urutan>/live`.

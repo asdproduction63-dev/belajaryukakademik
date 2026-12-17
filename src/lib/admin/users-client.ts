@@ -55,3 +55,22 @@ export async function changeUserRole(
     return { ok: false, error: OFFLINE };
   }
 }
+
+/** Sets a new password and unlocks the account (PUT /api/admin/users/:id/password). */
+export async function resetUserPassword(
+  id: string,
+  password: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    const response = await fetch(`/api/admin/users/${id}/password`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    if (response.ok) return { ok: true };
+    const json = (await response.json().catch(() => ({}))) as Answer;
+    return { ok: false, error: failure(response.status, json).error };
+  } catch {
+    return { ok: false, error: OFFLINE };
+  }
+}

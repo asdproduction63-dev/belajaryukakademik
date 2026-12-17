@@ -15,7 +15,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
         Panel admin
       </p>
       <div className="mt-4 grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start">
-        <aside className="lg:sticky lg:top-20">
+        <aside className="min-w-0 lg:sticky lg:top-20">
           <AdminNav />
         </aside>
         <div className="min-w-0">{children}</div>

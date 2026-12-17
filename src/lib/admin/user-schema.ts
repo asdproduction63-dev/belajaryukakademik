@@ -10,6 +10,9 @@ export const CreateUserSchema = SignUpSchema.extend({
 
 export type CreateUserInput = z.infer<typeof CreateUserSchema>;
 
+/** PUT /api/admin/users/:id/password: same rules as sign-up. */
+export const ResetPasswordSchema = SignUpSchema.pick({ password: true });
+
 /** PATCH /api/admin/users/:id: the new role. */
 export const UserRolePatchSchema = z
   .object({ role: z.enum(USER_ROLES) })

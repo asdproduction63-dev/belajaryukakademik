@@ -17,6 +17,8 @@ export type AdminUser = {
   email: string;
   role: UserRole;
   emailVerified: boolean;
+  /** Too many wrong passwords; needs a reset by an admin. */
+  locked: boolean;
   /** ISO timestamp of the sign-up. */
   createdAt: string;
   /** Courses the account can open; empty for an account that has bought nothing. */
@@ -36,6 +38,8 @@ export type AdminUserList = {
   items: AdminUser[];
   /** Accounts matching the search, per role. */
   counts: Record<UserRole, number> & { all: number };
+  /** How many of those are locked. */
+  lockedCount: number;
   page: number;
   pageCount: number;
 };

@@ -515,5 +515,17 @@ export const liveControls = pgTable(
   (table) => [primaryKey({ columns: [table.lessonId, table.participantId] })],
 );
 
+/**
+ * Wrong passwords since the last successful sign-in. At the limit locked_at is
+ * set, and only an admin reset (lib/auth/set-password.ts) removes the row.
+ */
+export const loginLocks = pgTable("login_locks", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  attempts: integer("attempts").notNull(),
+  lockedAt: timestamp("locked_at", { withTimezone: true }),
+});
+
 export type TeacherRow = typeof teachers.$inferSelect;
 export type NewTeacherRow = typeof teachers.$inferInsert;

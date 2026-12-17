@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 
 import { AdminForbidden } from "@/components/admin/admin-forbidden";
+import { UserPasswordReset } from "@/components/admin/user-password-reset";
 import { UserRoleSelect } from "@/components/admin/user-role-select";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -31,7 +32,7 @@ function pageHref(q: string, page = 1) {
 }
 
 /**
- * Every registered account, newest first: who signed up, their role, and the
+ * Every registered account, locked ones first, then newest: who signed up, their role, and the
  * courses they can open. Admins check here who has joined the site.
  */
 export default async function AdminUsersPage({
@@ -57,6 +58,11 @@ export default async function AdminUsersPage({
             {list.counts.all} akun terdaftar · {list.counts.student} murid ·{" "}
             {list.counts.guru} guru · {list.counts.admin} admin
           </p>
+          {list.lockedCount > 0 && (
+            <p className="mt-1 text-sm font-medium text-destructive">
+              {list.lockedCount} akun terkunci karena salah kata sandi, menunggu reset darimu.
+            </p>
+          )}
         </div>
         <Link
           href={routes.adminUserNew}
@@ -126,6 +132,7 @@ export default async function AdminUsersPage({
                     >
                       {ROLE_LABEL[user.role]}
                     </Badge>
+                    {user.locked && <Badge variant="destructive">Terkunci</Badge>}
                     {user.id === admin.id && (
                       <span className="text-xs font-normal text-muted-foreground">(kamu)</span>
                     )}
@@ -137,11 +144,14 @@ export default async function AdminUsersPage({
                 </div>
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:items-end">
-                <UserRoleSelect
-                  userId={user.id}
-                  role={user.role}
-                  isSelf={user.id === admin.id}
-                />
+                <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                  <UserRoleSelect
+                    userId={user.id}
+                    role={user.role}
+                    isSelf={user.id === admin.id}
+                  />
+                  <UserPasswordReset userId={user.id} name={user.name} locked={user.locked} />
+                </div>
                 <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
                   {user.courses.length === 0 ? (
                     <span className="text-xs text-muted-foreground">

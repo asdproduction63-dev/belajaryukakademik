@@ -8,9 +8,13 @@ import { nextCookies } from "better-auth/next-js";
 import { db } from "@/db";
 import { accounts, sessions, users, verifications } from "@/db/schema";
 
+import { clearSignInAttempts, isLocked, takeSignInAttempt } from "./login-lock";
 import { SignUpSchema } from "./schemas";
 
 const DAY = 60 * 60 * 24;
+
+const accountLocked = () =>
+  new APIError("UNAUTHORIZED", { code: "ACCOUNT_LOCKED", message: "Akun terkunci. Hubungi admin." });
 
 /**
  * Accounts, sign-in, and sessions (PRD feature 5) with Better Auth, stored in
@@ -51,8 +55,14 @@ export const auth = betterAuth({
   },
   hooks: {
     // Sign-up gets the same checks as the form (name length, a letter and a
-    // digit in the password) before Better Auth creates anything.
+    // digit in the password) before Better Auth creates anything. Sign-in uses
+    // up one of the allowed attempts before the password is checked.
     before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path === "/sign-in/email") {
+        const email: unknown = ctx.body?.email;
+        if (typeof email === "string" && !(await takeSignInAttempt(email))) throw accountLocked();
+        return;
+      }
       if (ctx.path !== "/sign-up/email") return;
       const parsed = SignUpSchema.safeParse(ctx.body);
       if (!parsed.success) {
@@ -63,6 +73,13 @@ export const auth = betterAuth({
           field: issue?.path[0],
         });
       }
+    }),
+    after: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== "/sign-in/email") return;
+      const signedIn = ctx.context.newSession;
+      if (signedIn) return clearSignInAttempts(signedIn.user.id);
+      // The last allowed attempt was wrong too: say so now, not on the next try.
+      if (await isLocked(String(ctx.body?.email))) throw accountLocked();
     }),
   },
   // Lets server actions set the session cookie; keep it last.
