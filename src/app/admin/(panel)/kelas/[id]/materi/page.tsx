@@ -5,12 +5,14 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 
 import { AdminForbidden } from "@/components/admin/admin-forbidden";
+import { CourseTeachers } from "@/components/admin/course-teachers";
 import { LessonManager } from "@/components/admin/lesson-manager";
 import { buttonVariants } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/admin/guard";
 import { findAdminCourse } from "@/lib/admin/courses-repository";
 import { listAdminLessons } from "@/lib/admin/lessons-repository";
 import { routes } from "@/lib/routes";
+import { listCourseTeachers, listGuruAccounts } from "@/lib/teaching/repository";
 
 export const metadata: Metadata = { title: "Pertemuan kelas · Panel admin" };
 
@@ -24,7 +26,12 @@ export default async function AdminLessonsPage({
 
   const course = await findAdminCourse(id);
   if (!course) notFound();
-  const lessons = (await listAdminLessons(course.id)).map((lesson) => ({
+  const [rows, teachers, gurus] = await Promise.all([
+    listAdminLessons(course.id),
+    listCourseTeachers(course.id),
+    listGuruAccounts(),
+  ]);
+  const lessons = rows.map((lesson) => ({
     ...lesson,
     // Seeded videos use a placeholder scheme; the editor expects https links.
     videoUrl: lesson.videoUrl.replace(/^mock:\/\/video\//, "https://video.contoh.test/"),
@@ -55,6 +62,7 @@ export default async function AdminLessonsPage({
         </Link>
       </header>
       <LessonManager courseId={course.id} courseSlug={course.slug} initial={lessons} />
+      <CourseTeachers courseId={course.id} initial={teachers} gurus={gurus} />
     </div>
   );
 }

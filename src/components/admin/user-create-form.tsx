@@ -132,7 +132,7 @@ export function UserCreateForm() {
           ))}
         </select>
         <p className="text-xs text-muted-foreground">
-          Guru hanya bisa mengubah kata sandi lewat panel guru; kelas dan profilnya diatur admin.
+          Guru memimpin sesi live kelas yang kamu tugaskan di halaman Pertemuan kelas itu. Isi kelas dan profilnya tetap diatur admin.
         </p>
       </div>
 

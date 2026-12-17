@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 /**
  * The live session of one lesson as a video call on this site. Owners of the
- * course and admins only; outside the opening hours it shows when to come back.
+ * course, its teachers and admins only; outside the opening hours it shows when to come back.
  */
 export default async function LiveRoomPage({
   params,
@@ -40,15 +40,17 @@ export default async function LiveRoomPage({
   if (!result.ok) notFound();
 
   const { room } = result;
-  // An admin may not own the course: their way back is the lesson editor.
-  const backUrl = room.isHost
-    ? routes.adminCourseLessons(room.courseId)
-    : routes.learnLesson(slug, room.orderIndex);
+  // Admins and teachers may not own the course: each goes back to their own page.
+  const back = {
+    admin: { href: routes.adminCourseLessons(room.courseId), label: "Kembali ke panel admin" },
+    teacher: { href: routes.teacherPanel, label: "Kembali ke Panel guru" },
+    student: { href: routes.learnLesson(slug, room.orderIndex), label: "Kembali ke pertemuan" },
+  }[room.role];
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16">
       <Link
-        href={backUrl}
+        href={back.href}
         className="mt-2 inline-flex min-h-11 max-w-full items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft aria-hidden className="size-4" />
@@ -63,7 +65,7 @@ export default async function LiveRoomPage({
 
       {room.phase === "open" ? (
         <LiveRoomView
-          tokenUrl={`/api/kelas-saya/${slug}/live/${room.orderIndex}/token`}
+          apiUrl={`/api/kelas-saya/${slug}/live/${room.orderIndex}`}
           isHost={room.isHost}
         />
       ) : (
@@ -83,8 +85,8 @@ export default async function LiveRoomPage({
               Periksa lagi
             </a>
           ) : (
-            <Link href={backUrl} className={buttonVariants({ variant: "outline" })}>
-              {room.isHost ? "Kembali ke panel admin" : "Kembali ke pertemuan"}
+            <Link href={back.href} className={buttonVariants({ variant: "outline" })}>
+              {back.label}
             </Link>
           )}
         </section>

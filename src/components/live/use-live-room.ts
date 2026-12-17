@@ -20,6 +20,14 @@ export type RemotePerson = Participant & {
 
 export type RoomStatus = "idle" | "joining" | "joined" | "reconnecting" | "left";
 
+export type RemovedPerson = { id: string; name: string };
+
+/** A teacher's decision, as POST …/control takes it. */
+export type ControlAction =
+  | { action: "mute_all" }
+  | { action: "mute" | "readmit"; id: string }
+  | { action: "remove"; id: string; name: string };
+
 /** Everything open for one visit; replaced on every join. */
 type Session = {
   rtc: IAgoraRTC;
@@ -28,7 +36,31 @@ type Session = {
   camera: ICameraVideoTrack | null;
   screen: ILocalVideoTrack | null;
   closed: boolean;
+  uid: string;
+  /** See LiveTicket. */
+  final: boolean;
+  mutedAt: number;
+  checking: boolean;
+  renewing: boolean;
 };
+
+/**
+ * How often people in the room ask what the teacher decided. A message through
+ * Agora makes it immediate; this is what makes it certain.
+ */
+const CHECK_MS = 10_000;
+/** Agora warns 30 seconds before a token ends: enough for three tries. */
+const RENEW_TRIES = 3;
+const RENEW_WAIT_MS = 7_000;
+
+/** In the SDK but missing from its types (4.24). */
+type Messenger = { sendStreamMessage?: (payload: string) => Promise<void> };
+
+/** Asks everyone in the room to check now. It carries no decision itself. */
+function nudge(client: IAgoraRTCClient) {
+  const messenger = client as IAgoraRTCClient & Messenger;
+  void messenger.sendStreamMessage?.("check").catch(() => {});
+}
 
 const OFFLINE = "Tidak bisa terhubung. Periksa internetmu lalu coba lagi.";
 
@@ -72,10 +104,11 @@ function joinError(error: unknown, isHost: boolean): string {
   }
 }
 
-function disconnectMessage(reason: string | undefined): string {
+function disconnectMessage(reason: string | undefined, final = false): string {
   switch (reason) {
     case "TOKEN_EXPIRE":
-      return "Waktu sesi live sudah habis.";
+      if (final) return "Waktu sesi live sudah habis.";
+      return "Sambungan ke ruang live terputus. Masuk lagi untuk melanjutkan.";
     case "UID_BANNED":
     case "UID_CONFLICT":
       return "Akunmu masuk ke ruang ini dari tab atau perangkat lain.";
@@ -93,7 +126,7 @@ function closeTracks(session: Session) {
  * The connection to one Agora room: joining, remote people, and the user's own
  * microphone, camera and screen. Nothing is captured until the user turns it on.
  */
-export function useLiveRoom(tokenUrl: string, isHost: boolean) {
+export function useLiveRoom(apiUrl: string, isHost: boolean) {
   const [status, setStatus] = useState<RoomStatus>("idle");
   const [notice, setNotice] = useState<string | null>(null);
   const [self, setSelf] = useState<Participant | null>(null);
@@ -103,6 +136,8 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
   const [screenTrack, setScreenTrack] = useState<ILocalVideoTrack | null>(null);
   const [soundBlocked, setSoundBlocked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [removedPeople, setRemovedPeople] = useState<RemovedPerson[]>([]);
+  const [moderating, setModerating] = useState(false);
 
   const sessionRef = useRef<Session | null>(null);
   const busyRef = useRef(false);
@@ -140,6 +175,99 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
     [close],
   );
 
+  /** Applies what the teacher decided about this person; teachers get the list of removed people. */
+  const check = useCallback(
+    async (session: Session) => {
+      if (session.closed || session.checking) return;
+      session.checking = true;
+      try {
+        const response = await fetch(`${apiUrl}/control`, { cache: "no-store" });
+        const body = (await response.json().catch(() => ({}))) as {
+          removed?: boolean;
+          mutedAt?: number | null;
+          removedPeople?: RemovedPerson[];
+          error?: string;
+        };
+        if (session.closed) return;
+        if (response.status >= 400 && response.status < 500) {
+          finish(session, body.error ?? disconnectMessage(undefined));
+          return;
+        }
+        if (!response.ok) return;
+        if (body.removed) {
+          finish(session, "Pengajar mengeluarkanmu dari ruang ini.");
+          return;
+        }
+        if (body.removedPeople) setRemovedPeople(body.removedPeople);
+        // While a device is changing, the next check applies it.
+        if (!body.mutedAt || body.mutedAt <= session.mutedAt || busyRef.current) return;
+        session.mutedAt = body.mutedAt;
+        const { mic } = session;
+        if (!mic || mic.muted) return;
+        busyRef.current = true;
+        try {
+          await mic.setMuted(true);
+        } finally {
+          busyRef.current = false;
+        }
+        if (session.closed) return;
+        setMicOn(false);
+        setNotice("Pengajar mematikan mikrofonmu. Kamu bisa menyalakannya lagi saat diminta bicara.");
+      } catch {
+        // Offline: the next check tries again.
+      } finally {
+        session.checking = false;
+      }
+    },
+    [apiUrl, finish],
+  );
+
+  /** A new token before the old one ends; the server refuses it to whoever lost access. */
+  const renew = useCallback(
+    async (session: Session) => {
+      if (session.final || session.renewing) return;
+      session.renewing = true;
+      try {
+        for (let attempt = 0; attempt < RENEW_TRIES && !session.closed; attempt++) {
+          if (attempt > 0) await new Promise((resolve) => setTimeout(resolve, RENEW_WAIT_MS));
+          try {
+            const response = await fetch(`${apiUrl}/token`, { method: "POST" });
+            const body = (await response.json().catch(() => ({}))) as Partial<LiveTicket> & { error?: string };
+            if (session.closed) return;
+            if (response.status >= 400 && response.status < 500) {
+              finish(session, body.error ?? disconnectMessage(undefined));
+              return;
+            }
+            if (!response.ok || !body.token) continue;
+            if (body.uid !== session.uid) {
+              // Renamed, or became a teacher: the token belongs to the new identity.
+              finish(session, "Data akunmu berubah. Masuk lagi untuk melanjutkan.");
+              return;
+            }
+            await session.client.renewToken(body.token);
+            session.final = body.final ?? false;
+            return;
+          } catch {
+            // Offline: try again while the old token lasts.
+          }
+        }
+      } finally {
+        session.renewing = false;
+      }
+    },
+    [apiUrl, finish],
+  );
+
+  useEffect(() => {
+    if (!self) return;
+    const tick = () => {
+      if (sessionRef.current) void check(sessionRef.current);
+    };
+    tick();
+    const timer = setInterval(tick, CHECK_MS);
+    return () => clearInterval(timer);
+  }, [self, check]);
+
   const join = useCallback(async () => {
     if (sessionRef.current || busyRef.current) return;
     busyRef.current = true;
@@ -149,7 +277,7 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
     setNotice(null);
     let session: Session | null = null;
     try {
-      const response = await fetch(tokenUrl, { method: "POST" });
+      const response = await fetch(`${apiUrl}/token`, { method: "POST" });
       const body = (await response.json().catch(() => ({}))) as Partial<LiveTicket> & { error?: string };
       if (stale()) return;
       if (!response.ok || !body.appId || !body.channel || !body.uid || !body.token) {
@@ -168,7 +296,19 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
         return;
       }
       const client = rtc.createClient({ mode: "rtc", codec: "vp8" });
-      const current: Session = { rtc, client, mic: null, camera: null, screen: null, closed: false };
+      const current: Session = {
+        rtc,
+        client,
+        mic: null,
+        camera: null,
+        screen: null,
+        closed: false,
+        uid: body.uid,
+        final: body.final ?? false,
+        mutedAt: body.mutedAt ?? 0,
+        checking: false,
+        renewing: false,
+      };
       session = current;
       sessionRef.current = current;
 
@@ -200,9 +340,15 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
         if (current.closed) return;
         if (state === "RECONNECTING") setStatus("reconnecting");
         if (state === "CONNECTED") setStatus("joined");
-        if (state === "DISCONNECTED" && reason !== "LEAVE") finish(current, disconnectMessage(reason));
+        if (state === "DISCONNECTED" && reason !== "LEAVE") finish(current, disconnectMessage(reason, current.final));
       });
-      client.on("token-privilege-did-expire", () => finish(current, disconnectMessage("TOKEN_EXPIRE")));
+      client.on("token-privilege-will-expire", () => void renew(current));
+      client.on("token-privilege-did-expire", () =>
+        finish(current, disconnectMessage("TOKEN_EXPIRE", current.final)),
+      );
+      client.on("stream-message", (uid) => {
+        if (decodeParticipant(String(uid)).isHost) void check(current);
+      });
       rtc.onAutoplayFailed = () => setSoundBlocked(true);
 
       await client.join(body.appId, body.channel, body.token, body.uid);
@@ -221,7 +367,7 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
     } finally {
       busyRef.current = false;
     }
-  }, [tokenUrl, isHost, close, finish]);
+  }, [apiUrl, isHost, close, finish, check, renew]);
 
   const leave = useCallback(() => {
     if (sessionRef.current) finish(sessionRef.current, null);
@@ -343,6 +489,40 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
     [change, stopCamera, stopScreen],
   );
 
+  /** Teachers only (the server checks). Resolves true when the decision was saved. */
+  const moderate = useCallback(
+    async (action: ControlAction): Promise<boolean> => {
+      const session = sessionRef.current;
+      if (!session) return false;
+      setModerating(true);
+      setNotice(null);
+      try {
+        const response = await fetch(`${apiUrl}/control`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(action),
+        });
+        const body = (await response.json().catch(() => ({}))) as {
+          removedPeople?: RemovedPerson[];
+          error?: string;
+        };
+        if (!response.ok) {
+          setNotice(body.error ?? "Perintah gagal disimpan. Coba lagi.");
+          return false;
+        }
+        if (body.removedPeople) setRemovedPeople(body.removedPeople);
+        if (!session.closed) nudge(session.client);
+        return true;
+      } catch {
+        setNotice(OFFLINE);
+        return false;
+      } finally {
+        setModerating(false);
+      }
+    },
+    [apiUrl],
+  );
+
   const resumeSound = useCallback(() => {
     for (const user of sessionRef.current?.client.remoteUsers ?? []) user.audioTrack?.play();
     setSoundBlocked(false);
@@ -350,6 +530,7 @@ export function useLiveRoom(tokenUrl: string, isHost: boolean) {
 
   return {
     status, notice, self, people, micOn, cameraTrack, screenTrack, soundBlocked, busy,
+    removedPeople, moderating, moderate,
     join, leave, toggleMic, toggleCamera, toggleScreen, resumeSound,
   };
 }

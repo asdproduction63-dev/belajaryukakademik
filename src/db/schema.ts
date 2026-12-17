@@ -6,6 +6,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uniqueIndex,
@@ -446,7 +447,8 @@ export const lessonProgressRelations = relations(lessonProgress, ({ one }) => ({
 
 /**
  * Teachers shown on the public "Pengajar" page, managed in the admin panel.
- * Not linked to accounts: a profile is what visitors read, not a login.
+ * Not linked to accounts: a profile is what visitors read, not a login (who may
+ * teach a course is course_teachers).
  * Subjects and levels hold values of SUBJECTS and LEVELS.
  */
 export const teachers = pgTable(
@@ -469,6 +471,48 @@ export const teachers = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("teachers_public_idx").on(table.isPublished, table.sortOrder)],
+);
+
+/**
+ * Accounts that teach a course: they run its live sessions and nothing else.
+ * Given per course by an admin, so a teacher never sees transactions or other
+ * people's courses.
+ */
+export const courseTeachers = pgTable(
+  "course_teachers",
+  {
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.courseId, table.userId] }),
+    index("course_teachers_user_idx").on(table.userId),
+  ],
+);
+
+/**
+ * What a teacher decided about people in a live room. participant_id is the
+ * short id from lib/live/identity.ts, or "*" for everyone (mute all). Rows
+ * older than the current session are ignored, so a new schedule starts clean.
+ */
+export const liveControls = pgTable(
+  "live_controls",
+  {
+    lessonId: uuid("lesson_id")
+      .notNull()
+      .references(() => lessons.id, { onDelete: "cascade" }),
+    participantId: text("participant_id").notNull(),
+    /** Display name at that moment, for the list of removed people. */
+    name: text("name").notNull().default(""),
+    mutedAt: timestamp("muted_at", { withTimezone: true }),
+    removedAt: timestamp("removed_at", { withTimezone: true }),
+  },
+  (table) => [primaryKey({ columns: [table.lessonId, table.participantId] })],
 );
 
 export type TeacherRow = typeof teachers.$inferSelect;

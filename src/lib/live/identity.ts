@@ -5,7 +5,8 @@
  * Safe for client and server.
  */
 
-export type Participant = { uid: string; name: string; isHost: boolean };
+/** `id` is the short id alone: it stays the same when the account is renamed. */
+export type Participant = { uid: string; id: string; name: string; isHost: boolean };
 
 /** Agora accepts at most 255 bytes; a name this long stays well below it. */
 const MAX_NAME_BYTES = 120;
@@ -24,15 +25,15 @@ export function encodeParticipant(shortId: string, name: string, isHost: boolean
 }
 
 export function decodeParticipant(uid: string): Participant {
-  const match = /^([hs])_[0-9a-f]+_([\w-]*)$/.exec(uid);
+  const match = /^([hs])_([0-9a-f]+)_([\w-]*)$/.exec(uid);
   let name = "";
   if (match) {
     try {
-      const binary = atob(match[2].replaceAll("-", "+").replaceAll("_", "/"));
+      const binary = atob(match[3].replaceAll("-", "+").replaceAll("_", "/"));
       name = new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
     } catch {
       // Unreadable name: shown as a plain participant.
     }
   }
-  return { uid, name: name || "Peserta", isHost: match?.[1] === "h" };
+  return { uid, id: match?.[2] ?? "", name: name || "Peserta", isHost: match?.[1] === "h" };
 }

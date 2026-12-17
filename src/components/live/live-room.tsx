@@ -8,19 +8,29 @@ import {
   MicOff,
   MonitorUp,
   MonitorX,
+  UserX,
   Video,
   VideoOff,
   Volume2,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 import { useLiveRoom } from "./use-live-room";
 
 type TileData = {
   uid: string;
+  id: string;
   name: string;
   isHost: boolean;
   isSelf: boolean;
@@ -31,8 +41,9 @@ type TileData = {
 };
 
 /** The video call itself: a door to walk through first, then the teacher on stage and everyone else below. */
-export function LiveRoomView({ tokenUrl, isHost }: { tokenUrl: string; isHost: boolean }) {
-  const room = useLiveRoom(tokenUrl, isHost);
+export function LiveRoomView({ apiUrl, isHost }: { apiUrl: string; isHost: boolean }) {
+  const room = useLiveRoom(apiUrl, isHost);
+  const [removing, setRemoving] = useState<{ id: string; name: string } | null>(null);
   const { status, notice, self, people, micOn, cameraTrack, screenTrack } = room;
 
   if (!self || status === "idle" || status === "joining" || status === "left") {
@@ -72,6 +83,7 @@ export function LiveRoomView({ tokenUrl, isHost }: { tokenUrl: string; isHost: b
   // With two admins in the room, the one showing video takes the stage.
   const stage = tiles.find((tile) => tile.isHost && tile.video) ?? tiles.find((tile) => tile.isHost);
   const others = tiles.filter((tile) => tile !== stage);
+  const studentSpeaking = people.some((person) => !person.isHost && person.hasAudio);
 
   return (
     <section aria-label="Ruang live" className="flex flex-col gap-3">
@@ -91,11 +103,94 @@ export function LiveRoomView({ tokenUrl, isHost }: { tokenUrl: string; isHost: b
         <ul aria-label="Peserta" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {others.map((tile) => (
             <li key={tile.uid}>
-              <Tile tile={tile} />
+              <Tile tile={tile}>
+                {isHost && !tile.isHost && (
+                  <div className="absolute top-1.5 right-1.5 flex gap-1.5">
+                    {tile.hasAudio && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon-sm"
+                        disabled={room.moderating}
+                        onClick={() => void room.moderate({ action: "mute", id: tile.id })}
+                        aria-label={`Matikan mikrofon ${tile.name}`}
+                        title="Matikan mikrofon"
+                        className="text-foreground"
+                      >
+                        <MicOff aria-hidden />
+                      </Button>
+                    )}
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon-sm"
+                      disabled={room.moderating}
+                      onClick={() => setRemoving({ id: tile.id, name: tile.name })}
+                      aria-label={`Keluarkan ${tile.name}`}
+                      title="Keluarkan"
+                      className="text-destructive hover:text-destructive"
+                    >
+                      <UserX aria-hidden />
+                    </Button>
+                  </div>
+                )}
+              </Tile>
             </li>
           ))}
         </ul>
       )}
+
+      {isHost && room.removedPeople.length > 0 && (
+        <div className="rounded-2xl border-2 border-foreground/10 p-3">
+          <h2 className="text-sm font-semibold">Dikeluarkan dari sesi ini</h2>
+          <ul className="mt-1 divide-y">
+            {room.removedPeople.map((person) => (
+              <li key={person.id} className="flex items-center justify-between gap-3 py-2 last:pb-0">
+                <span className="min-w-0 truncate text-sm">{person.name || "Peserta"}</span>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={room.moderating}
+                  onClick={() => void room.moderate({ action: "readmit", id: person.id })}
+                  aria-label={`Izinkan masuk lagi: ${person.name || "Peserta"}`}
+                >
+                  Izinkan masuk lagi
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <Dialog open={removing !== null} onOpenChange={(open) => !open && setRemoving(null)}>
+        <DialogContent showCloseButton={false}>
+          <DialogHeader>
+            <DialogTitle>Keluarkan {removing?.name}?</DialogTitle>
+            <DialogDescription>
+              Siswa ini tidak bisa masuk lagi ke sesi ini sampai kamu mengizinkannya. Kelas dan materinya tetap bisa dibuka.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={room.moderating} onClick={() => setRemoving(null)}>
+              Batal
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              disabled={room.moderating}
+              onClick={async () => {
+                if (removing) await room.moderate({ action: "remove", ...removing });
+                // On failure the reason shows in the control bar behind the dialog.
+                setRemoving(null);
+              }}
+            >
+              {room.moderating && <Loader2 aria-hidden className="animate-spin" />}
+              Ya, keluarkan
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Stays in reach while the participant list scrolls. */}
       <div className="sticky bottom-3 z-10 flex flex-col gap-2 rounded-2xl border-2 border-foreground bg-paper p-2">
@@ -127,6 +222,20 @@ export function LiveRoomView({ tokenUrl, isHost }: { tokenUrl: string; isHost: b
               label="Bagikan layar"
               icon={screenTrack ? MonitorX : MonitorUp}
             />
+          )}
+          {isHost && (
+            <Button
+              type="button"
+              variant="outline"
+              disabled={room.moderating || !studentSpeaking}
+              onClick={() => void room.moderate({ action: "mute_all" })}
+              aria-label="Bisukan semua mikrofon siswa"
+              title="Bisukan semua mikrofon siswa"
+              className="h-11"
+            >
+              <MicOff aria-hidden />
+              <span>Bisukan semua</span>
+            </Button>
           )}
           <Button type="button" variant="destructive" onClick={room.leave} aria-label="Keluar dari ruang" className="h-11">
             <LogOut aria-hidden />
@@ -168,7 +277,16 @@ function Control({
   );
 }
 
-function Tile({ tile, stage = false }: { tile: TileData; stage?: boolean }) {
+function Tile({
+  tile,
+  stage = false,
+  children,
+}: {
+  tile: TileData;
+  stage?: boolean;
+  /** Teacher controls, over the picture. */
+  children?: React.ReactNode;
+}) {
   const { name, isHost, isSelf, video, hasAudio, mirror } = tile;
   const MicIcon = hasAudio ? Mic : MicOff;
   return (
@@ -190,6 +308,7 @@ function Tile({ tile, stage = false }: { tile: TileData; stage?: boolean }) {
         </span>
         <span className="sr-only">{hasAudio ? ", mikrofon menyala" : ", mikrofon mati"}</span>
       </p>
+      {children}
     </div>
   );
 }

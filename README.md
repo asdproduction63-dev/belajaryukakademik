@@ -29,5 +29,8 @@ Pertemuan dengan tempat "Ruang BelajarYuk" berlangsung di `/belajar/<slug>/<urut
 2. Isi `AGORA_APP_ID` dan `AGORA_APP_CERTIFICATE` di `.env.local` dan di environment hosting.
 3. Di panel admin, buka Pertemuan kelas, pilih "Ruang BelajarYuk", lalu isi jadwalnya.
 
-Admin masuk sebagai pengajar; siswa harus memiliki kelasnya. Token dibuat di server dan berakhir saat ruang ditutup.
+Yang memimpin ruang: admin, dan akun berperan guru yang ditugaskan di bagian "Guru kelas ini" pada halaman Pertemuan kelas.
+Guru masuk dari Panel guru. Siswa harus memiliki kelasnya.
+Guru bisa mematikan mikrofon dan mengeluarkan siswa; keputusan disimpan di `live_controls` dan berlaku untuk sesi itu.
+Token berlaku paling lama 10 menit lalu diperbarui, jadi siswa yang dikeluarkan tidak bisa bertahan di ruang.
 Kamera hanya berjalan di https atau di localhost / 127.0.0.1.

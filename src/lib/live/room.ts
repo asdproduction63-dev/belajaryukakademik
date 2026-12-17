@@ -7,6 +7,7 @@ import { courses, lessons } from "@/db/schema";
 import type { SessionUser } from "@/lib/auth/session";
 import { hasCourseAccess } from "@/lib/learning/access";
 import { LIVE_EARLY_MS, LIVE_ROOM, LIVE_WINDOW_MS } from "@/lib/meetings";
+import { isCourseTeacher } from "@/lib/teaching/repository";
 
 export type LiveRoom = {
   lessonId: string;
@@ -17,7 +18,8 @@ export type LiveRoom = {
   startsAt: number;
   opensAt: number;
   closesAt: number;
-  /** Admins run the session; everyone else joins as a student. */
+  /** Admins and the course's teachers run the session; owners join as students. */
+  role: "admin" | "teacher" | "student";
   isHost: boolean;
   phase: "early" | "open" | "ended";
 };
@@ -28,8 +30,8 @@ export type LiveRoomResult =
 
 /**
  * The one check for entering a live room, used by the page and by the token
- * endpoint: the lesson meets in our own room, and the user is an admin or owns
- * the course. `not_found` covers lessons that meet elsewhere or not at all.
+ * endpoints: the lesson meets in our own room, and the user is an admin, teaches
+ * the course, or owns it. `not_found` covers lessons that meet elsewhere or not at all.
  */
 export async function findLiveRoom(
   user: SessionUser,
@@ -56,10 +58,15 @@ export async function findLiveRoom(
     .limit(1);
   if (!row) return { ok: false, reason: "not_found" };
 
-  const isHost = user.role === "admin";
-  if (!isHost && !(await hasCourseAccess(user.id, row.courseId))) {
-    return { ok: false, reason: "no_access" };
-  }
+  const role =
+    user.role === "admin"
+      ? "admin"
+      : user.role === "guru" && (await isCourseTeacher(user.id, row.courseId))
+        ? "teacher"
+        : (await hasCourseAccess(user.id, row.courseId))
+          ? "student"
+          : null;
+  if (!role) return { ok: false, reason: "no_access" };
   if (row.meetingUrl !== LIVE_ROOM || !row.startsAt) return { ok: false, reason: "not_found" };
 
   const startsAt = row.startsAt.getTime();
@@ -76,7 +83,8 @@ export async function findLiveRoom(
       startsAt,
       opensAt,
       closesAt,
-      isHost,
+      role,
+      isHost: role !== "student",
       phase: now < opensAt ? "early" : now < closesAt ? "open" : "ended",
     },
   };

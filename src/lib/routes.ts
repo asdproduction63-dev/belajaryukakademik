@@ -22,7 +22,7 @@ export const routes = {
   /** Account: profile, and below it the purchase history. */
   account: "/akun",
   accountHistory: "/akun/riwayat",
-  /** Teacher panel: the teacher account can only change its password. */
+  /** Teacher panel: the live sessions a teacher runs, and their password. */
   teacherPanel: "/guru",
   /** Admin panel: overview, courses and lessons, accounts, transactions. */
   admin: "/admin",
