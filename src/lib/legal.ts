@@ -5,13 +5,13 @@
  */
 export const LEGAL = {
   /** Person or business entity that runs the site (e.g. a CV/PT or a sole proprietor). */
-  operator: "[NAMA PENGELOLA]",
+  operator: "ASD Production",
   /** Where users send questions, complaints, refund and data requests. */
-  contactEmail: "[EMAIL KONTAK]",
+  contactEmail: "asdproduction63@gmail.com",
   /** City (or full address) of the operator; also decides the governing court. */
-  city: "[KOTA]",
+  city: "Jakarta Selatan",
   /** Date of the current text, shown on both pages. Update when the text changes. */
-  updatedAt: "16 Desember 2026",
+  updatedAt: "17 Desember 2026",
   /** Refund window chosen by the owner (days after paying, before opening a paid lesson). */
   refundDays: 7,
 } as const;
