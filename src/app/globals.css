@@ -386,7 +386,15 @@
    * light runs round each line, looping until the page is ready. Refresh
    * ("fill"): the icon fills the outline from the bottom up instead. The 8s fade is
    * only a safety net; normally splash-overlay.tsx starts it once loaded.
+   * Leaving: the icon moves towards the viewer and fades while a soft-edged
+   * circle opens from the middle, and the page rises in behind it
+   * (html[data-splash-phase="leave"], set by splash-overlay.tsx).
    */
+  @property --splash-hole {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0%;
+  }
   .splash {
     position: fixed;
     inset: 0;
@@ -397,7 +405,39 @@
     animation: splash-out 500ms cubic-bezier(0.22, 1, 0.36, 1) 8s forwards;
   }
   .splash.splash-leave {
-    animation: splash-out 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    /* The edge of the circle is feathered, so the page shows through gradually. */
+    mask-image: radial-gradient(
+      circle at center,
+      transparent var(--splash-hole),
+      #000 calc(var(--splash-hole) + 18vmax)
+    );
+    animation:
+      splash-open 900ms cubic-bezier(0.65, 0, 0.35, 1) 120ms both,
+      splash-out 300ms ease-out 720ms forwards;
+  }
+  .splash-leave .splash-mark,
+  [data-splash="fill"] .splash-leave .splash-fill {
+    animation: splash-mark-out 520ms cubic-bezier(0.55, 0, 0.75, 0.35) forwards;
+  }
+  @keyframes splash-open {
+    from { --splash-hole: -18vmax; }
+    to { --splash-hole: 75vmax; }
+  }
+  @keyframes splash-mark-out {
+    to { opacity: 0; scale: 1.35; }
+  }
+  /* The page under the splash rises in as the circle opens: header, then content, then footer. */
+  html[data-splash-phase="leave"] body > :not(.splash, script) {
+    animation: page-enter 800ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+  }
+  html[data-splash-phase="leave"] body > main {
+    animation-delay: 340ms;
+  }
+  html[data-splash-phase="leave"] body > footer {
+    animation-delay: 420ms;
+  }
+  @keyframes page-enter {
+    from { opacity: 0; translate: 0 18px; }
   }
   /* Outline and fill share one cell, so the fill lands exactly on the lines. */
   .splash > * {

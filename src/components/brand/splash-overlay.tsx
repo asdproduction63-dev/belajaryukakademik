@@ -8,11 +8,15 @@ const MIN_TRACE_MS = 2400;
 const MIN_FILL_MS = 1500;
 /** Never hold the page longer than this, even if some asset is still loading. */
 const MAX_SHOW_MS = 6000;
+/** Longest exit: the circle opening (globals.css) plus the last part of the page rising in. */
+const LEAVE_MS = 1300;
 
 /**
  * Holds the splash until the page has loaded (and its animation has had its
  * minimum time), then fades it out. The CSS also fades it on its own after a few
- * seconds, so the page is never stuck behind it if JavaScript fails.
+ * seconds, so the page is never stuck behind it if JavaScript fails. While it
+ * leaves, html[data-splash-phase="leave"] lets the page rise in behind it; the
+ * flag is removed afterwards so dialogs opened later do not animate the same way.
  */
 export function SplashOverlay({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<"showing" | "leaving" | "gone">("showing");
@@ -36,6 +40,19 @@ export function SplashOverlay({ children }: { children: React.ReactNode }) {
       window.clearTimeout(cap);
     };
   }, []);
+
+  // Keyed on "has started leaving", so the flag outlives the splash itself.
+  const left = state !== "showing";
+  useEffect(() => {
+    if (!left) return;
+    const root = document.documentElement;
+    root.dataset.splashPhase = "leave";
+    const done = window.setTimeout(() => delete root.dataset.splashPhase, LEAVE_MS);
+    return () => {
+      window.clearTimeout(done);
+      delete root.dataset.splashPhase;
+    };
+  }, [left]);
 
   if (state === "gone") return null;
 
