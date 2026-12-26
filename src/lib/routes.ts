@@ -48,8 +48,6 @@ export const routes = {
     `/admin/masuk?redirect=${encodeURIComponent(path)}`,
   /** Public profiles of the teachers. */
   teachers: "/pengajar",
-  /** Promotion of the other BelajarYuk!! programs (agama, tahsin & tahfidz). */
-  otherPrograms: "/program-lain",
   /** The free courses and free previews on the home page. */
   freeSection: "/#gratis",
   /** The deck of courses on the home page. */

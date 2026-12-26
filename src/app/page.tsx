@@ -83,7 +83,7 @@ export default async function CatalogPage() {
       <FreeToTry freeCourses={freeCourses} previewCourses={previewCourses} />
 
       <HowBuyingWorks />
-      <MoreFromUs />
+      <MeetTeachers />
     </main>
   );
 }
@@ -240,11 +240,11 @@ function FreeToTry({
   );
 }
 
-/** The rest of BelajarYuk!!: who teaches, and the other programs. */
-function MoreFromUs() {
+/** Way to the teacher profiles. */
+function MeetTeachers() {
   return (
-    <section aria-label="Lainnya dari BelajarYuk!!" className="border-t-2 border-foreground bg-paper">
-      <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-10 sm:py-12 md:grid-cols-2">
+    <section aria-label="Pengajar" className="border-t-2 border-foreground bg-paper">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-12">
         <Link
           href={routes.teachers}
           className="group flex flex-col gap-1 rounded-2xl border-2 border-foreground bg-background p-5 transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-sticker focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
@@ -252,15 +252,6 @@ function MoreFromUs() {
           <span className="font-display text-2xl font-bold">Kenali pengajarnya</span>
           <span className="text-muted-foreground">
             Siapa yang memandu sesi live, mapel dan jenjang yang mereka ajar.
-          </span>
-        </Link>
-        <Link
-          href={routes.otherPrograms}
-          className="group flex flex-col gap-1 rounded-2xl border-2 border-foreground bg-background p-5 transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-sticker focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
-        >
-          <span className="font-display text-2xl font-bold">BelajarYuk!! Agama dan Tahsin &amp; Tahfidz</span>
-          <span className="text-muted-foreground">
-            Program ngaji dan belajar agama, offline di tempat atau online dari rumah.
           </span>
         </Link>
       </div>

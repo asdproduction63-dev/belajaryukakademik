@@ -13,7 +13,6 @@ const LINKS = [
   { href: routes.catalogSection, label: "Kelas" },
   { href: routes.freeSection, label: "Coba gratis" },
   { href: routes.teachers, label: "Pengajar" },
-  { href: routes.otherPrograms, label: "Program ngaji" },
 ] as const;
 
 /** Site sections in the header, from md up. The path is only known at request time. */

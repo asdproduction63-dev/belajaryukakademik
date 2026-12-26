@@ -29,7 +29,6 @@ export function SiteFooter() {
           <FooterLink href={routes.catalogSection}>Katalog kelas</FooterLink>
           <FooterLink href={routes.freeSection}>Kelas gratis</FooterLink>
           <FooterLink href={routes.teachers}>Pengajar</FooterLink>
-          <FooterLink href={routes.otherPrograms}>Agama, Tahsin &amp; Tahfidz</FooterLink>
           <FooterLink href={routes.myCourses}>Kelas Saya</FooterLink>
           <Suspense>
             <FooterAccountLinks />
