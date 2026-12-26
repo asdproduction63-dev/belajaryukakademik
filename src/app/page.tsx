@@ -62,7 +62,7 @@ export default async function CatalogPage() {
       <section id="katalog" aria-labelledby="catalog-heading" className="scroll-mt-16">
         <div className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:pt-14 sm:pb-16">
           <h2 id="catalog-heading" className="mb-5 text-3xl font-bold sm:text-4xl">
-            Geser, pilih <Swoosh>kelasmu</Swoosh>.
+            {courses.length > 0 ? "Geser, pilih" : "Pilih"} <Swoosh>kelasmu</Swoosh>.
           </h2>
           {courses.length === 0 ? (
             <CatalogEmptyState />
@@ -80,7 +80,7 @@ export default async function CatalogPage() {
         <LiveSessions />
       </Suspense>
 
-      {hasFree && <FreeToTry freeCourses={freeCourses} previewCourses={previewCourses} />}
+      <FreeToTry freeCourses={freeCourses} previewCourses={previewCourses} />
 
       <HowBuyingWorks />
       <MoreFromUs />
@@ -185,6 +185,12 @@ function FreeToTry({
         </div>
 
         <div className="flex min-w-0 flex-col gap-10">
+        {/* The menu always links here, so the section stays when nothing is free yet. */}
+        {freeCourses.length === 0 && previewCourses.length === 0 && (
+          <p className="rounded-3xl border-2 border-dashed border-foreground/30 p-6 leading-relaxed">
+            Belum ada kelas atau pertemuan gratis. Begitu tersedia, daftarnya muncul di sini.
+          </p>
+        )}
         {freeCourses.length > 0 && (
           <div>
             <h3 className="mb-3 font-display text-xl font-semibold">
