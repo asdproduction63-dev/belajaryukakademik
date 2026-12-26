@@ -1,8 +1,10 @@
-import { CalendarClock, Check, ChevronRight, FileText, PlayCircle } from "lucide-react";
+import { CalendarClock, Check, ChevronRight, ClipboardCheck, FileText, PlayCircle } from "lucide-react";
 import Link from "next/link";
 
+import { Badge } from "@/components/ui/badge";
 import type { ClassroomLesson } from "@/lib/learning/classroom";
 import { formatSchedule } from "@/lib/meetings";
+import type { QuizSummary } from "@/lib/quiz/types";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -14,12 +16,14 @@ import { cn } from "@/lib/utils";
 export function ClassroomLessonList({
   slug,
   lessons,
+  quizzes,
   nextOrder,
   currentOrder,
   className,
 }: {
   slug: string;
   lessons: ClassroomLesson[];
+  quizzes: QuizSummary[];
   nextOrder?: number;
   currentOrder?: number;
   className?: string;
@@ -31,17 +35,41 @@ export function ClassroomLessonList({
         className,
       )}
     >
-      {lessons.map((lesson) => (
-        <li key={lesson.id}>
-          <LessonRow
-            slug={slug}
-            lesson={lesson}
-            isNext={lesson.orderIndex === nextOrder}
-            isCurrent={lesson.orderIndex === currentOrder}
-          />
-        </li>
-      ))}
+      {lessons.map((lesson) => {
+        const quiz = quizzes.find((item) => item.lessonId === lesson.id);
+        return (
+          <li key={lesson.id}>
+            <LessonRow
+              slug={slug}
+              lesson={lesson}
+              isNext={lesson.orderIndex === nextOrder}
+              isCurrent={lesson.orderIndex === currentOrder}
+            />
+            {quiz && <QuizRow slug={slug} quiz={quiz} />}
+          </li>
+        );
+      })}
     </ol>
+  );
+}
+
+/** The lesson's quiz, indented under it because it belongs to that lesson. */
+function QuizRow({ slug, quiz }: { slug: string; quiz: QuizSummary }) {
+  return (
+    <Link
+      href={routes.learnQuiz(slug, quiz.orderIndex)}
+      className="ml-14 flex min-h-12 flex-wrap items-center gap-x-3 gap-y-1 border-t border-dashed py-2.5 pr-4 text-sm transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-inset active:bg-muted"
+    >
+      <ClipboardCheck aria-hidden className="size-4 shrink-0" />
+      <span className="min-w-32 flex-1">{quiz.title}</span>
+      {quiz.passed ? (
+        <Badge variant="success">Lulus, nilai {quiz.bestScore}</Badge>
+      ) : quiz.attemptCount > 0 ? (
+        <Badge variant="destructive">Belum lulus, {quiz.bestScore}</Badge>
+      ) : (
+        <Badge variant="secondary">Belum dikerjakan</Badge>
+      )}
+    </Link>
   );
 }
 

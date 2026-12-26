@@ -15,6 +15,7 @@ export type CourseCardData = Pick<
   | "price"
   | "thumbnailUrl"
   | "lessonCount"
+  | "hasSampleQuiz"
 >;
 
 /**
@@ -39,6 +40,9 @@ export function CourseCard({ course }: { course: CourseCardData }) {
         </h3>
         <p className="text-xs text-muted-foreground sm:text-sm">
           {course.lessonCount} pertemuan
+          {course.hasSampleQuiz && (
+            <span className="font-semibold text-violet"> · Ada kuis contoh</span>
+          )}
         </p>
         <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
           <PriceTag amount={course.price} label className="text-base sm:text-lg" />

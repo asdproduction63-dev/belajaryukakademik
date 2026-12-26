@@ -553,3 +553,41 @@
     }
   }
 }
+
+/* The score ring is drawn once, like a teacher's pen (components/quiz/quiz-runner.tsx). */
+.quiz-score-ring {
+  stroke-dasharray: 1;
+  animation: quiz-score-ring 700ms ease-out;
+}
+@keyframes quiz-score-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* Certificate: one A4 landscape page. A named page, so other pages print as usual. */
+@page certificate {
+  size: A4 landscape;
+  margin: 10mm;
+}
+@media print {
+  .certificate {
+    page: certificate;
+    width: 100%;
+    height: 188mm;
+    aspect-ratio: auto;
+    align-content: space-between;
+    padding: 16mm 18mm;
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+  .certificate-logo {
+    height: 22mm;
+  }
+  .certificate-name {
+    font-size: 44pt;
+  }
+  .certificate-course {
+    font-size: 21pt;
+  }
+}

@@ -9,7 +9,7 @@ import { dateToWibInput, wibInputToDate } from "@/lib/meetings";
 
 import { MAX_PREVIEW_LESSONS, type LessonFormValues } from "./lesson-schema";
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** One lesson as the admin editor works with it ("" for no video or text). */
 export type AdminLessonRow = {
@@ -71,7 +71,7 @@ export async function listAdminLessons(courseId: string): Promise<AdminLessonRow
  * Locks the course row for the rest of the transaction, so changes to one
  * course's lessons (numbering, preview limit) run one after another.
  */
-async function lockCourse(tx: Tx, courseId: string) {
+export async function lockCourse(tx: Tx, courseId: string) {
   if (!UUID.test(courseId)) return null;
   const [course] = await tx
     .select({ id: courses.id, isPublished: courses.isPublished })

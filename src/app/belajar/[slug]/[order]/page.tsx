@@ -16,6 +16,7 @@ import { LessonPlayer } from "@/components/course/lesson-player";
 import { ClassroomLessonList } from "@/components/learning/classroom-lesson-list";
 import { ClassroomLockedScreen } from "@/components/learning/classroom-locked";
 import { LessonDoneButton } from "@/components/learning/lesson-done-button";
+import { LessonQuizCard } from "@/components/learning/lesson-quiz-card";
 import { NextLivePanel } from "@/components/learning/next-live";
 import { buttonVariants } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
@@ -62,6 +63,8 @@ export default async function ClassroomLessonPage({
 
   const { classroom, lesson, material, prev, next } = view;
   const { course, lessons, nextLesson, nextLive } = classroom;
+  const quiz = classroom.quizzes.find((item) => item.lessonId === lesson.id);
+  const { certificate } = classroom;
   const liveHere = nextLive?.orderIndex === lesson.orderIndex ? nextLive : null;
 
   return (
@@ -122,6 +125,8 @@ export default async function ClassroomLessonPage({
           )
         )}
 
+        {quiz && <LessonQuizCard slug={course.slug} quiz={quiz} />}
+
         <LessonDoneButton
           // A new lesson starts from its own saved state, not the last one's.
           key={lesson.orderIndex}
@@ -129,6 +134,17 @@ export default async function ClassroomLessonPage({
           order={lesson.orderIndex}
           initialDone={lesson.done}
         />
+        {certificate.code && (
+          <p className="rounded-2xl border-2 border-foreground/10 bg-paper p-4 text-sm">
+            <strong>Sertifikatmu sudah terbit.</strong>{" "}
+            <Link
+              href={routes.certificate(certificate.code)}
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              Buka sertifikat
+            </Link>
+          </p>
+        )}
 
         <nav
           aria-label="Pertemuan lain"
@@ -173,6 +189,7 @@ export default async function ClassroomLessonPage({
         <ClassroomLessonList
           slug={course.slug}
           lessons={lessons}
+          quizzes={classroom.quizzes}
           nextOrder={nextLesson?.orderIndex}
           currentOrder={lesson.orderIndex}
           className="mt-1"

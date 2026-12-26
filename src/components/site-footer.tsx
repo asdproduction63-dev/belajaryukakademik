@@ -13,7 +13,7 @@ const BANKS = ["BCA", "BNI", "BRI", "Mandiri", "Permata"];
  */
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-foreground text-paper">
+    <footer className="mt-auto bg-foreground text-paper print:hidden">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1.2fr] sm:gap-10 sm:py-12">
         <div className="flex flex-col gap-3">
           <LogoLink tone="gelap" className="self-start" />

@@ -52,3 +52,23 @@ export async function signUp(input: SignUpInput): Promise<SignUpResult> {
     return { ok: false, error: "Tidak bisa terhubung. Periksa internetmu lalu coba lagi." };
   }
 }
+
+/** Creates the first admin of a new installation (POST /api/admin-pertama), then signs in. */
+export async function signUpFirstAdmin(input: SignUpInput): Promise<SignUpResult> {
+  try {
+    const response = await fetch("/api/admin-pertama", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(input),
+    });
+    if (!response.ok) {
+      const body: { error?: string } = await response.json().catch(() => ({}));
+      return { ok: false, error: body.error ?? "Gagal membuat akun. Coba lagi sebentar lagi." };
+    }
+    const { error } = await authClient.signIn.email({ email: input.email, password: input.password });
+    if (error) return { ok: false, error: "Akun admin sudah dibuat. Muat ulang halaman lalu masuk." };
+    return { ok: true };
+  } catch {
+    return { ok: false, error: "Tidak bisa terhubung. Periksa internetmu lalu coba lagi." };
+  }
+}

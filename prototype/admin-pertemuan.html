@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pertemuan dan kuis · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="admin" data-nav="admin">
+<main class="w6"><div class="admin" style="margin-top:20px"><nav class="side" id="menu-admin" aria-label="Menu admin"></nav>
+<div class="stack" style="max-width:768px;gap:16px"><a class="back" href="admin-kelas.html" style="justify-self:start"><i data-icon="back"></i>Semua kelas</a>
+<header><h1>Pertemuan</h1><p class="small soft">Matematika SMP Kelas 8: Aljabar dan Persamaan Garis</p></header>
+<p id="ringkas" class="small"></p><ol class="list" id="daftar"></ol></div></div></main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+const s = Object.keys(S.quizzes).find((n) => S.quizzes[n].sample);
+$("#ringkas").textContent = liveQuizzes().length + " kuis terbit. " + (s ? "Kuis contoh gratis: pertemuan " + s + (S.quizzes[s].published ? "." : ", masih tersembunyi.") : "Belum ada kuis contoh gratis di halaman detail kelas.");
+$("#daftar").innerHTML = DATA.lessons.map((l, i) => { const n = i + 1, q = S.quizzes[n];
+  return '<li class="arow"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="dot">' + n + '</span><div class="stack" style="gap:6px"><b>' + l.title + '</b><div class="row" style="gap:6px">' + (q ? '<span class="tag ' + (q.published ? 'good">Kuis terbit' : '">Kuis tersembunyi') + '</span><span class="tag">' + q.questions.length + ' soal</span><span class="tag">Lulus ' + q.pass + '</span>' + (q.sample ? '<span class="tag blue">Contoh gratis</span>' : '') : '<span class="small soft">Belum ada kuis</span>') + '</div></div></div><a class="btn ' + (q ? "line" : "quiet") + '" href="admin-kuis.html?n=' + n + '" aria-label="' + (q ? "Kelola" : "Tambah") + ' kuis pertemuan ' + n + '">' + (q ? icon("edit") + "Kelola kuis" : icon("plus") + "Tambah kuis") + '</a></li>'; }).join("");
+</script>
+</body>
+</html>

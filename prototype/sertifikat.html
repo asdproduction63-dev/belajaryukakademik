@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sertifikat · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="siswa" data-nav="">
+<main class="w6">
+<div id="isi"></div>
+</main>
+<script>if (new URLSearchParams(location.search).has("umum")) document.body.dataset.role = "tamu";</script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+const guest = params.has("umum");
+if (params.get("kode") !== DATA.code) {
+  $("#isi").innerHTML = '<section class="stack" style="padding:56px 0;gap:16px;justify-items:start"><h1>Sertifikat tidak ditemukan</h1><p style="max-width:56ch">Kode di tautan ini tidak cocok dengan sertifikat mana pun. Periksa lagi apakah tautannya tersalin lengkap, atau minta tautan baru ke pemiliknya.</p><a class="btn" href="katalog.html">Lihat katalog kelas</a></section>';
+} else {
+  document.title = "Sertifikat " + DATA.student + " · BelajarYuk!! Akademik";
+  $("#isi").innerHTML = '<div class="noprint">' + (guest ? '' : '<a class="back" href="ruang-belajar.html">' + icon("back") + 'Ruang belajar</a>') +
+    '<div class="row" style="margin:10px 0 20px"><button class="btn full" type="button" id="cetak">' + icon("print") + 'Cetak atau simpan PDF</button>' + (guest ? '' : '<button class="btn line full" type="button" id="bagi">' + icon("share") + 'Bagikan</button>') + '<button class="btn line full" type="button" id="salin">' + icon("link") + 'Salin tautan</button></div></div>' +
+    '<article class="cert"><img class="logo" src="../public/brand/logo-terang.png" alt="BelajarYuk Akademik" width="286" height="78"><div class="stack" style="gap:16px"><h1 style="font-size:1.25rem;font-weight:600">Sertifikat penyelesaian kelas</h1><p>Diberikan kepada</p><p class="who">' + swoosh(esc(DATA.student)) + '</p><p style="margin-top:12px">yang telah menyelesaikan semua pertemuan dan lulus semua kuis di kelas</p><p class="what">' + DATA.course.title + '</p></div><dl><div><dt>Tanggal terbit</dt><dd>' + (S.issued || "26 Desember 2026") + '</dd></div><div><dt>Kode sertifikat</dt><dd class="num">' + DATA.code + '</dd></div></dl></article>' +
+    (guest ? '<p class="noprint" style="margin-top:20px">Ingin belajar materi yang sama? <a href="detail-kelas.html">Lihat kelas ini</a></p>' : '<p class="noprint small soft" style="margin-top:14px">Siapa pun yang punya tautannya bisa melihat nama, judul kelas, tanggal, dan kode ini. Tidak ada data lain yang tampil.</p>');
+  const url = location.href.split("?")[0] + "?kode=" + DATA.code + "&umum=1";
+  const copy = async () => { try { await navigator.clipboard.writeText(url); toast("Tautan sertifikat tersalin."); } catch { toast("Browser menolak menyalin. Salin dari kolom alamat."); } };
+  $("#cetak").onclick = () => print();
+  $("#salin").onclick = copy;
+  if (!guest) $("#bagi").onclick = async () => { if (!navigator.share) return copy(); try { await navigator.share({ title: "Sertifikat " + DATA.student, url }); } catch (e) { if (e.name !== "AbortError") copy(); } };
+}
+</script>
+</body>
+</html>

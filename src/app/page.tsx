@@ -11,6 +11,7 @@ import { LEVEL_STYLE } from "@/components/course/level-badge";
 import { PriceTag } from "@/components/course/price-tag";
 import { FILTER_PARAM } from "@/lib/courses/filters";
 import { getPreviewSummary, getPublishedCourses } from "@/lib/courses/queries";
+import { getSampleQuizCourseIds } from "@/lib/quiz/queries";
 import { routes } from "@/lib/routes";
 import { formatRupiah } from "@/lib/format";
 import { LEVELS, type Course, type Level } from "@/lib/courses/types";
@@ -32,7 +33,15 @@ function levelSummary(courses: Course[]) {
 }
 
 export default async function CatalogPage() {
-  const [courses, previews] = await Promise.all([getPublishedCourses(), getPreviewSummary()]);
+  const [published, previews, sampleCourseIds] = await Promise.all([
+    getPublishedCourses(),
+    getPreviewSummary(),
+    getSampleQuizCourseIds(),
+  ]);
+  const courses = published.map((course) => ({
+    ...course,
+    hasSampleQuiz: sampleCourseIds.includes(course.id),
+  }));
   const levels = levelSummary(courses);
   const freeCourses = courses.filter((course) => course.price === 0);
   const previewCourses = courses

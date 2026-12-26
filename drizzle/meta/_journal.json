@@ -64,6 +64,13 @@
       "when": 1797490737032,
       "tag": "0008_login_locks",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798275044694,
+      "tag": "0009_quizzes_certificates",
+      "breakpoints": true
     }
   ]
 }

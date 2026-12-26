@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang belajar · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="siswa" data-nav="kelas-saya">
+<main class="w3">
+<a class="back" href="kelas-saya.html"><i data-icon="back"></i>Kelas Saya</a>
+<header class="stack" style="margin:8px 0 26px"><div class="row"><span class="tag smp">SMP</span><span class="tag">Matematika</span></div><h1 id="judul"></h1></header>
+<section id="sertifikat" class="card stack" aria-labelledby="h-sert" style="gap:16px"></section>
+<section style="margin-top:34px" class="stack"><h2>Daftar pertemuan</h2><ol class="list" id="daftar"></ol></section>
+</main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+issue();
+$("#judul").textContent = DATA.course.title;
+const r = requirements(), live = liveQuizzes(), next = r.lessons[0];
+$("#sertifikat").innerHTML = S.issued
+  ? '<h2 id="h-sert" style="font-size:1.6rem">' + swoosh("Sertifikatmu") + ' sudah terbit</h2><p>Semua pertemuan selesai dan semua kuis lulus. Terbit ' + S.issued + '.</p><div><a class="btn full" href="sertifikat.html?kode=' + DATA.code + '">Buka sertifikat</a></div>'
+  : '<h2 id="h-sert">Menuju sertifikat</h2><div class="two" style="gap:16px">' + meter("Pertemuan selesai", S.done.length, DATA.lessons.length) + (live.length ? meter("Kuis lulus", live.length - r.quizzes.length, live.length) : "") + '</div><div><p class="b small">Yang belum:</p><ul>' +
+    r.lessons.map((n) => '<li><a class="back" style="color:var(--indigo)" href="pertemuan.html?n=' + n + '">Selesaikan pertemuan ' + n + '</a></li>').join("") +
+    r.quizzes.map((n) => '<li><a class="back" style="color:var(--indigo)" href="kuis.html?n=' + n + '">Luluskan ' + esc(S.quizzes[n].title.replace(/^K/, "k")) + '</a></li>').join("") + '</ul></div>';
+$("#daftar").innerHTML = DATA.lessons.map((l, i) => {
+  const n = i + 1, done = S.done.includes(n), q = S.quizzes[n]?.published ? S.quizzes[n] : null, tried = S.attempts[n]?.length;
+  return '<li><a class="item" href="pertemuan.html?n=' + n + '"><span class="dot ' + (done ? "done" : n === next ? "now" : "") + '">' + (done ? icon("check") : n) + '</span><span class="g"><b>' + l.title + '</b><span class="tiny soft">Pertemuan ' + n + (done ? ' · Selesai' : n === next ? ' · Berikutnya' : '') + '</span></span>' + icon("right") + '</a>' +
+    (q ? '<a class="item quizline" href="kuis.html?n=' + n + '">' + icon("quiz") + '<span class="g small"><span>' + esc(q.title) + '</span></span>' + (passed(n) ? '<span class="tag good">Lulus, nilai ' + best(n) + '</span>' : tried ? '<span class="tag warn">Belum lulus, ' + best(n) + '</span>' : '<span class="tag blue">Belum dikerjakan</span>') + '</a>' : '') + '</li>';
+}).join("");
+</script>
+</body>
+</html>

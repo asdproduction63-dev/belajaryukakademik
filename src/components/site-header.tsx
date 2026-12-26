@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 /** Solid cream bar: the logo carries the color, the bar stays quiet. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-foreground/10 bg-background">
+    <header className="sticky top-0 z-40 border-b-2 border-foreground/10 bg-background print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
         <LogoLink />
         {/* The shell stays static; only the session-dependent links wait. */}
@@ -51,11 +51,13 @@ async function HeaderNav() {
     );
   }
 
+  const isStaff = user.role === "admin" || user.role === "guru";
   return (
     <nav aria-label="Akun" className="flex items-center gap-0.5">
       <Link href={routes.myCourses} className={navLink}>
-        <BookOpen aria-hidden />
-        Kelas Saya
+        {/* The narrowest phones fit the icon or the words, and staff have one link more. */}
+        <BookOpen aria-hidden className={isStaff ? undefined : "max-[359px]:hidden"} />
+        <span className={isStaff ? "max-[359px]:sr-only" : undefined}>Kelas Saya</span>
       </Link>
       {user.role === "admin" ? (
         <Link href={routes.admin} aria-label="Panel admin" className={cn(navLink, "max-sm:w-11")}>

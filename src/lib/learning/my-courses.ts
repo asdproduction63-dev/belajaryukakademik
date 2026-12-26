@@ -12,7 +12,10 @@ import {
   type Subject,
 } from "@/lib/courses/types";
 import { LIVE_ROOM, LIVE_WINDOW_MS, meetingPlatform, type MeetingPlatform } from "@/lib/meetings";
+import { getCertificateStatus } from "@/lib/certificates/issue";
 import { listEnrollments } from "@/lib/payments/orders";
+import { listQuizSummaries } from "@/lib/quiz/repository";
+import type { CertificateStatus } from "@/lib/quiz/types";
 import { routes } from "@/lib/routes";
 
 import { listMeetingLinks } from "./meeting-links";
@@ -50,6 +53,7 @@ export type MyCourse = {
   /** The recording of the latest meeting, by course order; null before the first. */
   latestRecording: LatestRecording | null;
   recordingCount: number;
+  certificate: CertificateStatus;
 };
 
 /** Live and recording state of a course, from its lessons and their owner-only links. */
@@ -91,7 +95,12 @@ export function toMyCourse(
   enrollment: Enrollment,
   course: Course,
   progress: CourseProgress,
-  { newSlug, links = new Map(), now }: { newSlug?: string; links?: Map<string, string>; now: number },
+  {
+    certificate,
+    newSlug,
+    links = new Map(),
+    now,
+  }: { certificate: CertificateStatus; newSlug?: string; links?: Map<string, string>; now: number },
 ): MyCourse {
   const next = progress.nextLesson;
   return {
@@ -103,6 +112,7 @@ export function toMyCourse(
       ? { orderIndex: next.orderIndex, title: next.title, kind: next.kind }
       : null,
     isNew: enrollment.slug === newSlug,
+    certificate,
     ...meetingState(course.slug, progress, links, now),
   };
 }
@@ -127,11 +137,12 @@ export async function getMyCourses(
     owned.map(async (enrollment) => {
       const course = byId.get(enrollment.courseId);
       if (!course) return null;
-      const progress = await getCourseProgress(
-        enrollment.enrollmentId,
-        course.id,
-      );
-      return toMyCourse(enrollment, course, progress, { newSlug, links, now });
+      const [progress, quizzes] = await Promise.all([
+        getCourseProgress(enrollment.enrollmentId, course.id),
+        listQuizSummaries(enrollment.enrollmentId, course.id),
+      ]);
+      const certificate = await getCertificateStatus(enrollment.enrollmentId, progress, quizzes);
+      return toMyCourse(enrollment, course, progress, { certificate, newSlug, links, now });
     }),
   );
   return mine

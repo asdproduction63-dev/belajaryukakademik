@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 
+import { CertificatePanel } from "@/components/learning/certificate-panel";
 import { ClassroomLessonList } from "@/components/learning/classroom-lesson-list";
 import { ClassroomLockedScreen } from "@/components/learning/classroom-locked";
 import { NextLivePanel } from "@/components/learning/next-live";
@@ -120,6 +121,10 @@ export default async function ClassroomPage({
             </div>
           </section>
 
+          <div className="mt-6">
+            <CertificatePanel classroom={classroom} />
+          </div>
+
           <section aria-labelledby="lessons-heading" className="mt-8">
             <h2 id="lessons-heading" className="text-lg font-semibold">
               Daftar pertemuan
@@ -127,6 +132,7 @@ export default async function ClassroomPage({
             <ClassroomLessonList
               slug={course.slug}
               lessons={lessons}
+              quizzes={classroom.quizzes}
               nextOrder={nextLesson?.orderIndex}
               className="mt-3"
             />

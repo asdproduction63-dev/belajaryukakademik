@@ -9,6 +9,7 @@ import { CourseTeachers } from "@/components/admin/course-teachers";
 import { LessonManager } from "@/components/admin/lesson-manager";
 import { buttonVariants } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/admin/guard";
+import { listQuizStatuses } from "@/lib/admin/quiz-repository";
 import { findAdminCourse } from "@/lib/admin/courses-repository";
 import { listAdminLessons } from "@/lib/admin/lessons-repository";
 import { routes } from "@/lib/routes";
@@ -26,8 +27,9 @@ export default async function AdminLessonsPage({
 
   const course = await findAdminCourse(id);
   if (!course) notFound();
-  const [rows, teachers, gurus] = await Promise.all([
+  const [rows, quizzes, teachers, gurus] = await Promise.all([
     listAdminLessons(course.id),
+    listQuizStatuses(course.id),
     listCourseTeachers(course.id),
     listGuruAccounts(),
   ]);
@@ -61,7 +63,7 @@ export default async function AdminLessonsPage({
           Ubah info kelas
         </Link>
       </header>
-      <LessonManager courseId={course.id} courseSlug={course.slug} initial={lessons} />
+      <LessonManager courseId={course.id} courseSlug={course.slug} initial={lessons} quizzes={quizzes} />
       <CourseTeachers courseId={course.id} initial={teachers} gurus={gurus} />
     </div>
   );

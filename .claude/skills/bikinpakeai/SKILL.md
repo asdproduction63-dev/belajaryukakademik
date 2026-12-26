@@ -17,7 +17,7 @@ repository with BikinPakeAI, follow this skill.
 
 | Need | Command |
 | --- | --- |
-| The product's intent: goals, features, tech stack (PRD) | `npx @bikinpakeai/cli plan get <planId>` |
+| The product's intent: goals, features, tech stack (PRD) | `npx @bikinpakeai/cli plan pull <planId>` → `.bikinpakeai/PRD.md` |
 | Files the user attached in BikinPakeAI (sketches, screenshots, docs) + what was read from them | `npx @bikinpakeai/cli plan attachments <planId>` → `.bikinpakeai/attachments/ATTACHMENTS.md` |
 | How the UI looks: pages, design tokens, shared components, design decisions | `npx @bikinpakeai/cli design pull --plan <planId>` → `.bikinpakeai/design/DESIGN.md` |
 | The next task, one at a time, in the right order | `npx @bikinpakeai/cli task next --plan <planId> --json` |
@@ -36,7 +36,7 @@ repository with BikinPakeAI, follow this skill.
 - Workspace ID: `1da1da0e-e39c-446f-b50e-c90a0f966c71`
 - An access token starting with `bpk_`. Provide it via the `BIKINPAKEAI_TOKEN`
   environment variable (preferred) or the `--token` flag on `connect`.
-  Create one at https://www.ngodingpakeai.com/settings (API keys). Synced content is viewable at https://www.ngodingpakeai.com/workspace/1da1da0e-e39c-446f-b50e-c90a0f966c71.
+  Create one at https://www.bikinpakeai.com/settings (API keys). Synced content is viewable at https://www.bikinpakeai.com/workspace/1da1da0e-e39c-446f-b50e-c90a0f966c71.
 
 ## How sync works (one mode — YOU write the summaries)
 BikinPakeAI never uploads or stores raw source code. Instead **you**, the
@@ -57,7 +57,7 @@ There are two safe entry points for an existing codebase:
 
 After the final summary sync, the
 server reads the docs it just built and works BACKWARDS to produce the planning
-documents — a PRD, then fitur and sub-fitur — describing the app **as it already
+documents — a PRD, then fitur — describing the app **as it already
 is**. Those fitur are created with status `done` and **no tasks**, because the
 code for them already exists.
 
@@ -77,7 +77,7 @@ installed this skill. In that case:
   database, and start the dev server — before working any task. Explain each
   step in plain language; the user may never have run a project before.
 - The forked plan already describes what the template contains (fitur marked
-  `done`). New work comes from the plan's planned fitur via `task next`.
+  `done`). New work comes from `task next` (Implementasi, then Testing).
 - Commit after each completed task so the user always has a known-good state
   to return to. If something breaks, run `npm run doctor` (or the template's
   equivalent) and the dev-server logs before changing code.
@@ -153,7 +153,7 @@ Rules for good summaries:
 2. Raw source code must never leave the machine — the CLI only uploads metadata + your summaries, and the server rejects/strips anything else.
 3. Never put secrets in summaries. Never read or print `.env*` files.
 4. Respect `.gitignore` and `.bikinpakeaiignore`. If the CLI blocks a file, do not bypass it.
-5. Always report the sync summary and https://www.ngodingpakeai.com/workspace/1da1da0e-e39c-446f-b50e-c90a0f966c71. Only pass on links the CLI actually printed — never assemble one from an id yourself.
+5. Always report the sync summary and https://www.bikinpakeai.com/workspace/1da1da0e-e39c-446f-b50e-c90a0f966c71. Only pass on links the CLI actually printed — never assemble one from an id yourself.
 6. **For active implementation plans, run the final `sync` ONLY when every task is done — never mid-cycle.** The final summaries pass closes the cycle, rebuilds the wiki, and records a wiki version. `sync --plan` is metadata discovery only and is safe. A prepared reverse baseline plan has no tasks, so its first summary sync is the entry point.
 7. **Workspace targeting is fixed.** Use the exact Workspace ID embedded above and the repo's `.bikinpakeai/config.json`. Never infer a workspace from a plan, account default, URL, or another agent session. If the server reports a workspace conflict or the target looks wrong, STOP and ask the user; never retry with another workspace ID.
 
@@ -167,8 +167,8 @@ Rules for good summaries:
 | `npx @bikinpakeai/cli sync` | Validate + upload `summaries.json`. Fails if pending summaries are missing. |
 | `npx @bikinpakeai/cli sync --if-changed` | Skip instantly when HEAD commit is already synced (cheap for loops/CI). |
 | `npx @bikinpakeai/cli index` | Local scan preview only (no upload). |
-| `npx @bikinpakeai/cli plan get <planId> --outline` | The PRD's headings, numbered, with sizes. Read this first. |
-| `npx @bikinpakeai/cli plan get <planId> --section <n|slug>[,…]` | Only the PRD sections you need (numbers or slugs from `--outline`). Plain `plan get` prints the whole PRD. |
+| `npx @bikinpakeai/cli plan pull <planId>` | Save the PRD to `.bikinpakeai/PRD.md` and list its headings with line numbers. Read the PRD from that file. |
+| `npx @bikinpakeai/cli plan get <planId> --outline` / `--section <n|slug>[,…]` | Print the PRD's headings, or only some sections, without saving. Only for a CLI that does not know `plan pull` yet. |
 | `npx @bikinpakeai/cli plan attachments <planId> --list` | List the files the user attached (id, name, type, size, one-line summary). Nothing is downloaded. |
 | `npx @bikinpakeai/cli plan attachments <planId> --id <id>` | Download one attachment into `.bikinpakeai/attachments/`. Without flags: all of them + `ATTACHMENTS.md`. |
 | `npx @bikinpakeai/cli design pull --plan <planId>` | Download the plan's design into `.bikinpakeai/design/`: `DESIGN.md` (with a page → code file table) + each page's code (React, or HTML for an HTML design). `--pages <id>` limits the code; `--index-only` writes only `DESIGN.md`. |
@@ -178,7 +178,7 @@ Rules for good summaries:
 | `npx @bikinpakeai/cli design file read|edit|write --path …` / `design layout create` / `design call <op>` | Change the design's source yourself (free). |
 | `npx @bikinpakeai/cli design propose` / `build --pages a,b` / `revise --pages a "…"` | Let Desain AI create or change pages (paid). **Only when the user asks for that.** |
 | `npx @bikinpakeai/cli design status --wait` / `design cancel <run>` | Wait for a design run (exit 3 = still running), or stop it. |
-| `npx @bikinpakeai/cli task next --plan <planId> --json` | The SINGLE next task, compact: `{ ref, title, feature, layer, phase, design? }`. Page-ordered & frontend-first. The main loop. |
+| `npx @bikinpakeai/cli task next --plan <planId> --json` | The SINGLE next task, compact: `{ ref, title, feature, kind, layer, phase, design? }`. In build order: Prototipe (unless the user skipped it), Implementasi, then Testing. The main loop. |
 | `npx @bikinpakeai/cli task get <ref>` | Fetch a task's title + plan/feature context (no per-task prompt or description; combine with the PRD + your code reading). |
 | `npx @bikinpakeai/cli task start <ref>` | Mark a task in-progress (status: doing). |
 | `npx @bikinpakeai/cli task complete <ref>` | Mark a task done. |
@@ -195,7 +195,7 @@ the confirmation, so do not re-fetch the task or call `task next` just to check 
 > task's UUID. Both resolve to the same task — prefer the readable path.
 
 ## What the workspace can do after sync
-- **A plan built from the code** (first sync of an empty workspace): PRD + fitur + sub-fitur describing what already exists, so the user can plan the NEXT change against it instead of starting from a blank page.
+- **A plan built from the code** (first sync of an empty workspace): PRD + fitur describing what already exists, so the user can plan the NEXT change against it instead of starting from a blank page.
 - **Codebase chat**: the user asks questions about their codebase in the web app; answers cite `path:line` from your summaries.
 - **Canonical docs**: one repository overview, one overview per meaningful app/package, plus one interface/user-flow document for each app when applicable. They are rebuilt from summaries, with source paths + commit stored as metadata.
 - Semantic + symbol search over the whole index; feature → file mapping.
@@ -217,7 +217,7 @@ Use the `identifier` as the `<ref>` below (readable path; the task's UUID also
 works). Drive it through the CLI — do NOT guess the work from the title alone:
 
 1. `npx @bikinpakeai/cli task get <ref>` — read the task's `title` + its feature/plan
-   context. Figure out the work from the `title`, the PRD (`plan get`), and your
+   context. Figure out the work from the `title`, the PRD (`plan pull`), and your
    own reading of the codebase (there's no per-task prompt or description).
 2. `npx @bikinpakeai/cli task start <ref>` — mark it in-progress before you begin.
 3. Do the work. First explore the existing code & conventions, then follow them.
@@ -234,6 +234,11 @@ npx @bikinpakeai/cli task fail <ref> "alasan singkat: apa yang nge-block & sudah
 
 This flips the task to `failed` and records your reason so the human can unblock
 it. Reporting a clear blocker is success, not failure.
+
+Then **STOP and tell the user** what blocked you and what they can do (e.g. "CLI-nya
+belum punya perintah `design` — update CLI-nya lalu bilang 'lanjut'"). Do NOT call
+`task next` to move on: the stages run in order, so `task next` serves the failed
+task again until it is done. When the user says "lanjut", try that task again.
 
 ### Putting a task back to `todo` (reset) — only when the USER asks
 A task can be sent back to `todo` so it can be picked up fresh later:
@@ -258,26 +263,30 @@ Never use `task list`; it is retired and does not return tasks. If the plan ID
 is missing, ask the user for the target plan before fetching any tasks.
 Do NOT pull the whole backlog and grind through it in one context — that's what makes
 output degrade. Instead let the server hand you ONE task at a time and give each its own
-clean focus. The backlog is ordered into **phases** (build order) and, within each phase,
-**layers** (`frontend` first, then `backend`), then by page (feature) and position. `task
-next` walks that order for you: it returns the SINGLE next task — the FIRST page's frontend
-tasks first, backend later.
+clean focus. The backlog is ordered into **stages** (build order): Prototipe (phase 0; no
+task when the user skipped it), Implementasi (four fixed tasks), then Testing (last). `task
+next` walks that order for you and returns the SINGLE next task. (Older plans have
+tasks per feature instead: `task next` serves them by phase, `frontend` before `backend`. When
+`prototype/` or a design exists there, page tasks start from it, like "Frontend dari prototipe".)
 
 When the user says "kerjakan task" (or hands you a feature/plan instead of a single
-`<task>` block), read the PRD outline once, then loop:
+`<task>` block), save the PRD to the project once, then loop:
 
 ```
-npx @bikinpakeai/cli plan get <planId> --outline          # PRD headings (once); then --section <n> for what you need
+npx @bikinpakeai/cli plan pull <planId>                   # PRD → .bikinpakeai/PRD.md, plus its headings by line
 npx @bikinpakeai/cli task next --plan <planId> --json     # THE single next task
 ```
 
-Do not print the whole PRD every loop: keep the outline, and read a section
-(`plan get <planId> --section <n|slug>`) only when a task needs it (its feature, the tech
-stack, the data model). Sections you already read stay valid until the user changes the PRD.
+Read the PRD from `.bikinpakeai/PRD.md`, not through the CLI: open the lines a task needs
+(its feature, the tech stack, the data model), again whenever you want to check something.
+Pull it again when a new session starts, when the user says "lanjut" after a checkpoint, or when
+they changed the PRD; a new version number means there is something new to read. Never edit that
+file: the PRD is changed in BikinPakeAI and the next pull replaces the file.
+(`unknown command 'pull'` = an older CLI: use `plan get <planId> --outline`, then `--section <n>`.)
 
 The `task next --json` line is compact: `{ done, task, progress }`:
 - `done: true` → no task left. **STOP and report to the user.** You're finished.
-- `task` → `{ ref, title, feature, layer, phase, design? }` (plus `status` when it is
+- `task` → `{ ref, title, feature, kind, layer, phase, design? }` (plus `status` when it is
   already `doing`/`failed`) — work from the `title`, backed by the PRD and your own reading
   of the codebase. There is no per-task `prompt` or `description` field; don't wait for one.
   It has no plan idea/stack: those are in the PRD (`--full` adds them, rarely needed).
@@ -288,10 +297,14 @@ The `task next --json` line is compact: `{ done, task, progress }`:
 **Checkpoints — stop at each layer/phase boundary.** Remember the `layer` and
 `phase` of the task you just finished. When `task next` returns a task whose
 `layer` differs (e.g. frontend→backend) OR whose `phase` is higher, do NOT
-`task start` it. STOP, report what's done (e.g. "✅ Frontend phase 1 done — click through
-it in the browser"), and WAIT for the user to say "lanjut"/"continue". Then resume
+`task start` it. STOP, report what's done (e.g. "✅ Prototipe selesai — halamannya bisa
+dicek di canvas Desain" / "buka prototype/index.html di browser" or "✅ Implementasi selesai — coba klik-klik di browser"), ask "Lanjut ke Implementasi?" (or the stage
+that comes next), and WAIT for the user to say "lanjut"/"continue". Then resume
 `task next` and keep going to the next boundary. The FIRST task of a session (no previous
 task) is NOT a checkpoint — just start it.
+Same `layer` and `phase` as the task you just finished? NOT a checkpoint either: start it
+right away. Do not stop, report, or ask "lanjut?" between tasks of the same stage; one
+"lanjut" covers the whole stage (all four Implementasi tasks).
 
 For each served task:
 1. Read the PRD FIRST (once, at the start) — it's the project's intent.
@@ -300,18 +313,105 @@ For each served task:
 3. `task start <ref>` — mark it in-progress.
 4. Do ONLY this task, to completion: explore the existing code & conventions first, then
    follow them. Do NOT read or start any other task while this one is open.
-5. `task complete <ref>` (or `task fail <ref> "alasan"` if blocked). The ack is enough.
+5. `task complete <ref>` (or `task fail <ref> "alasan"` if blocked — then STOP and
+   report to the user; don't call `task next`). The ack is enough.
 6. Call `task next` again for the next one. Repeat until `done: true` (pausing at each
    layer/phase boundary for the user to verify).
 
 **One task per loop = clean context = sharper output.** Trust the order — never batch
 several tasks into one context to "save round-trips"; that defeats the whole point.
 
-**Frontend-first:** `task next` serves `frontend` tasks before `backend`. A frontend task
-builds the UI on mock/stub data, ASSUMING the API contract; backend tasks come later and
-implement that contract. During a frontend task don't wait on backend — stub it. (If you
-ever pull a task by ref directly, `task get` on a locked future phase or the other layer
-returns **423 Locked** — that work isn't available yet; keep following `task next`.)
+### What each task is (`task.kind`)
+Every task is fixed (the same for every plan); the PRD says what to build. The PRD's
+features have no tasks of their own — read their sections and specs while you work. The
+node's kind says how to work a task (the `feature` field names it too: Prototipe,
+Implementasi or Testing):
+
+**The whole PRD is the scope.** Together the Implementasi tasks build EVERY feature in the
+PRD — every page, flow and rule in its feature list. Nothing is "for later" unless the PRD
+itself says so. Keep a list of the PRD's features and tick them off as you build.
+
+- **`prototype` — Prototipe** (phase 0, always first): see "The prototype task" below.
+- **`implementation` — Implementasi**, four tasks in this order:
+  1. "Siapkan proyek & template": pull the PRD and read it,
+     `plan attachments --list`, `design pull` when tasks carry a `design` field, and read
+     the existing code or template. Install the template if there is one and run the
+     project's setup (template setup skill, install, database, dev server) until the app runs.
+  2. "Frontend dari prototipe" / "Bangun frontend": every page and screen of EVERY PRD
+     feature. With a prototype, FIRST check that `prototype/` (or the design from
+     `design pull`) exists — if it does not, tell the user and build from the PRD — then
+     port its pages into the app's own stack and components. The list of links in
+     `prototype/index.html` is only for viewing the prototype: do not port it. The app opens
+     (`/`) on the PRD's main page. Without a design, still give the
+     app a clean, consistent, responsive look (layout, spacing, type, colors, states) —
+     never unstyled HTML. On a phone (about 390px) no page is wider than the screen: a wide table
+     scrolls inside its own box or becomes cards. Pages may use placeholder data for now. A design is a
+     reference for the look (see "The plan's design" below). Every page has a link or menu item
+     that opens it. An app with sign-in also has a screen to create the first account, even when
+     the PRD does not mention it (one-owner app: show it only while no account exists).
+  3. "Bangun backend": database, API, and sign-in/access rules for EVERY PRD feature.
+  4. "Integrasi frontend & backend": connect every page to the real API and database and
+     remove every remaining mock/dummy data. Check navigation, sign-in/access and the
+     hand-offs between features. Walk the PRD's feature list: each one exists and works; build
+     what is missing. Run build and typecheck; fix what fails.
+  - "Bangun fitur <name>" comes only later, when a feature was added to the PRD after these four
+    were done. Pull the PRD again and build that one feature completely in the existing app and
+    its style: pages with a menu item or link that opens them, API and real data. Testing then
+    comes back: test the new feature, and that the main flows still work.
+- **`testing` — Testing** (always last): QA plus fixes against the PRD.
+  1. Make a checklist from the PRD: every feature, requirement and main flow.
+  2. Test each item. Prefer the browser (start the dev server, click through the flow,
+     including empty and error states); without a browser, use unit tests, typecheck and build.
+     A feature or requirement that is missing or only half built is FAILED — not "future work".
+     Then start at the home page and reach every page by clicking only. A page without a link
+     to it is FAILED. So is a home page that is not the PRD's main page, or prototype text left in the
+     app ("contoh", "prototipe").
+     Also start once as a brand-new user: empty test database, using only the screen — create
+     the first account, sign in, do the main job. Needing an API call, a script or a seeded
+     account to begin is FAILED.
+  3. Fix what fails — build what is missing — and test it again, until the checklist passes.
+     An item you skipped or could not confirm has NOT passed: test it before you complete the task.
+  4. Complete the task, then tell the user in your last message: what passed, what you fixed or
+     built, and what you could not check and why (no browser? say that the pages were not
+     clicked through). "Could not check" is only for what cannot be tested here
+     (e.g. a paid outside service) — never for a feature that was simply not built.
+
+(If you ever pull a task by ref directly, `task get` on a locked future phase returns
+**423 Locked** — that work isn't available yet; keep following `task next`.)
+
+### The prototype task
+The title says which kind the user chose: "… & upload ke canvas Desain" (needs a Desain plan) or
+"… (HTML)". Never run `design` commands for the HTML kind.
+
+**HTML prototype ("Bikin prototipe halaman (HTML)")**
+1. Check `prototype/` first: pages already there are kept and finished, not rebuilt.
+2. Build every page of EVERY PRD feature as a plain HTML file in `prototype/` (one
+   `<page>.html` per page), with mock data written into the page — no backend, no API calls,
+   no build step. Put the shared look (colors, type, spacing, buttons, cards) in one
+   `prototype/style.css` used by every page; a CDN stylesheet such as Tailwind is fine. Link
+   the pages to each other like the real app's navigation.
+3. `prototype/index.html` lists and links every page, so the user can open that one file
+   (double-click it, no server needed) and click through.
+4. Complete the task. At the checkpoint, tell the user to open `prototype/index.html`.
+5. The Implementasi frontend task then ports these pages into the app's own stack.
+
+**Canvas prototype ("… & upload ke canvas Desain")**
+1. Run `design context` and check `prototype/` first: pages already on the canvas are kept, and
+   pages that are only in the folder (e.g. from an earlier session) are uploaded, not rebuilt.
+2. Build every page of the PRD as a standalone React JSX module in the project folder
+   `prototype/` (one `<page-id>.page.jsx` per page, mock data inside the file, no backend).
+   Run `npx @bikinpakeai/cli design guide` first and write the pages in that format, so they can
+   be uploaded as they are (an HTML design takes HTML modules instead). Reuse one layout/shell
+   for pages that share it.
+3. Upload: for each page run `design page create --id <id> --name "<Name>" --route <route>
+   --source-file prototype/<id>.page.jsx`, then `design verify --page <id>`, fix, and
+   `design finish --page <id>` (see "A. Write the pages yourself"). The pages appear on the
+   BikinPakeAI canvas. Give `--route` WITHOUT a leading `/` (`--route masuk`; the home page
+   is `--route ""`): the CLI adds it, and Git Bash on Windows turns `/masuk` into a
+   `C:/Program Files/Git/...` path.
+4. 402/403 from the design commands (no Desain plan, key without Desain permission): keep the
+   local `prototype/` folder, tell the user, and complete the task.
+5. The Implementasi frontend task then ports these pages into the app's own stack.
 
 ## The plan's design (Desain tab)
 
@@ -324,14 +424,22 @@ then there is nothing to follow. A task with a `design` field in `task next` bel
 plan with a design.
 
 - **Pull once per session**, not per task (again only when the user says the design
-  changed). Then read `DESIGN.md` first: it is the visual source of truth (layout, colors,
+  changed). Then read `DESIGN.md` first: it is the reference for the look (layout, colors,
   type, spacing, radius). Take values from its tokens; do not invent new ones.
 - **Per task, open only that page's code file** from the page table, not the whole design
   folder.
 - **Rebuild in this project's stack.** The page code shows exactly how a page looks; port it
   into the project's own components and styling. Do not copy the design folder in wholesale
   when the stack differs. Build shared components once and reuse them.
-- **Frontend tasks:** find the page the task belongs to in `DESIGN.md` and match it.
+- **The design is a reference, the working app is the goal** (`prototype/` pages too). The PRD
+  decides what is built and how it works; the design shows how it should look:
+  - Take its look: colors, font, icons, spacing, components and general layout. Start from the
+    page code when that is quickest. Real icons, never letters in their place.
+  - Adapt it freely where the app needs it: extra fields, buttons, menu items, empty and error
+    states. Don't spend time on pixel-level differences.
+  - A PRD feature without a design page gets a page in the same style.
+  - A design page the PRD does not mention is optional: build it when it fits the app. If you
+    skip it, say so in one line at the checkpoint.
 - **Attachments:** `plan attachments <planId> --list` first; download only what a task needs
   with `--id <id>`.
 - **Design decisions** in `DESIGN.md` hold for every page, including ones you add.
@@ -344,7 +452,8 @@ plan with a design.
 ## Designing pages from the CLI (only when the user asks)
 
 Only when the user asks to design, add or change a page of the design ("bikin UI-nya",
-"desainin halaman checkout", "ubah halaman beranda jadi gelap"). Never to "fill in" a page a
+"desainin halaman checkout", "ubah halaman beranda jadi gelap"), or for the Prototipe task
+(the canvas kind). Never to "fill in" a page a
 task needs: build that page in code instead. Two ways; **A is the default.**
 
 ### A. Write the pages yourself (default, free)
@@ -385,6 +494,9 @@ the pages.
 2. New pages: `design propose --plan <planId>` (add `--request "<user's words>"` when the
    design already has pages), show the user the proposed page ids, then
    `design build --pages <id,id>`. Changes: `design revise --pages <id> "<what to change>"`.
+   Each proposed page lists suggested layout references (id and title); with the user's
+   agreement add `--refs <id,id>` (at most 3) to build or revise. `design refs --type <page type>`
+   (beranda, katalog, checkout, dashboard, ...) finds others and prints a preview link for each.
    The CLI prints the credits it reserves (only the real cost is charged); add
    `--max-credits <n>` when the user gave a budget.
 3. `design status --wait` — polls up to ~100s. Exit code 3 = still running: run it again.
@@ -399,4 +511,4 @@ Rules:
 - Never print or paste design code into the chat; the pull puts it in files.
 
 ---
-_Generated by BikinPakeAI for AI coding agents. Source of truth: https://www.ngodingpakeai.com._
+_Generated by BikinPakeAI for AI coding agents. Source of truth: https://www.bikinpakeai.com._

@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { Button } from "@/components/ui/button";
-import { signUp } from "@/lib/auth/auth-client";
+import { signUp, signUpFirstAdmin } from "@/lib/auth/auth-client";
 import { fieldErrors, PASSWORD_RULES, SignUpSchema, type SignUpInput } from "@/lib/auth/schemas";
 import { routes } from "@/lib/routes";
 
@@ -20,9 +20,15 @@ type Field = keyof SignUpInput;
  * shows live whether its format is right. The password ticks off its rules as
  * it is typed, and a second entry confirms it: that one must be typed, not
  * pasted or dropped in, and neither password can be copied out. On success:
- * `redirectTo`.
+ * `redirectTo`. The `admin` variant creates the first admin of a new installation.
  */
-export function SignUpForm({ redirectTo }: { redirectTo: string }) {
+export function SignUpForm({
+  redirectTo,
+  variant = "student",
+}: {
+  redirectTo: string;
+  variant?: "student" | "admin";
+}) {
   const router = useRouter();
   const [values, setValues] = useState<SignUpInput>({
     name: "",
@@ -93,7 +99,7 @@ export function SignUpForm({ redirectTo }: { redirectTo: string }) {
       return;
     }
     startTransition(async () => {
-      const result = await signUp(parsed.data);
+      const result = await (variant === "admin" ? signUpFirstAdmin : signUp)(parsed.data);
       if (!result.ok) {
         if (result.field) setErrors({ [result.field]: result.error });
         else setFormError(result.error);
@@ -167,7 +173,7 @@ export function SignUpForm({ redirectTo }: { redirectTo: string }) {
 
       <Button type="submit" disabled={pending} className="mt-2 h-11 text-base">
         {pending && <Loader2 aria-hidden className="animate-spin" />}
-        {pending ? "Membuat akun…" : "Daftar"}
+        {pending ? "Membuat akun…" : variant === "admin" ? "Buat akun admin" : "Daftar"}
       </Button>
       <p className="text-center text-xs leading-relaxed text-muted-foreground">
         Dengan mendaftar, kamu menyetujui{" "}

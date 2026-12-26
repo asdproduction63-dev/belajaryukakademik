@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola kuis · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="admin" data-nav="admin">
+<main class="w6"><div class="admin" style="margin-top:20px"><nav class="side" id="menu-admin" aria-label="Menu admin"></nav>
+<div class="stack" style="max-width:768px;gap:18px"><a class="back" href="admin-pertemuan.html" style="justify-self:start"><i data-icon="back"></i>Semua pertemuan</a>
+<header class="row between"><div><h1>Kelola kuis</h1><p class="small soft" id="pertemuan"></p></div><a class="btn line" id="lihat">Lihat sebagai siswa</a></header>
+<section class="card stack" style="gap:18px" aria-labelledby="h-atur"><h2 id="h-atur">Pengaturan</h2>
+<div class="field"><label for="f-judul">Judul kuis</label><input id="f-judul" type="text" maxlength="120" aria-describedby="e-judul"><p class="small bad" id="e-judul"></p></div>
+<div class="field"><label for="f-lulus">Batas lulus (0 sampai 100)</label><input id="f-lulus" type="number" inputmode="numeric" min="0" max="100" style="max-width:140px" aria-describedby="e-lulus"><p class="small bad" id="e-lulus"></p></div>
+<div><label class="check"><input type="checkbox" id="f-terbit"><span><b>Terbitkan kuis</b><br><span class="small soft">Tampil di ruang belajar siswa. Perlu 5 sampai 10 soal.</span></span></label>
+<label class="check"><input type="checkbox" id="f-contoh"><span><b>Jadikan kuis contoh gratis</b><br><span class="small soft" id="k-contoh"></span></span></label></div></section>
+<section class="stack" aria-labelledby="h-soal"><div class="row between"><h2 id="h-soal" tabindex="-1">Soal</h2><span class="small b num" id="jumlah"></span></div><div id="soal"></div><div id="tambah"></div></section>
+<div class="bar" style="border-radius:var(--r-card) var(--r-card) 0 0;margin:0"><p class="note err" role="alert" id="galat" hidden style="margin-bottom:10px"></p><div class="row between"><span class="small" id="status" aria-live="polite">Belum ada perubahan</span><button class="btn" id="simpan" type="button">Simpan kuis</button></div></div>
+</div></div></main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="admin-kuis.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Loader2, Pencil, Plus, Trash2, Video } from "lucide-react";
+import { ArrowDown, ArrowUp, ClipboardCheck, Loader2, Pencil, Plus, Trash2, Video } from "lucide-react";
 import Link from "next/link";
 import { useId, useState, useTransition } from "react";
 
@@ -12,6 +12,7 @@ import {
   MAX_PREVIEW_LESSONS,
   type LessonFormValues,
 } from "@/lib/admin/lesson-schema";
+import type { AdminQuizStatus } from "@/lib/admin/quiz-repository";
 import { deleteLesson, reorderLessons, saveLesson } from "@/lib/admin/lessons-client";
 import { fieldErrors } from "@/lib/auth/schemas";
 import { formatSchedule, LIVE_ROOM, meetingPlatform, wibInputToDate } from "@/lib/meetings";
@@ -39,10 +40,13 @@ export function LessonManager({
   courseId,
   courseSlug,
   initial,
+  quizzes,
 }: {
   courseId: string;
   courseSlug: string;
   initial: AdminLesson[];
+  /** Quiz state per lesson id; lessons without a quiz are absent. */
+  quizzes: Record<string, AdminQuizStatus>;
 }) {
   const [lessons, setLessons] = useState(initial);
   const [savedOrder, setSavedOrder] = useState(() => initial.map((l) => l.id));
@@ -162,6 +166,7 @@ export function LessonManager({
                     {lesson.videoUrl && <Badge variant="secondary">Rekaman</Badge>}
                     {lesson.content && <Badge variant="secondary">Teks</Badge>}
                     {lesson.isPreview && <Badge variant="success">Pratinjau gratis</Badge>}
+                    <QuizBadges quiz={quizzes[lesson.id]} />
                   </div>
                 </div>
               </div>
@@ -169,7 +174,7 @@ export function LessonManager({
               {confirming === lesson.id ? (
                 <div role="group" aria-label="Konfirmasi hapus" className="flex flex-col gap-2 sm:items-end">
                   <p className="text-xs text-muted-foreground sm:text-right">
-                    Hapus pertemuan ini? Progres siswa di pertemuan ini ikut hilang.
+                    Hapus pertemuan ini? Progres siswa, kuis, dan nilai kuis di pertemuan ini ikut hilang.
                   </p>
                   <div className="flex gap-2">
                     <Button type="button" variant="outline" onClick={() => setConfirming(null)} disabled={pending} className={cn(small, "flex-1")}>
@@ -194,6 +199,14 @@ export function LessonManager({
                       Ruang live
                     </Link>
                   )}
+                  <Link
+                    href={routes.adminLessonQuiz(courseId, lesson.id)}
+                    aria-label={`${quizzes[lesson.id] ? "Kelola kuis" : "Tambah kuis"}: ${lesson.title}`}
+                    className={buttonVariants({ variant: "outline", size: "sm", className: cn(small, "max-sm:w-full") })}
+                  >
+                    <ClipboardCheck aria-hidden />
+                    {quizzes[lesson.id] ? "Kelola kuis" : "Tambah kuis"}
+                  </Link>
                   <Button type="button" variant="ghost" size="icon" onClick={() => move(index, -1)} disabled={index === 0 || pending} aria-label={`Naikkan: ${lesson.title}`} className="size-11 sm:size-8">
                     <ArrowUp aria-hidden />
                   </Button>
@@ -228,6 +241,18 @@ export function LessonManager({
         </Button>
       )}
     </div>
+  );
+}
+
+function QuizBadges({ quiz }: { quiz?: AdminQuizStatus }) {
+  if (!quiz) return null;
+  return (
+    <>
+      <Badge variant={quiz.isPublished ? "success" : "outline"}>
+        {quiz.isPublished ? "Kuis terbit" : "Kuis tersembunyi"} · {quiz.questionCount} soal · lulus {quiz.passScore}
+      </Badge>
+      {quiz.isFreeSample && <Badge variant="secondary">Kuis contoh gratis</Badge>}
+    </>
   );
 }
 

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelas Saya · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="siswa" data-nav="kelas-saya">
+<main class="w4">
+<header style="padding:24px 0"><h1>Kelas <span data-swoosh>Saya</span></h1></header>
+<article class="card stack" style="gap:16px"><div class="row"><span class="tag smp">SMP</span><span class="tag">Matematika</span></div>
+<h2 id="judul"></h2><div class="two" id="progres" style="gap:16px"></div><div id="status"></div>
+<div class="row"><a class="btn full" href="ruang-belajar.html">Buka ruang belajar</a><span id="sertifikat"></span></div></article>
+</main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+$("#judul").textContent = DATA.course.title;
+const r = requirements(), live = liveQuizzes();
+$("#progres").innerHTML = meter("Pertemuan selesai", S.done.length, DATA.lessons.length) + (live.length ? meter("Kuis lulus", live.length - r.quizzes.length, live.length) : "");
+if (S.issued) {
+  $("#status").innerHTML = '<p class="ok b">Sertifikat sudah terbit pada ' + S.issued + '.</p>';
+  $("#sertifikat").innerHTML = '<a class="btn line" href="sertifikat.html?kode=' + DATA.code + '">Buka sertifikat</a>';
+} else {
+  const left = [r.lessons.length && r.lessons.length + " pertemuan", r.quizzes.length && r.quizzes.length + " kuis"].filter(Boolean).join(" dan ");
+  $("#status").innerHTML = '<p class="small"><b>Sertifikat belum terbit.</b> Tinggal ' + left + ' lagi.</p>';
+}
+</script>
+</body>
+</html>

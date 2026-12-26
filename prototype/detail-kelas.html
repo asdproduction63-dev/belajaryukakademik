@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematika SMP Kelas 8 · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="tamu" data-nav="">
+<main class="w6">
+<a class="back" href="katalog.html"><i data-icon="back"></i>Kembali ke katalog</a>
+<div class="detail" style="margin-top:8px"><div class="stack" style="gap:34px">
+<header class="stack"><div class="row"><span class="tag smp">SMP</span><span class="tag">Matematika</span></div><h1 id="judul"></h1><p class="small soft">8 pertemuan live, rekamannya bisa diputar ulang</p></header>
+<section class="stack"><h2>Tentang kelas ini</h2><p id="tentang" style="max-width:64ch"></p></section>
+<section id="kuis-contoh" class="trial" aria-labelledby="h-contoh"><h2 id="h-contoh" style="font-size:1.7rem">Coba Kuis Contoh <span data-swoosh>Gratis</span></h2><p id="ket" style="margin:14px 0 18px"></p><div id="kuis"></div></section>
+<section class="stack"><h2>Yang akan dipelajari</h2><ul class="two" id="topik"></ul></section>
+<section class="stack"><h2>Daftar pertemuan</h2><ol class="list" id="daftar"></ol></section>
+</div>
+<aside><div class="card buy stack"><div><p class="small soft">Harga kelas</p><span class="price big">Rp 149.000</span></div><p class="small soft">Sekali bayar untuk akses penuh.</p><a class="btn" href="halaman-lama.html?nama=Beli%20kelas">Beli Kelas</a>
+<ul class="stack small" style="gap:8px"><li class="row" style="flex-wrap:nowrap"><i data-icon="check"></i>8 pertemuan dan rekamannya</li><li class="row" style="flex-wrap:nowrap"><i data-icon="check"></i><span id="jml"></span></li><li class="row" style="flex-wrap:nowrap"><i data-icon="check"></i>Sertifikat setelah semua pertemuan selesai dan kuis lulus</li></ul></div></aside>
+</div></main>
+<div class="buybar"><span class="price">Rp 149.000</span><a class="btn" href="halaman-lama.html?nama=Beli%20kelas">Beli Kelas</a></div>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+$("#judul").textContent = DATA.course.title; $("#tentang").textContent = DATA.course.about;
+$("#topik").innerHTML = DATA.course.topics.map((t) => '<li class="note row">' + icon("check") + t + '</li>').join("");
+$("#jml").textContent = liveQuizzes().length + " kuis latihan dengan pembahasan";
+$("#daftar").innerHTML = DATA.lessons.map((l, i) => '<li class="item"><span class="dot">' + (i + 1) + '</span><span class="g"><b>' + l.title + '</b><span class="tiny soft">' + (S.quizzes[i + 1]?.published ? "Materi dan kuis" : "Materi") + '</span></span><span class="tag">' + icon("lock") + 'Terkunci</span></li>').join("");
+const key = liveQuizzes().find((n) => S.quizzes[n].sample);
+if (!key) $("#kuis-contoh").remove();
+else {
+  const q = S.quizzes[key], few = q.questions.slice(0, FREE_QUESTIONS);
+  $("#ket").textContent = few.length + " soal dari " + q.title.replace(/^K/, "k") + ". Tanpa login, nilai dan pembahasannya langsung keluar.";
+  mountQuiz($("#kuis"), { quiz: q, questions: few, after: (s, ok) =>
+    '<p>' + (ok ? "Dasarnya sudah kamu pegang." : "Tidak apa-apa, ini yang dibahas di pertemuan " + key + ".") + ' Di kelas penuh ada ' + liveQuizzes().length + ' kuis lengkap dan sertifikat bernama.</p><div class="row"><a class="btn full" href="halaman-lama.html?nama=Beli%20kelas">Beli Kelas ' + rupiah(DATA.course.price) + '</a><button class="btn line full" type="button" data-retry>Ulangi kuis contoh</button></div>' });
+}
+</script>
+</body>
+</html>

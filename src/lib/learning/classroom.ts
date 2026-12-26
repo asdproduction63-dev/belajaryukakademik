@@ -7,7 +7,10 @@ import {
   type PreviewLessonMaterial,
 } from "@/lib/courses/repository";
 import type { Course } from "@/lib/courses/types";
+import { getCertificateStatus } from "@/lib/certificates/issue";
 import { listEnrollments } from "@/lib/payments/orders";
+import { listQuizSummaries } from "@/lib/quiz/repository";
+import type { QuizSummary } from "@/lib/quiz/types";
 
 import { findOwnedLessonMaterial } from "./access";
 import { listMeetingLinks } from "./meeting-links";
@@ -16,7 +19,11 @@ import { getCourseProgress, type LessonWithProgress } from "./progress";
 
 export type ClassroomLesson = LessonWithProgress;
 
-export type Classroom = MyCourse & { lessons: ClassroomLesson[] };
+export type Classroom = MyCourse & {
+  lessons: ClassroomLesson[];
+  /** Published quizzes in lesson order, with this student's results. */
+  quizzes: QuizSummary[];
+};
 
 /**
  * One owned course with every lesson and which are done; null when the user
@@ -31,15 +38,18 @@ export async function getClassroom(
     (item) => item.slug === slug,
   );
   if (!enrollment) return null;
-  const [[course], progress, links] = await Promise.all([
+  const [[course], progress, links, quizzes] = await Promise.all([
     listCoursesByIds([enrollment.courseId]),
     getCourseProgress(enrollment.enrollmentId, enrollment.courseId),
     listMeetingLinks([enrollment.courseId]),
+    listQuizSummaries(enrollment.enrollmentId, enrollment.courseId),
   ]);
   if (!course) return null;
+  const certificate = await getCertificateStatus(enrollment.enrollmentId, progress, quizzes);
   return {
-    ...toMyCourse(enrollment, course, progress, { links, now: Date.now() }),
+    ...toMyCourse(enrollment, course, progress, { certificate, links, now: Date.now() }),
     lessons: progress.lessons,
+    quizzes,
   };
 }
 

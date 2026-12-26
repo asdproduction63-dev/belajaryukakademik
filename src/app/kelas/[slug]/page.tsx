@@ -7,6 +7,7 @@ import { CourseOverview } from "@/components/course/course-overview";
 import { CourseThumbnail } from "@/components/course/course-thumbnail";
 import { LessonList } from "@/components/course/lesson-list";
 import { MobileBuyBar, PurchaseCard } from "@/components/course/purchase-card";
+import { SampleQuizSection } from "@/components/course/sample-quiz-section";
 import { LevelBadge } from "@/components/course/level-badge";
 import {
   getLessonsForCourse,
@@ -14,6 +15,7 @@ import {
   getPublishedCourses,
 } from "@/lib/courses/queries";
 import { getSessionUser } from "@/lib/auth/session";
+import { getSampleQuiz } from "@/lib/quiz/queries";
 import { routes } from "@/lib/routes";
 
 export async function generateStaticParams() {
@@ -43,8 +45,9 @@ export default async function CourseDetailPage({
   const { slug } = await params;
   const course = await getPublishedCourseBySlug(slug);
   if (!course) notFound();
-  const [lessons, user] = await Promise.all([
+  const [lessons, sample, user] = await Promise.all([
     getLessonsForCourse(course.id),
+    getSampleQuiz(course.slug),
     getSessionUser(),
   ]);
   const signedIn = user !== null;
@@ -83,6 +86,7 @@ export default async function CourseDetailPage({
             </header>
 
             <CourseOverview course={course} />
+            {sample && <SampleQuizSection course={course} sample={sample} signedIn={signedIn} />}
             <LessonList
               lessons={lessons}
               previewHref={routes.preview(course.slug)}

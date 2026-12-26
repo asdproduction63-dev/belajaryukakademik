@@ -529,3 +529,128 @@ export const loginLocks = pgTable("login_locks", {
 
 export type TeacherRow = typeof teachers.$inferSelect;
 export type NewTeacherRow = typeof teachers.$inferInsert;
+
+/** The quiz of one lesson. Students see it only while it is published. */
+export const quizzes = pgTable(
+  "quizzes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    lessonId: uuid("lesson_id")
+      .notNull()
+      .references(() => lessons.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    passScore: integer("pass_score").notNull(),
+    isPublished: boolean("is_published").notNull().default(false),
+    /** Shown on the public course page; one per course, kept so where quizzes are saved. */
+    isFreeSample: boolean("is_free_sample").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("quizzes_lesson_unique").on(table.lessonId),
+    check("quizzes_pass_score_check", sql`${table.passScore} between 0 and 100`),
+  ],
+);
+
+export const quizQuestions = pgTable(
+  "quiz_questions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    quizId: uuid("quiz_id")
+      .notNull()
+      .references(() => quizzes.id, { onDelete: "cascade" }),
+    prompt: text("prompt").notNull(),
+    explanation: text("explanation"),
+    orderIndex: integer("order_index").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("quiz_questions_quiz_idx").on(table.quizId, table.orderIndex)],
+);
+
+/** is_correct is the answer key: never send it to a browser before an attempt is stored. */
+export const quizOptions = pgTable(
+  "quiz_options",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    questionId: uuid("question_id")
+      .notNull()
+      .references(() => quizQuestions.id, { onDelete: "cascade" }),
+    label: text("label").notNull(),
+    text: text("text").notNull(),
+    isCorrect: boolean("is_correct").notNull().default(false),
+    orderIndex: integer("order_index").notNull(),
+  },
+  (table) => [
+    uniqueIndex("quiz_options_question_label_unique").on(table.questionId, table.label),
+    uniqueIndex("quiz_options_one_correct_unique")
+      .on(table.questionId)
+      .where(sql`${table.isCorrect}`),
+  ],
+);
+
+/**
+ * One graded submission. A classroom attempt has an enrollment; an attempt at
+ * the free sample has none, and belongs to a user or to a visitor's guest token.
+ */
+export const quizAttempts = pgTable(
+  "quiz_attempts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    quizId: uuid("quiz_id")
+      .notNull()
+      .references(() => quizzes.id, { onDelete: "cascade" }),
+    enrollmentId: uuid("enrollment_id").references(() => enrollments.id, { onDelete: "cascade" }),
+    userId: text("user_id").references(() => users.id, { onDelete: "cascade" }),
+    guestToken: text("guest_token"),
+    /** Chosen option id per question id. */
+    answers: jsonb("answers").$type<Record<string, string>>().notNull(),
+    score: integer("score").notNull(),
+    passed: boolean("passed").notNull(),
+    attemptNumber: integer("attempt_number").notNull(),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("quiz_attempts_enrollment_number_unique").on(
+      table.enrollmentId,
+      table.quizId,
+      table.attemptNumber,
+    ),
+    index("quiz_attempts_quiz_guest_idx").on(table.quizId, table.guestToken),
+    index("quiz_attempts_user_idx").on(table.userId),
+    check("quiz_attempts_score_check", sql`${table.score} between 0 and 100`),
+    check(
+      "quiz_attempts_owner_check",
+      sql`${table.userId} is not null or (${table.guestToken} is not null and ${table.enrollmentId} is null)`,
+    ),
+  ],
+);
+
+/**
+ * Issued once per enrollment and never withdrawn. Name and course title are
+ * copies from that moment, so a later rename does not change a certificate.
+ */
+export const certificates = pgTable(
+  "certificates",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    enrollmentId: uuid("enrollment_id")
+      .notNull()
+      .references(() => enrollments.id, { onDelete: "restrict" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "restrict" }),
+    /** Random and unguessable: the link is the only key to the page. */
+    certificateCode: text("certificate_code").notNull(),
+    recipientName: text("recipient_name").notNull(),
+    courseTitle: text("course_title").notNull(),
+    issuedAt: timestamp("issued_at", { withTimezone: true }).notNull(),
+  },
+  (table) => [
+    uniqueIndex("certificates_enrollment_unique").on(table.enrollmentId),
+    uniqueIndex("certificates_code_unique").on(table.certificateCode),
+  ],
+);

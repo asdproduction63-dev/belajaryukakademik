@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halaman yang sudah ada · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="tamu" data-nav="">
+<main class="w3"><section class="stack" style="padding:56px 0;gap:16px;justify-items:start"><h1 id="judul"></h1><p style="max-width:56ch">Halaman ini sudah berjalan di aplikasi dan tidak diubah oleh tahap ini, jadi tidak digambar ulang di prototipe.</p><div class="row" id="aksi"></div></section></main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+const name = params.get("nama") || "Halaman lama";
+$("#judul").textContent = name; document.title = name + " · BelajarYuk!! Akademik";
+const student = ["Masuk", "Daftar", "Beli kelas"].includes(name), admin = ["Ringkasan", "Pengguna", "Pengajar", "Transaksi", "Ubah info kelas"].includes(name);
+$("#aksi").innerHTML = student ? '<a class="btn full" href="kelas-saya.html">' + (name === "Beli kelas" ? "Lanjut seolah sudah membayar" : "Lanjut sebagai siswa") + '</a><a class="btn line full" href="detail-kelas.html">Kembali ke detail kelas</a>' : admin ? '<a class="btn" href="admin-kelas.html">Kembali ke Kelas &amp; materi</a>' : '<a class="btn" href="katalog.html">Kembali ke katalog</a>';
+</script>
+</body>
+</html>

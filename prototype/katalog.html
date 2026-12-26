@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog kelas · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="tamu" data-nav="">
+<main class="w6">
+<header class="stack" style="padding:26px 0 22px"><h1>Pilih kelas, harganya <span data-swoosh>langsung kelihatan</span></h1><p>Kelas bertanda kuis contoh bisa dicoba sebelum membeli.</p></header>
+<div class="courses">
+<article class="card course"><div class="cover"><span class="tag smp">SMP</span>Matematika<em aria-hidden="true">y = 2x + 1</em></div><div class="in"><div class="stack" style="gap:8px"><h2 style="font-size:1.1rem">Matematika SMP Kelas 8: Aljabar dan Persamaan Garis</h2><p class="row small soft"><span>8 pertemuan</span><span class="tag blue" id="tanda">Ada kuis contoh</span></p></div><div class="row between"><span class="price">Rp 149.000</span><a class="btn" href="detail-kelas.html" aria-label="Lihat kelas Matematika SMP Kelas 8">Lihat kelas</a></div></div></article>
+<article class="card course"><div class="cover sd"><span class="tag sd">SD</span>IPA</div><div class="in"><div class="stack" style="gap:8px"><h2 style="font-size:1.1rem">IPA Kelas 5: Tubuh Manusia dan Lingkungan</h2><p class="small soft">10 pertemuan</p></div><div class="row between"><span class="price">Rp 79.000</span><a class="btn line" href="halaman-lama.html?nama=Detail%20kelas%20IPA%20Kelas%205" aria-label="Lihat kelas IPA Kelas 5">Lihat kelas</a></div></div></article>
+<article class="card course"><div class="cover sd"><span class="tag sd">SD</span>Bahasa Indonesia</div><div class="in"><div class="stack" style="gap:8px"><h2 style="font-size:1.1rem">Bahasa Indonesia Kelas 4: Membaca dan Menulis</h2><p class="small soft">8 pertemuan</p></div><div class="row between"><span class="price">Rp 69.000</span><a class="btn line" href="halaman-lama.html?nama=Detail%20kelas%20Bahasa%20Indonesia%20Kelas%204" aria-label="Lihat kelas Bahasa Indonesia Kelas 4">Lihat kelas</a></div></div></article>
+</div></main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>$("#tanda").hidden = !liveQuizzes().some((n) => S.quizzes[n].sample);</script>
+</body>
+</html>

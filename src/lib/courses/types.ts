@@ -26,6 +26,8 @@ export type Course = {
   isPublished: boolean;
   createdAt: number;
   lessonCount: number;
+  /** Set for the catalog only: the course page has a free sample quiz. */
+  hasSampleQuiz?: boolean;
 };
 
 /** The syllabus is stored as one text field, topics separated by ";". */

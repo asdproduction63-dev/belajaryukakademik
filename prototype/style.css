@@ -1,0 +1,194 @@
+/* Token diambil dari DESIGN.md dan src/app/globals.css. */
+:root{
+  --bg:#fbf6ec;--paper:#fffdf8;--ink:#1f1b4d;--muted:#f3ecdd;--soft:#5b567e;
+  --indigo:#4338ca;--indigo-dark:#3730a3;--violet:#6d28d9;--tint:#e9e7fb;--violet-tint:#efe6f9;
+  --kunyit:#f6b73c;--border:#e3d8c3;--input:#8f8468;
+  --ok:#15803d;--ok-tint:#e6f3e4;--bad:#b42318;--bad-tint:#fbe9e4;
+  --r-card:20px;--r-ctl:14px;
+  --display:"Fredoka",system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding:96px 0 110px}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;line-height:1.55}
+h1,h2,h3,p,ol,ul,fieldset,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+fieldset{border:0;min-width:0}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:700}
+h2{font-size:1.3rem;font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+a{color:var(--indigo);text-underline-offset:4px}
+a[href],button,summary,select,label[for],label:has(input){cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+svg.i{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.soft{color:var(--soft)}.small{font-size:.875rem}.tiny{font-size:.78rem}.b{font-weight:600}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.num{font-variant-numeric:tabular-nums}
+
+/* Rangka halaman */
+.proto{background:var(--violet-tint);font-size:.8rem}
+.proto div{max-width:1152px;margin:auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.proto a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;white-space:nowrap}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid rgb(31 27 77/.1)}
+.top>div{max-width:1152px;margin:auto;padding:0 16px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.top img{display:block;height:40px;width:auto}
+.top nav{display:flex;align-items:center;gap:4px}
+.nav{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border-radius:var(--r-ctl);font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none}
+.nav:hover{background:rgb(31 27 77/.06)}.nav:active{background:rgb(31 27 77/.12)}
+.nav[aria-current]{color:var(--indigo)}
+.avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--indigo);color:var(--paper);font-family:var(--display);font-weight:600}
+main{width:100%;margin:0 auto;padding:8px 16px 64px;flex:1}
+.w3{max-width:768px}.w4{max-width:896px}.w6{max-width:1152px}
+.foot{background:var(--ink);color:var(--paper)}
+.foot div{max-width:1152px;margin:auto;padding:28px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;font-size:.875rem}
+.foot img{height:44px;width:auto;margin-right:auto}
+.foot a{color:var(--paper);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.foot a:hover{text-decoration:underline}.foot :focus-visible{outline-color:var(--kunyit)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.875rem;color:var(--soft);text-decoration:none}
+.back:hover{color:var(--ink);text-decoration:underline}
+
+/* Coretan tangan dari logo: satu per judul */
+.swoosh{position:relative;display:inline-block;white-space:nowrap}
+.swoosh svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.32em}
+
+/* Tombol, label, form */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:var(--r-ctl);background:var(--indigo);color:var(--paper);font:600 .95rem var(--body);text-decoration:none;box-shadow:2px 2px 0 var(--ink);transition:background-color .15s,translate .15s,box-shadow .15s}
+.btn:hover:not(:disabled){background:var(--indigo-dark)}
+.btn:active:not(:disabled){translate:2px 2px;box-shadow:none}
+.btn.line{background:var(--paper);color:var(--ink);border-color:rgb(31 27 77/.35);box-shadow:none}
+.btn.line:hover:not(:disabled){background:var(--muted);border-color:var(--ink)}
+.btn.quiet{background:none;color:var(--ink);border-color:transparent;box-shadow:none}
+.btn.quiet:hover:not(:disabled){background:rgb(31 27 77/.07)}
+.btn.danger{color:var(--bad)}
+.btn.icon{width:44px;padding:0}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.stack{display:grid;gap:12px;min-width:0}
+.tag{display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:1px 8px;border-radius:7px;background:var(--muted);font-size:.78rem;font-weight:600}
+.tag.good{background:var(--ok-tint);color:var(--ok)}
+.tag.warn{background:var(--bad-tint);color:var(--bad)}
+.tag.blue{background:var(--tint);color:#312a9e}
+.tag.smp{background:var(--violet);color:var(--paper);font-family:var(--display)}
+.tag.sd{background:var(--kunyit);font-family:var(--display)}
+.tag.sma{background:var(--indigo);color:var(--paper);font-family:var(--display)}
+.price{display:inline-block;rotate:-1deg;background:var(--kunyit);border-radius:9px;padding:2px 9px;font:700 1.05rem var(--display)}
+.price.big{font-size:1.9rem}
+.card{background:var(--paper);border:2px solid rgb(31 27 77/.1);border-radius:var(--r-card);padding:18px}
+.note{background:var(--muted);border-radius:var(--r-ctl);padding:12px 14px;font-size:.9rem}
+.note.err{background:var(--bad-tint);color:var(--bad)}
+.empty{border:2px dashed rgb(31 27 77/.25);border-radius:var(--r-card);padding:32px 20px;text-align:center;display:grid;gap:12px;justify-items:center}
+.field{display:grid;gap:6px}
+.field>label,.lab{font-size:.9rem;font-weight:600}
+input[type=text],input[type=number],textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--input);border-radius:var(--r-ctl);background:#fff;color:var(--ink);font:400 1rem/1.5 var(--body)}
+textarea{resize:vertical}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--bad);border-width:2px}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--indigo)}
+.check{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:6px 0}
+.check input{margin-top:2px}
+.meter{height:8px;border-radius:9px;background:#e8dec8;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:9px;background:var(--indigo);transition:width .3s}
+.meter.full i{background:var(--ok)}
+
+/* Daftar pertemuan */
+.list{border:2px solid rgb(31 27 77/.1);border-radius:var(--r-card);overflow:hidden;background:var(--paper)}
+.list>li+li{border-top:1px solid var(--border)}
+.item{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;color:inherit;text-decoration:none}
+a.item:hover{background:var(--muted)}a.item:active{background:var(--border)}
+a.item:focus-visible{outline-offset:-3px}
+.item>.g{flex:1;min-width:0;display:grid;gap:2px}
+.dot{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:var(--muted);font-size:.8rem;font-weight:700}
+.dot.done{background:var(--ok);color:#fff}.dot.now{background:var(--indigo);color:#fff}
+/* Kuis menempel di bawah pertemuannya, menjorok, karena memang bagian dari pertemuan itu. */
+.quizline{margin-left:42px;border-top:1px dashed var(--border);padding-left:0}
+
+/* Kuis */
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{display:grid;place-items:center;width:44px;height:44px;border:2px solid rgb(31 27 77/.25);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none}
+.jump a:hover{border-color:var(--ink)}
+.jump a.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.jump a.miss{border-color:var(--bad);color:var(--bad)}
+.q{padding:26px 0;border-top:2px solid rgb(31 27 77/.1)}
+.q legend,.q .ask{display:flex;gap:12px;padding:0;font:600 1.15rem/1.4 var(--display);margin-bottom:14px}
+/* float melepas legend dari garis tepi fieldset */
+.q legend{float:left;width:100%}.q legend~*{clear:both}
+.q .no{color:var(--indigo);min-width:1.4em}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:9px 14px;border:2px solid rgb(31 27 77/.16);border-radius:var(--r-ctl);background:var(--paper);transition:border-color .15s,background-color .15s}
+label.opt:hover{border-color:rgb(31 27 77/.5)}
+label.opt:active{background:var(--muted)}
+.opt:has(input:checked){border-color:var(--indigo);background:var(--tint)}
+.opt:has(input:focus-visible){outline:3px solid var(--indigo);outline-offset:2px}
+.opt input:focus-visible{outline:0}
+.opt .l{font:600 1rem var(--display);width:1.1em}
+.opt .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt.right{border-color:var(--ok);background:var(--ok-tint)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-tint)}
+.opt .m{display:inline-flex;gap:5px;align-items:center;font-size:.8rem;font-weight:700}
+.why{margin-top:12px;font-size:.95rem;max-width:62ch}
+.q .err{color:var(--bad);font-size:.9rem;font-weight:600;margin-bottom:10px}
+.bar{position:sticky;bottom:0;z-index:10;margin:0 -16px;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:var(--paper);border-top:2px solid var(--ink)}
+/* Nilai dilingkari seperti di kertas ulangan. */
+.result{display:grid;gap:18px;padding:12px 0 26px;align-items:center}
+.score{position:relative;width:172px;height:136px;display:grid;place-items:center;font:700 4rem/1 var(--display);color:var(--ok)}
+.score.no{color:var(--bad)}
+.score svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round}
+.score path{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s ease-out}
+@keyframes draw{from{stroke-dashoffset:1}}
+@media(min-width:600px){.result{grid-template-columns:172px 1fr;gap:28px}}
+
+/* Katalog dan detail kelas */
+.cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;aspect-ratio:5/2;padding:14px;overflow:hidden;background:var(--violet-tint);color:#4c1d95;font:700 1.6rem/1 var(--display)}
+.cover.sd{background:#fdebc4;color:#7a4a00}.cover.sma{background:#e5e4fb;color:#312a9e}
+.cover em{position:absolute;right:16px;top:50%;translate:0 -50%;rotate:-5deg;padding:9px 14px;border:2.5px solid;border-radius:9px;background:var(--paper);font-size:1.1rem;font-style:normal}
+.courses{display:grid;gap:18px}
+.course{padding:0;overflow:hidden;display:flex;flex-direction:column;transition:translate .15s,box-shadow .15s}
+.course:hover{translate:-2px -2px;box-shadow:3px 3px 0 var(--ink);border-color:var(--ink)}
+.course .in{padding:16px;display:grid;gap:10px;flex:1;align-content:space-between}
+@media(min-width:700px){.courses{grid-template-columns:repeat(3,1fr)}}
+.detail{display:grid;gap:32px}
+.buy{border-color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.trial{background:var(--violet-tint);border-radius:var(--r-card);padding:22px 18px}
+.trial .q{border-color:rgb(76 29 149/.18)}
+.two{display:grid;gap:9px}
+@media(min-width:600px){.two{grid-template-columns:1fr 1fr}.trial{padding:28px}}
+@media(min-width:1000px){.detail{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.detail aside{position:sticky;top:84px}.buybar{display:none}}
+.buybar{position:sticky;bottom:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--paper);border-top:2px solid var(--ink)}
+@media(min-width:1000px){.buybar{display:none}}
+
+/* Di detail kelas bilah harga sudah menempel di bawah, jadi tombol kirim tidak ikut menempel. */
+.trial .bar{position:static;margin:0;padding:18px 0 0;background:none;border:0}
+
+/* Admin */
+.admin{display:grid;gap:24px}
+.side{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--border)}
+.side a{flex:none;font-size:.875rem;font-weight:500;color:var(--soft);border-radius:0;border-bottom:3px solid transparent}
+.side a[aria-current]{color:var(--indigo);border-color:var(--indigo);font-weight:700}
+@media(min-width:1000px){.admin{grid-template-columns:200px minmax(0,1fr);align-items:start}.side{flex-direction:column;border:0;position:sticky;top:84px}.side a,.side a[aria-current]{border:0;border-radius:var(--r-ctl)}.side a[aria-current]{background:var(--tint)}}
+.arow{display:grid;gap:12px;padding:14px 16px}
+@media(min-width:700px){.arow{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.key{display:grid;grid-template-columns:auto 1.2em 1fr;gap:10px;align-items:center}
+.key .r{display:grid;place-items:center;width:44px;height:44px;margin:0 -10px}
+
+/* Sertifikat */
+.cert{position:relative;background:var(--paper);border:3px solid var(--ink);border-radius:var(--r-card);padding:36px 22px;display:grid;gap:26px;overflow-wrap:anywhere}
+.cert .logo{height:58px;width:auto}
+.cert .who{font:700 clamp(2.1rem,9vw,4rem)/1.1 var(--display)}
+.cert .swoosh{white-space:normal}
+.cert .what{font:600 clamp(1.25rem,4.5vw,1.8rem)/1.25 var(--display);color:var(--violet)}
+.cert dl{display:flex;flex-wrap:wrap;gap:14px 44px;margin:0;padding-top:18px;border-top:2px solid var(--border)}
+.cert dt{font-size:.85rem;color:var(--soft)}.cert dd{margin:0;font-weight:700}
+@media(min-width:800px){.cert{aspect-ratio:297/210;padding:56px 64px;align-content:space-between}.cert .logo{height:78px}}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:40;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:var(--r-ctl);font-weight:600;font-size:.9rem;max-width:calc(100vw - 32px);width:max-content}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .proto,.top,.foot,.noprint,.toast{display:none!important}
+  html,body{background:#fff}main{max-width:none;padding:0}
+  .cert{width:100%;height:188mm;aspect-ratio:auto;padding:16mm 18mm;align-content:space-between;break-inside:avoid}
+  .cert .logo{height:22mm}.cert .who{font-size:44pt}.cert .what{font-size:21pt}
+}
+@media(max-width:460px){.top img{height:32px}.nav svg{display:none}.nav{padding:0 7px;font-size:.88rem}.full{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

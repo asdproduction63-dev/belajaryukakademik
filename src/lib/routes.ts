@@ -19,6 +19,10 @@ export const routes = {
   learnLesson: (slug: string, order: number) => `/belajar/${slug}/${order}`,
   /** The live room of a lesson (video call inside the site). */
   liveRoom: (slug: string, order: number) => `/belajar/${slug}/${order}/live`,
+  /** The quiz of a lesson, for owners of the course. */
+  learnQuiz: (slug: string, order: number) => `/belajar/${slug}/${order}/kuis`,
+  /** A certificate by its random code; anyone with the link may open it. */
+  certificate: (code: string) => `/sertifikat/${code}`,
   /** Account: profile, and below it the purchase history. */
   account: "/akun",
   accountHistory: "/akun/riwayat",
@@ -30,6 +34,8 @@ export const routes = {
   adminCourseNew: "/admin/kelas/baru",
   adminCourseEdit: (id: string) => `/admin/kelas/${id}/ubah`,
   adminCourseLessons: (id: string) => `/admin/kelas/${id}/materi`,
+  adminLessonQuiz: (courseId: string, lessonId: string) =>
+    `/admin/kelas/${courseId}/materi/${lessonId}/kuis`,
   adminUsers: "/admin/pengguna",
   adminUserNew: "/admin/pengguna/baru",
   adminTeachers: "/admin/pengajar",

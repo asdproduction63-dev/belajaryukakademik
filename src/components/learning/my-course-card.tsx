@@ -34,7 +34,7 @@ export function MyCourseCard({
   /** Sits under a subject heading inside a level section. */
   grouped?: boolean;
 }) {
-  const { course, completedLessons, isNew, nextLive, latestRecording, recordingCount } = item;
+  const { course, completedLessons, isNew, nextLive, latestRecording, recordingCount, certificate } = item;
   const Title = grouped ? "h4" : "h3";
   const total = course.lessonCount;
   const done = total > 0 && completedLessons >= total;
@@ -127,6 +127,36 @@ export function MyCourseCard({
             completed={completedLessons}
             total={total}
           />
+        )}
+        {certificate.quizCount > 0 && (
+          <ProgressBar
+            label={`Kuis lulus ${course.title}`}
+            completed={certificate.passedQuizCount}
+            total={certificate.quizCount}
+            unit="kuis lulus"
+          />
+        )}
+        {certificate.code ? (
+          <Link
+            href={routes.certificate(certificate.code)}
+            aria-label={`Buka sertifikat: ${course.title}`}
+            className={buttonVariants({ variant: "outline", className: action })}
+          >
+            Buka sertifikat
+          </Link>
+        ) : (
+          certificate.quizCount > 0 && (
+            <p className="text-sm">
+              <span className="font-semibold">Sertifikat belum terbit.</span>{" "}
+              <Link
+                href={routes.learn(course.slug)}
+                aria-label={`Lihat syarat sertifikat: ${course.title}`}
+                className="-my-3 inline-block py-3 font-medium text-primary underline underline-offset-4"
+              >
+                Lihat yang belum
+              </Link>
+            </p>
+          )
         )}
 
         <p className="text-xs text-muted-foreground">

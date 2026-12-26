@@ -4,6 +4,8 @@ import { redirect } from "next/navigation";
 
 import { AuthShell } from "@/components/auth/auth-shell";
 import { SignInForm } from "@/components/auth/sign-in-form";
+import { SignUpForm } from "@/components/auth/sign-up-form";
+import { needsFirstAdmin } from "@/lib/auth/first-admin";
 import { getSessionUser } from "@/lib/auth/session";
 import { safeRedirect } from "@/lib/auth/redirect";
 import { routes } from "@/lib/routes";
@@ -15,7 +17,8 @@ export const metadata: Metadata = {
 
 /**
  * Admin sign-in, then back to `?redirect=` (only inside the panel). An admin
- * already signed in goes there at once; a student sees the form.
+ * already signed in goes there at once; a student sees the form. While no
+ * account exists at all, it creates the first admin instead.
  */
 export default async function AdminSignInPage({
   searchParams,
@@ -27,6 +30,18 @@ export default async function AdminSignInPage({
   const redirectTo = inPanel ? wanted : routes.admin;
   const user = await getSessionUser();
   if (user?.role === "admin") redirect(redirectTo);
+
+  if (!user && (await needsFirstAdmin())) {
+    return (
+      <AuthShell
+        title="Buat admin pertama"
+        description="Situs ini belum punya akun. Akun yang kamu buat di sini menjadi admin, dan formulir ini tertutup sesudahnya."
+        footer={null}
+      >
+        <SignUpForm redirectTo={redirectTo} variant="admin" />
+      </AuthShell>
+    );
+  }
 
   return (
     <AuthShell

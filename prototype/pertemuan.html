@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pertemuan · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="siswa" data-nav="kelas-saya">
+<main class="w3">
+<a class="back" href="ruang-belajar.html"><i data-icon="back"></i>Ruang belajar</a>
+<header class="stack" style="margin:8px 0 22px;gap:6px"><p class="small soft" id="urut"></p><h1 id="judul"></h1></header>
+<section><h2>Materi</h2><p id="materi" style="white-space:pre-line;max-width:64ch;margin-top:8px"></p></section>
+<section id="kuis" style="margin-top:28px"></section>
+<div id="selesai" style="margin-top:22px" aria-live="polite"></div>
+<nav class="row between" id="nav" aria-label="Pertemuan lain" style="margin-top:28px;border-top:1px solid var(--border);padding-top:20px"></nav>
+</main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+const total = DATA.lessons.length, n = Math.min(total, Math.max(1, Number(params.get("n")) || 7)), l = DATA.lessons[n - 1];
+document.title = l.title + " · BelajarYuk!! Akademik";
+$("#urut").textContent = "Pertemuan " + n + " dari " + total;
+$("#judul").textContent = l.title;
+$("#materi").textContent = l.text;
+const q = S.quizzes[n];
+if (q?.published) {
+  const tries = S.attempts[n] ?? [];
+  $("#kuis").innerHTML = '<div class="card stack"><h2>' + esc(q.title) + '</h2><p>' + q.questions.length + ' soal pilihan ganda. Lulus dengan nilai minimal ' + q.pass + '. Boleh diulang.</p>' +
+    (tries.length ? '<p class="small ' + (passed(n) ? "ok" : "bad") + ' b">' + (passed(n) ? "Sudah lulus" : "Belum lulus") + ', nilai terbaik ' + best(n) + ' dari ' + tries.length + ' percobaan.</p>' : '') +
+    '<div><a class="btn full ' + (passed(n) ? "line" : "") + '" href="kuis.html?n=' + n + '">' + (passed(n) ? "Kerjakan lagi" : tries.length ? "Ulangi Kuis" : "Mulai Kuis") + '</a></div></div>';
+}
+function done() {
+  const d = S.done.includes(n);
+  $("#selesai").innerHTML = (d ? '<div class="row"><p class="ok b row">' + icon("check") + 'Pertemuan ini sudah selesai</p><button class="btn quiet" type="button">Batalkan</button></div>' : '<button class="btn line full" type="button">' + icon("check") + 'Tandai pertemuan selesai</button>') +
+    (S.issued ? '<p class="note" style="margin-top:12px"><b>Sertifikatmu sudah terbit.</b> <a href="sertifikat.html?kode=' + DATA.code + '">Buka sertifikat</a></p>' : '');
+  $("#selesai button").onclick = () => { S.done = d ? S.done.filter((x) => x !== n) : [...S.done, n].sort((a, b) => a - b); save(); issue(); done(); $("#selesai button").focus(); };
+}
+done();
+$("#nav").innerHTML = (n > 1 ? '<a class="btn quiet" href="?n=' + (n - 1) + '">' + icon("back") + 'Sebelumnya</a>' : '<span></span>') + (n < total ? '<a class="btn line" href="?n=' + (n + 1) + '">Berikutnya' + icon("right") + '</a>' : '<a class="btn line" href="ruang-belajar.html">Kembali ke ruang belajar</a>');
+</script>
+</body>
+</html>

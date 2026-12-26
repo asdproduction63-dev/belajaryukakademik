@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuis · BelajarYuk!! Akademik</title>
+<link rel="icon" href="../public/brand/ikon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-role="siswa" data-nav="kelas-saya">
+<main class="w3" style="padding-bottom:0">
+<a class="back" id="kembali" href="ruang-belajar.html"><i data-icon="back"></i><span>Kembali ke pertemuan</span></a>
+<header class="stack" style="margin:8px 0 20px"><h1 id="judul"></h1><p id="info"></p><div id="riwayat"></div></header>
+<div id="kuis"></div>
+</main>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script>
+const n = Number(params.get("n")) || 7, q = S.quizzes[n];
+if (!q?.published) {
+  $("#judul").textContent = "Kuis ini belum tersedia";
+  $("#info").textContent = "Pengajar belum menerbitkan kuis untuk pertemuan ini. Kamu tetap bisa membaca materinya.";
+  $("#kuis").innerHTML = '<p style="padding-bottom:48px"><a class="btn" href="ruang-belajar.html">Kembali ke ruang belajar</a></p>';
+} else {
+  document.title = q.title + " · BelajarYuk!! Akademik";
+  $("#kembali").href = "pertemuan.html?n=" + n;
+  $("#judul").textContent = q.title;
+  $("#info").textContent = q.questions.length + " soal. Lulus dengan nilai minimal " + q.pass + ". Tidak ada batas waktu.";
+  const history = () => {
+    const t = S.attempts[n] ?? [];
+    $("#riwayat").innerHTML = t.length ? '<details class="small"><summary class="b" style="min-height:44px;display:list-item;padding:10px 0">Riwayat ' + t.length + ' percobaan</summary><ol>' + t.map((s, i) => '<li class="num">Percobaan ' + (i + 1) + ': nilai ' + s + ', <span class="' + (s >= q.pass ? 'ok">lulus' : 'bad">belum lulus') + '</span></li>').join("") + '</ol></details>' : "";
+  };
+  history();
+  let fresh = false;
+  mountQuiz($("#kuis"), { quiz: q, questions: q.questions, failFirst: params.has("gagal"),
+    onResult(score) { (S.attempts[n] ??= []).push(score); save(); fresh = issue(); history(); },
+    after(score, ok) {
+      if (!ok) return '<p>Baca pembahasan di bawah, lalu ulangi. Nilai percobaan ini tetap tercatat.</p><div class="row"><button class="btn full" type="button" data-retry>' + icon("retry") + 'Ulangi Kuis</button><a class="btn line full" href="pertemuan.html?n=' + n + '">Baca materi lagi</a></div>';
+      const need = !S.done.includes(n);
+      return (fresh ? '<p class="b ok">Semua syarat terpenuhi. Sertifikatmu baru saja terbit!</p>' : need ? '<p>Jangan lupa tandai pertemuan ini selesai.</p>' : '') + '<div class="row"><a class="btn full" href="' + (S.issued ? 'sertifikat.html?kode=' + DATA.code + '">Buka sertifikat' : need ? 'pertemuan.html?n=' + n + '">Kembali ke pertemuan' : 'ruang-belajar.html">Lanjut belajar') + '</a><button class="btn line full" type="button" data-retry>Ulangi Kuis</button></div>';
+    } });
+}
+</script>
+</body>
+</html>
