@@ -2,6 +2,7 @@ import { MapPin, MessageCircle, MonitorPlay } from "lucide-react";
 import type { Metadata } from "next";
 
 import { Swoosh } from "@/components/brand/swoosh";
+import { BandTitle, PageBand } from "@/components/page-band";
 import { buttonVariants } from "@/components/ui/button";
 import {
   OTHER_PROGRAMS,
@@ -34,7 +35,7 @@ const TONE: Record<string, { tint: string; ink: string; solid: string }> = {
 export default function OtherProgramsPage() {
   return (
     <main className="flex-1">
-      <section className="mx-auto w-full max-w-6xl px-4 pt-8 pb-8 sm:pt-14 sm:pb-12">
+      <PageBand>
         {PROGRAMS_ARE_DRAFT && (
           <p
             role="note"
@@ -45,10 +46,10 @@ export default function OtherProgramsPage() {
             dibagikan.
           </p>
         )}
-        <h1 className="max-w-3xl text-[2.2rem] leading-[1.05] font-bold text-balance sm:text-5xl">
+        <BandTitle>
           BelajarYuk!! juga ada untuk <Swoosh>ngaji</Swoosh> dan belajar agama.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        </BandTitle>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/90 sm:text-lg">
           Selain kelas sekolah SD sampai SMA, ada dua program lain. Keduanya bisa
           diikuti offline di tempat belajar, atau online dari rumah.
         </p>
@@ -57,13 +58,13 @@ export default function OtherProgramsPage() {
             <a
               key={program.id}
               href={`#${program.id}`}
-              className={buttonVariants({ variant: "outline", className: "h-11 px-4" })}
+              className={buttonVariants({ variant: "outline", className: "h-11 px-4 text-foreground" })}
             >
               {program.name}
             </a>
           ))}
         </nav>
-      </section>
+      </PageBand>
 
       {OTHER_PROGRAMS.map((program, index) => (
         <ProgramSection key={program.id} program={program} flip={index % 2 === 1} />
@@ -81,11 +82,11 @@ function ProgramSection({ program, flip }: { program: OtherProgram; flip: boolea
     <section
       id={program.id}
       aria-labelledby={`${program.id}-heading`}
-      className={cn("scroll-mt-20 border-t-2 border-foreground/10", flip ? "bg-background" : "bg-paper")}
+      className={cn("scroll-mt-20 not-first-of-type:border-t-2 border-foreground", flip ? "bg-background" : "bg-paper")}
     >
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
         <div className={cn("flex flex-col gap-5", flip && "lg:order-2")}>
-          <div className={cn("flex aspect-[16/9] items-center justify-center rounded-2xl border-2 border-foreground p-6", tone.tint, tone.ink)}>
+          <div className={cn("flex aspect-[16/9] items-center justify-center rounded-3xl border-2 border-foreground p-6", tone.tint, tone.ink)}>
             <ProgramArt id={program.id} />
           </div>
           <div>

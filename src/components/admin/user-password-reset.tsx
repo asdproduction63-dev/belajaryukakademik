@@ -97,7 +97,7 @@ export function UserPasswordReset({
                   Berikan kata sandi ini ke {name}. Setelah ditutup, kata sandinya tidak bisa dilihat lagi.
                 </DialogDescription>
               </DialogHeader>
-              <p className="rounded-lg border-2 border-foreground/10 bg-muted px-3 py-2.5 font-mono text-lg break-all select-all">
+              <p className="rounded-lg border-2 border-foreground/15 bg-muted px-3 py-2.5 font-mono text-lg break-all select-all">
                 {password}
               </p>
               {error && <p role="alert" className="text-sm text-destructive">{error}</p>}

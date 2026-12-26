@@ -150,7 +150,7 @@ export function LessonManager({
               />
             </li>
           ) : (
-            <li key={lesson.id} className="flex flex-col gap-3 rounded-2xl p-3 border-2 border-foreground/10 sm:flex-row sm:items-center sm:gap-4">
+            <li key={lesson.id} className="flex flex-col gap-3 rounded-2xl p-3 border-2 border-foreground/15 sm:flex-row sm:items-center sm:gap-4 bg-card">
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold tabular-nums">
                   {index + 1}
@@ -327,7 +327,7 @@ function LessonEditor({
     <form noValidate onSubmit={submit} aria-label={heading} className="flex flex-col gap-4 rounded-2xl bg-muted/40 p-4 ring-2 ring-primary/40">
       <h2 className="font-semibold">{heading}</h2>
       <FormField label="Judul pertemuan" name="title" value={values.title} onChange={onText("title")} error={errors.title} autoFocus />
-      <fieldset className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 bg-paper p-3">
+      <fieldset className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/15 bg-paper p-3">
         <legend className="px-1 text-sm font-semibold">Pertemuan live</legend>
         <div role="radiogroup" aria-label="Tempat pertemuan live" className="flex flex-col gap-1 sm:flex-row sm:gap-5">
           {([

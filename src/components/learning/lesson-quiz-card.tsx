@@ -11,7 +11,7 @@ export function LessonQuizCard({ slug, quiz }: { slug: string; quiz: QuizSummary
   return (
     <section
       aria-labelledby="lesson-quiz-heading"
-      className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 bg-paper p-4 sm:p-5"
+      className="flex flex-col gap-3 rounded-2xl border-2 border-foreground bg-paper p-4 sm:p-5"
     >
       <h2 id="lesson-quiz-heading" className="text-lg font-semibold">
         {quiz.title}

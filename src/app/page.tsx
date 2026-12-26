@@ -4,10 +4,9 @@ import { Suspense } from "react";
 import { Sparkle, Swoosh } from "@/components/brand/swoosh";
 import { CatalogEmptyState } from "@/components/course/catalog-empty-state";
 import { CourseCatalog } from "@/components/course/course-catalog";
-import { CourseGrid } from "@/components/course/course-grid";
+import { CourseDeck } from "@/components/course/course-grid";
 import { LiveSessions } from "@/components/course/live-sessions";
 import { CourseThumbnail } from "@/components/course/course-thumbnail";
-import { LEVEL_STYLE } from "@/components/course/level-badge";
 import { PriceTag } from "@/components/course/price-tag";
 import { FILTER_PARAM } from "@/lib/courses/filters";
 import { getPreviewSummary, getPublishedCourses } from "@/lib/courses/queries";
@@ -17,6 +16,13 @@ import { formatRupiah } from "@/lib/format";
 import { LEVELS, type Course, type Level } from "@/lib/courses/types";
 import { PAYMENT_WINDOW_MINUTES } from "@/lib/payments/types";
 import { cn } from "@/lib/utils";
+
+/** SMA is indigo everywhere else; on the indigo band its card flips to paper with indigo ink. */
+const LEVEL_CARD: Record<Level, string> = {
+  SD: "bg-kunyit text-kunyit-foreground",
+  SMP: "bg-violet text-paper",
+  SMA: "bg-paper text-primary",
+};
 
 const LEVEL_NOTE: Record<Level, string> = {
   SD: "Kelas 1 sampai 6",
@@ -51,69 +57,22 @@ export default async function CatalogPage() {
 
   return (
     <main className="flex-1">
-      {/* Opening: the promise on the left, the three doors (levels) on the right. */}
-      <section className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-8 pb-10 sm:pt-14 sm:pb-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-12">
-        <div className="relative">
-          <Sparkle className="absolute -top-3 right-2 size-7 text-violet sm:-top-5 sm:right-10 sm:size-9" />
-          <h1 className="text-[2.35rem] leading-[1.02] font-bold text-balance sm:text-6xl">
-            Kelas SD, SMP, SMA dengan harga yang{" "}
-            <Swoosh>jelas</Swoosh> dari awal.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Pilih kelas, lihat harganya, bayar lewat QRIS, transfer bank, atau
-            kartu. Belajarnya live di Ruang BelajarYuk pada situs ini, atau
-            lewat Zoom dan Google Meet, dan rekaman setiap pertemuan bisa kamu
-            putar ulang.
-          </p>
-          {hasFree && (
-            <p className="mt-3 max-w-xl text-sm font-medium text-foreground">
-              Ragu dulu?{" "}
-              <a href="#gratis" className="text-primary underline underline-offset-4 hover:decoration-2">
-                Coba kelas dan pertemuan gratisnya
-              </a>{" "}
-              sebelum membeli.
-            </p>
+      <Opening levels={levels} hasFree={hasFree} />
+
+      <section id="katalog" aria-labelledby="catalog-heading" className="scroll-mt-16">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:pt-14 sm:pb-16">
+          <h2 id="catalog-heading" className="mb-5 text-3xl font-bold sm:text-4xl">
+            Geser, pilih <Swoosh>kelasmu</Swoosh>.
+          </h2>
+          {courses.length === 0 ? (
+            <CatalogEmptyState />
+          ) : (
+            // Filters read the URL on the client; the prerendered fallback is the full deck.
+            <Suspense fallback={<CourseDeck courses={courses} label="Kartu kelas" />}>
+              <CourseCatalog courses={courses} />
+            </Suspense>
           )}
         </div>
-
-        <nav aria-label="Pilih jenjang" className="flex flex-col gap-3">
-          {levels.map(({ level, count, from }, index) => (
-            <Link
-              key={level}
-              href={`/?${FILTER_PARAM.level}=${level}#katalog`}
-              aria-label={`${level}, ${LEVEL_NOTE[level]}: ${count} kelas${from !== null ? `, mulai ${from === 0 ? "gratis" : formatRupiah(from)}` : ""}`}
-              className={cn(
-                "group flex items-center gap-4 rounded-2xl border-2 border-foreground bg-paper p-3 pr-4 transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-sticker focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none sm:p-4",
-                // A slight stagger, like cards laid on a desk.
-                index === 1 && "lg:ml-8",
-                index === 2 && "lg:ml-3",
-              )}
-            >
-              <span
-                className={cn(
-                  "flex h-14 w-16 shrink-0 items-center justify-center rounded-2xl font-display text-2xl font-bold sm:h-16 sm:w-20 sm:text-3xl",
-                  LEVEL_STYLE[level].solid,
-                )}
-              >
-                {level}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="font-display text-lg leading-tight font-semibold">
-                  {LEVEL_NOTE[level]}
-                </span>
-                <span className="text-sm text-muted-foreground">
-                  {count > 0 ? `${count} kelas` : "Belum ada kelas"}
-                </span>
-              </span>
-              {from !== null && (
-                <span className="flex shrink-0 flex-col items-end text-right">
-                  <span className="text-xs text-muted-foreground">mulai</span>
-                  <PriceTag amount={from} className="font-display text-base sm:text-lg" />
-                </span>
-              )}
-            </Link>
-          ))}
-        </nav>
       </section>
 
       {/* Request-time: which sessions are live depends on the clock. */}
@@ -123,29 +82,78 @@ export default async function CatalogPage() {
 
       {hasFree && <FreeToTry freeCourses={freeCourses} previewCourses={previewCourses} />}
 
-      <section
-        id="katalog"
-        aria-labelledby="catalog-heading"
-        className="scroll-mt-20 border-y-2 border-foreground/10 bg-paper"
-      >
-        <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
-          <h2 id="catalog-heading" className="mb-5 text-3xl font-bold sm:text-4xl">
-            Semua kelas
-          </h2>
-          {courses.length === 0 ? (
-            <CatalogEmptyState />
-          ) : (
-            // Filters read the URL on the client; the prerendered fallback is the full list.
-            <Suspense fallback={<CourseGrid courses={courses} />}>
-              <CourseCatalog courses={courses} />
-            </Suspense>
-          )}
-        </div>
-      </section>
-
       <HowBuyingWorks />
       <MoreFromUs />
     </main>
+  );
+}
+
+/**
+ * The promise, and the three levels as a hand of cards. Each card opens the
+ * deck below on its level, so the first tap already narrows the choice.
+ */
+function Opening({ levels, hasFree }: { levels: ReturnType<typeof levelSummary>; hasFree: boolean }) {
+  return (
+    <section className="band-indigo overflow-hidden border-b-2 border-foreground bg-primary text-paper">
+      <div className="mx-auto grid w-full max-w-6xl gap-9 px-4 pt-9 pb-12 sm:pt-14 sm:pb-16 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10">
+        <div className="min-w-0">
+          <h1 className="text-[2.6rem] leading-[1.02] font-bold text-balance sm:text-6xl lg:text-[4.1rem]">
+            Kelas SD, SMP, SMA dengan harga yang <Swoosh>jelas</Swoosh> dari awal.
+          </h1>
+          <p className="mt-6 max-w-xl leading-relaxed text-paper/90 sm:text-lg">
+            Belajar live di Ruang BelajarYuk, Zoom, atau Google Meet, dan putar ulang rekamannya kapan saja. Bayar
+            lewat QRIS, transfer bank, atau kartu.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href="#katalog"
+              className="inline-flex h-12 items-center rounded-xl border-2 border-foreground bg-paper px-5 font-semibold text-foreground shadow-sticker transition-[translate,box-shadow] hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-paper focus-visible:outline-none active:translate-px active:shadow-none"
+            >
+              Pilih kelas
+            </a>
+            {hasFree && (
+              <a
+                href="#gratis"
+                className="inline-flex min-h-12 items-center rounded-md font-semibold underline underline-offset-4 hover:decoration-2 focus-visible:ring-3 focus-visible:ring-paper focus-visible:outline-none"
+              >
+                Coba yang gratis dulu
+              </a>
+            )}
+          </div>
+        </div>
+
+        <nav aria-label="Pilih jenjang" className="relative mx-auto flex w-full max-w-md min-w-0 justify-center gap-1 px-2 pt-3 pb-2">
+          <Sparkle className="absolute -top-4 right-1 size-8 text-[#c4b5fd] sm:size-10" />
+          {levels.map(({ level, count, from }, index) => (
+            <Link
+              key={level}
+              href={`/?${FILTER_PARAM.level}=${level}#katalog`}
+              aria-label={`${level}, ${LEVEL_NOTE[level]}: ${count} kelas${from !== null ? `, mulai ${from === 0 ? "gratis" : formatRupiah(from)}` : ""}`}
+              className={cn(
+                "relative flex aspect-[5/8] w-[32%] flex-col justify-between rounded-2xl border-2 border-foreground p-2.5 outline-4 -outline-offset-6 outline-paper transition-[translate,rotate] duration-300 hover:z-10 hover:-translate-y-3 hover:rotate-0 focus-visible:z-10 focus-visible:-translate-y-3 focus-visible:rotate-0 focus-visible:ring-4 focus-visible:ring-paper sm:rounded-3xl sm:p-4",
+                LEVEL_CARD[level],
+                index === 0 && "-rotate-6 translate-y-3",
+                index === 1 && "z-[1]",
+                index === 2 && "rotate-6 translate-y-3",
+              )}
+            >
+              <span className="p-1 font-display text-3xl leading-none font-bold sm:text-[2.75rem]">{level}</span>
+              <span className="flex flex-col gap-1 p-1">
+                <span className="text-xs leading-tight font-medium sm:text-sm">{LEVEL_NOTE[level]}</span>
+                {from !== null ? (
+                  <span className="flex flex-col">
+                    <span className="text-xs">{count} kelas, mulai</span>
+                    <PriceTag amount={from} className="font-display text-base leading-tight sm:text-xl" />
+                  </span>
+                ) : (
+                  <span className="text-xs">Belum ada kelas</span>
+                )}
+              </span>
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </section>
   );
 }
 
@@ -164,24 +172,25 @@ function FreeToTry({
   previewCourses: { course: Course; count: number; firstOrder: number }[];
 }) {
   return (
-    <section id="gratis" aria-labelledby="free-heading" className="scroll-mt-20 border-t-2 border-foreground/10">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
-        <div className="mb-6 flex flex-col gap-2 sm:mb-8">
+    <section id="gratis" aria-labelledby="free-heading" className="scroll-mt-16 border-y-2 border-foreground bg-secondary">
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:py-16 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
+        <div className="flex flex-col gap-3 lg:sticky lg:top-24 lg:self-start">
           <h2 id="free-heading" className="text-3xl font-bold sm:text-4xl">
             Coba dulu, <Swoosh>gratis</Swoosh>.
           </h2>
-          <p className="max-w-2xl text-muted-foreground">
+          <p className="max-w-2xl leading-relaxed">
             Tanpa bayar dan tanpa kartu. Kelas gratis cukup daftar akun; pertemuan
             pratinjau bahkan bisa dibuka tanpa akun.
           </p>
         </div>
 
+        <div className="flex min-w-0 flex-col gap-10">
         {freeCourses.length > 0 && (
-          <div className="mb-10">
+          <div>
             <h3 className="mb-3 font-display text-xl font-semibold">
               Kelas gratis penuh · {freeCourses.length} kelas
             </h3>
-            <CourseGrid courses={freeCourses} />
+            <CourseDeck courses={freeCourses} label="Kelas gratis" />
           </div>
         )}
 
@@ -190,14 +199,14 @@ function FreeToTry({
             <h3 className="mb-3 font-display text-xl font-semibold">
               Pertemuan gratis dari kelas berbayar
             </h3>
-            <ul className="grid gap-3 md:grid-cols-2">
+            <ul className="overflow-hidden rounded-3xl border-2 border-foreground bg-card">
               {previewCourses.slice(0, PREVIEW_ROWS).map(({ course, count, firstOrder }) => (
-                <li key={course.id} className="flex">
+                <li key={course.id} className="border-foreground/12 not-first:border-t-2">
                   <Link
                     href={routes.previewLesson(course.slug, firstOrder)}
-                    className="group flex w-full items-center gap-3 rounded-2xl border-2 border-foreground/12 bg-card p-3 pr-4 transition-[border-color,box-shadow,translate] hover:-translate-y-0.5 hover:border-foreground hover:shadow-sticker focus-visible:border-foreground focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
+                    className="group flex w-full items-center gap-4 p-3 pr-4 transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset sm:pr-5"
                   >
-                    <CourseThumbnail course={course} className="w-24 shrink-0 rounded-xl sm:w-28" />
+                    <CourseThumbnail course={course} className="aspect-[6/5] w-24 shrink-0 rounded-xl sm:aspect-[16/9] sm:w-40" />
                     <span className="flex min-w-0 flex-1 flex-col gap-1">
                       <span className="line-clamp-2 leading-snug font-semibold">{course.title}</span>
                       <span className="text-sm text-muted-foreground">
@@ -212,13 +221,14 @@ function FreeToTry({
               ))}
             </ul>
             {previewCourses.length > PREVIEW_ROWS && (
-              <p className="mt-3 text-sm text-muted-foreground">
+              <p className="mt-3 text-sm">
                 Masih ada {previewCourses.length - PREVIEW_ROWS} kelas lain dengan
-                pertemuan gratis. Buka kelasnya dari katalog di bawah.
+                pertemuan gratis. Buka kelasnya dari kartu di atas.
               </p>
             )}
           </div>
         )}
+        </div>
       </div>
     </section>
   );
@@ -227,7 +237,7 @@ function FreeToTry({
 /** The rest of BelajarYuk!!: who teaches, and the other programs. */
 function MoreFromUs() {
   return (
-    <section aria-label="Lainnya dari BelajarYuk!!" className="border-t-2 border-foreground/10 bg-paper">
+    <section aria-label="Lainnya dari BelajarYuk!!" className="border-t-2 border-foreground bg-paper">
       <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-10 sm:py-12 md:grid-cols-2">
         <Link
           href={routes.teachers}

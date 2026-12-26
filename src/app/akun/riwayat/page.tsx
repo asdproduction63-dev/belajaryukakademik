@@ -51,7 +51,7 @@ export default async function HistoryPage() {
   return (
     <section aria-labelledby="history-heading" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="history-heading" className="text-lg font-semibold">
+        <h2 id="history-heading" className="text-2xl font-bold">
           Riwayat transaksi
         </h2>
         <p className="text-sm text-muted-foreground">

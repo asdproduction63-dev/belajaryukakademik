@@ -2,6 +2,7 @@ import { CalendarClock, Radio } from "lucide-react";
 import Link from "next/link";
 import { connection } from "next/server";
 
+import { CardRail } from "@/components/ui/card-rail";
 import { getLiveBoard, type ScheduledSession } from "@/lib/courses/queries";
 import { formatSchedule } from "@/lib/meetings";
 import { routes } from "@/lib/routes";
@@ -32,7 +33,7 @@ export async function LiveSessions() {
   if (shown.length === 0) return null;
 
   return (
-    <section id="live" aria-labelledby="live-heading" className="scroll-mt-20 border-t-2 border-foreground/10">
+    <section id="live" aria-labelledby="live-heading" className="scroll-mt-16 border-t-2 border-foreground bg-paper">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
         <div className="mb-6 flex flex-col gap-2 sm:mb-8">
           <p
@@ -43,7 +44,6 @@ export async function LiveSessions() {
           >
             {isLive ? (
               <span aria-hidden className="relative flex size-2.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-destructive opacity-70" />
                 <span className="relative inline-flex size-2.5 rounded-full bg-destructive" />
               </span>
             ) : (
@@ -61,13 +61,11 @@ export async function LiveSessions() {
           </p>
         </div>
 
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <CardRail label={isLive ? "Kelas yang sedang live" : "Jadwal live berikutnya"} unit="sesi" itemClassName="w-[76vw] max-w-[21rem] sm:w-[21rem]">
           {shown.map((session) => (
-            <li key={`${session.course.id}-${session.orderIndex}`} className="flex">
-              <SessionCard session={session} now={now} isLive={isLive} />
-            </li>
+            <SessionCard key={`${session.course.id}-${session.orderIndex}`} session={session} now={now} isLive={isLive} />
           ))}
-        </ul>
+        </CardRail>
 
         {isLive && live.length > MAX_CARDS && (
           <p className="mt-3 text-sm text-muted-foreground">
@@ -87,7 +85,7 @@ function SessionCard({ session, now, isLive }: { session: ScheduledSession; now:
   return (
     <Link
       href={routes.course(course.slug)}
-      className="group flex w-full flex-col overflow-hidden rounded-2xl border-2 border-foreground bg-card transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-sticker focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
+      className="group flex w-full flex-col overflow-hidden rounded-3xl border-2 border-foreground bg-card transition-[box-shadow,translate] hover:-translate-y-0.5 hover:shadow-sticker focus-visible:ring-3 focus-visible:ring-ring/40 focus-visible:outline-none active:translate-y-0 active:shadow-none"
     >
       <div className="relative">
         <CourseThumbnail course={course} className="border-b-2 border-foreground" />

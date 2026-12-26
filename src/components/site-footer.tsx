@@ -14,7 +14,7 @@ const BANKS = ["BCA", "BNI", "BRI", "Mandiri", "Permata"];
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-foreground text-paper print:hidden">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[1.4fr_1fr_1.2fr] sm:gap-10 sm:py-12">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.3fr_1fr] sm:gap-10 sm:py-12">
         <div className="flex flex-col gap-3">
           <LogoLink tone="gelap" className="self-start" />
           <p className="max-w-xs text-sm leading-relaxed text-paper/80">
@@ -24,9 +24,9 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav aria-label="Halaman" className="flex flex-col gap-1 text-sm">
-          <p className="mb-1 font-display text-base font-semibold">Jelajahi</p>
-          <FooterLink href={routes.catalog}>Katalog kelas</FooterLink>
+        <nav aria-label="Halaman" className="grid grid-cols-2 content-start gap-x-6 gap-y-1 text-sm">
+          <p className="col-span-2 mb-1 font-display text-base font-semibold">Jelajahi</p>
+          <FooterLink href={routes.catalogSection}>Katalog kelas</FooterLink>
           <FooterLink href={routes.freeSection}>Kelas gratis</FooterLink>
           <FooterLink href={routes.teachers}>Pengajar</FooterLink>
           <FooterLink href={routes.otherPrograms}>Agama, Tahsin &amp; Tahfidz</FooterLink>

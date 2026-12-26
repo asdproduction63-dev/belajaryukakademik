@@ -16,8 +16,8 @@ const TABS = [
 export function AccountTabs() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Bagian akun" className="border-b">
-      <ul className="-mb-px flex gap-1 overflow-x-auto">
+    <nav aria-label="Bagian akun" className="lg:self-start">
+      <ul className="flex gap-2 overflow-x-auto lg:flex-col">
         {TABS.map(({ href, label, icon: Icon }) => {
           const current =
             href === routes.account
@@ -29,10 +29,10 @@ export function AccountTabs() {
                 href={href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center gap-2 border-b-2 px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                  "flex min-h-11 items-center gap-2 rounded-xl border-2 px-4 font-semibold transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none",
                   current
-                    ? "border-primary text-foreground"
-                    : "border-transparent text-muted-foreground hover:text-foreground",
+                    ? "border-foreground bg-foreground text-paper"
+                    : "border-foreground/20 bg-card hover:border-foreground",
                 )}
               >
                 <Icon aria-hidden className="size-4" />

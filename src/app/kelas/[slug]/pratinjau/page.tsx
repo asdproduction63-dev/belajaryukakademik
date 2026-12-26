@@ -1,8 +1,7 @@
-import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { BandTitle, PageBand } from "@/components/page-band";
 import { LessonCard } from "@/components/course/lesson-card";
 import { BuyButton } from "@/components/course/purchase-card";
 import { PriceTag } from "@/components/course/price-tag";
@@ -47,33 +46,23 @@ export default async function PreviewListPage({
   const locked = lessons.length - previews.length;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16">
-      <Link
-        href={routes.course(course.slug)}
-        className="mt-5 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        Kembali ke detail kelas
-      </Link>
-
-      <header className="mt-4 flex flex-col gap-2">
-        <p className="text-sm font-medium text-primary">Materi gratis</p>
-        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
-          {course.title}
-        </h1>
-        <p className="text-muted-foreground">
+    <main className="flex-1">
+      <PageBand level={course.level} back={{ href: routes.course(course.slug), label: course.title }} className="max-w-4xl">
+        <BandTitle className="sm:text-4xl">Pertemuan gratis</BandTitle>
+        <p className="mt-3 max-w-xl leading-relaxed">
           {previews.length > 0
             ? `Coba ${previews.length} materi tanpa membeli. ${locked} materi lainnya terbuka setelah kamu membeli kelas.`
             : "Kelas ini belum menyediakan materi gratis."}
         </p>
-      </header>
+      </PageBand>
+      <div className="mx-auto w-full max-w-4xl px-4 pt-2 pb-16">
 
       {lessons.length === 0 ? (
         <p className="mt-6 rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
           Daftar materi sedang disiapkan.
         </p>
       ) : (
-        <ol className="mt-6 divide-y overflow-hidden rounded-2xl border-2 border-foreground/10">
+        <ol className="mt-6 divide-y overflow-hidden rounded-3xl border-2 border-foreground bg-card">
           {lessons.map((lesson) => (
             <li key={lesson.id}>
               <LessonCard
@@ -87,7 +76,7 @@ export default async function PreviewListPage({
         </ol>
       )}
 
-      <section className="mt-6 flex flex-col gap-3 rounded-2xl bg-muted/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="mt-6 flex flex-col gap-3 rounded-3xl bg-secondary p-5 sm:p-6 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="font-semibold">Buka semua {lessons.length} materi</p>
           <p className="text-sm text-muted-foreground">
@@ -101,6 +90,7 @@ export default async function PreviewListPage({
           className="sm:w-auto sm:px-6"
         />
       </section>
+      </div>
     </main>
   );
 }

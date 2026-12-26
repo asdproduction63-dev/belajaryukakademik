@@ -208,7 +208,7 @@ export function TeacherForm({
         />
       </fieldset>
 
-      <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-foreground/10 p-4 has-focus-visible:ring-2 has-focus-visible:ring-ring">
+      <label className="flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-foreground/15 p-4 has-focus-visible:ring-2 has-focus-visible:ring-ring bg-card">
         <input
           type="checkbox"
           name="isPublished"

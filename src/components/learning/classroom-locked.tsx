@@ -36,7 +36,7 @@ export function ClassroomLocked({
         Detail kelas
       </Link>
 
-      <section className="mt-3 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-12 text-center">
+      <section className="mt-3 flex flex-col items-center gap-3 rounded-3xl border-2 border-foreground bg-card px-6 py-12 text-center">
         <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
           <Lock aria-hidden className="size-6" strokeWidth={2.25} />
         </span>

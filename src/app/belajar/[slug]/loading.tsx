@@ -1,21 +1,19 @@
-/** Instant skeleton while the classroom loads. */
+/** Instant skeleton in the shape of the page: the band, then the body. */
 export default function ClassroomLoading() {
   return (
-    <main
-      aria-busy
-      aria-label="Memuat ruang belajar"
-      className="mx-auto w-full max-w-3xl flex-1 animate-pulse px-4 pb-16"
-    >
-      <div className="mt-5 h-5 w-24 rounded bg-muted" />
-      <div className="mt-4 h-5 w-28 rounded bg-muted" />
-      <div className="mt-3 h-8 w-3/4 rounded bg-muted" />
-      <div className="mt-3 h-6 w-full rounded bg-muted" />
-      <div className="mt-6 h-24 rounded-2xl bg-muted" />
-      <div className="mt-8 h-6 w-40 rounded bg-muted" />
-      <div className="mt-3 flex flex-col gap-px overflow-hidden rounded-2xl">
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="h-16 bg-muted" />
-        ))}
+    <main aria-busy aria-label="Memuat ruang belajar" className="flex-1 animate-pulse">
+      <div className="border-b-2 border-foreground/15 bg-secondary">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-7 pb-8 sm:pt-10 sm:pb-11">
+          <div className="h-5 w-32 rounded bg-foreground/10" />
+          <div className="mt-4 h-10 w-3/4 max-w-xl rounded-lg bg-foreground/10" />
+          <div className="mt-4 h-5 w-1/2 max-w-sm rounded bg-foreground/10" />
+        </div>
+      </div>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+          <div className="h-96 rounded-3xl bg-muted max-lg:order-2" />
+          <div className="h-64 rounded-3xl bg-muted" />
+        </div>
       </div>
     </main>
   );

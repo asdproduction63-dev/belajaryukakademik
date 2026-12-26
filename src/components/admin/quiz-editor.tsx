@@ -125,7 +125,7 @@ export function QuizEditor({
     <div ref={root} className="flex flex-col gap-5">
       <section
         aria-labelledby="quiz-settings"
-        className="flex flex-col gap-4 rounded-2xl border-2 border-foreground/10 bg-paper p-4 sm:p-5"
+        className="flex flex-col gap-4 rounded-2xl border-2 border-foreground/15 bg-paper p-4 sm:p-5"
       >
         <h2 id="quiz-settings" className="text-lg font-semibold">
           Pengaturan
@@ -213,7 +213,7 @@ export function QuizEditor({
             ) : (
               <li
                 key={question.key}
-                className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 p-3 sm:flex-row sm:items-center sm:gap-4"
+                className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/15 p-3 sm:flex-row sm:items-center sm:gap-4 bg-card"
               >
                 <div className="min-w-0 flex-1 wrap-anywhere">
                   <p className="text-sm leading-snug font-medium">

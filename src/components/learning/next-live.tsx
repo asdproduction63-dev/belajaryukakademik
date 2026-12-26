@@ -21,7 +21,7 @@ export function NextLivePanel({
 }) {
   const inSite = live.joinUrl.startsWith("/");
   const buttonClass = buttonVariants({
-    className: "h-11 w-full shrink-0 text-base sm:h-9 sm:w-fit sm:px-4 sm:text-sm",
+    className: "h-11 w-full shrink-0 text-base sm:w-fit",
   });
   return (
     <div className={cn("flex flex-col gap-2 rounded-xl bg-secondary p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4", className)}>

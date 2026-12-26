@@ -75,7 +75,7 @@ export function PaymentMethodPicker({
                   (item) => (
                     <label
                       key={item.id}
-                      className="flex cursor-pointer items-center gap-3 rounded-2xl bg-card px-4 py-3 border-2 border-foreground/10 transition-colors hover:bg-muted/50 has-checked:bg-primary/5 has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
+                      className="flex cursor-pointer items-center gap-3 rounded-2xl bg-card px-4 py-3 border-2 border-foreground/15 transition-colors hover:bg-muted/50 has-checked:bg-primary/5 has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-2 has-focus-visible:ring-ring"
                     >
                       <input
                         type="radio"
@@ -109,7 +109,7 @@ export function PaymentMethodPicker({
         </div>
 
         <aside className="lg:sticky lg:top-20">
-          <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
+          <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/15">
             <h2 className="font-semibold">Rincian pembayaran</h2>
             <dl className="flex flex-col gap-2 text-sm">
               <div className="flex items-baseline justify-between gap-4">

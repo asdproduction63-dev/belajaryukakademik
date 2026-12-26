@@ -19,7 +19,7 @@ export function SampleQuizSection({
     <section
       id="kuis-contoh"
       aria-labelledby="sample-quiz-heading"
-      className="scroll-mt-20 rounded-2xl bg-secondary px-4 py-6 sm:p-7"
+      className="scroll-mt-20 rounded-3xl border-2 border-foreground bg-secondary px-4 py-6 sm:p-7"
     >
       <h2 id="sample-quiz-heading" className="text-2xl font-semibold sm:text-3xl">
         Coba Kuis Contoh <Swoosh>Gratis</Swoosh>

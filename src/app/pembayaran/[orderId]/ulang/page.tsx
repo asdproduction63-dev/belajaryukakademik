@@ -133,7 +133,7 @@ function Notice({
   action: string;
 }) {
   return (
-    <section className="mt-6 flex flex-col items-start gap-3 rounded-2xl p-5 border-2 border-foreground/10">
+    <section className="mt-6 flex flex-col items-start gap-3 rounded-2xl p-5 border-2 border-foreground/15 bg-card">
       <h2 className="font-semibold">{title}</h2>
       <p className="text-sm text-muted-foreground">{text}</p>
       <Link

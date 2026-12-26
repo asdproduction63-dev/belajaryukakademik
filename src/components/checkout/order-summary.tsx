@@ -26,10 +26,10 @@ export function OrderItem({
       <h2 id="order-heading" className="text-lg font-semibold">
         Ringkasan pesanan
       </h2>
-      <div className="flex gap-4 rounded-2xl bg-card p-4 border-2 border-foreground/10">
+      <div className="flex gap-4 rounded-2xl bg-card p-4 border-2 border-foreground/15">
         <CourseThumbnail
           course={course}
-          className="aspect-square w-20 shrink-0 self-start rounded-lg sm:w-28 [&>svg]:size-8"
+          className="aspect-square w-20 shrink-0 self-start rounded-lg sm:w-28"
         />
         <div className="flex min-w-0 flex-col gap-1.5">
           <div className="flex flex-wrap gap-1.5">

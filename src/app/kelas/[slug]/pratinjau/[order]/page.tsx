@@ -1,4 +1,4 @@
-import { ArrowLeft, ChevronLeft, ChevronRight, Lock } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/course/lesson-player";
 import { PriceTag } from "@/components/course/price-tag";
 import { BuyButton } from "@/components/course/purchase-card";
+import { BandTitle, PageBand } from "@/components/page-band";
 import { buttonVariants } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
 import {
@@ -54,23 +55,14 @@ export default async function PreviewLessonPage({ params }: Props) {
       : null;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16">
-      <Link
-        href={routes.preview(course.slug)}
-        className="mt-5 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        Semua materi gratis
-      </Link>
-
-      <header className="mt-4 flex flex-col gap-1">
-        <p className="text-sm text-muted-foreground">
+    <main className="flex-1">
+      <PageBand level={course.level} back={{ href: routes.preview(course.slug), label: "Semua materi gratis" }} className="max-w-4xl">
+        <p className="font-semibold">
           {course.title} · Pertemuan {lesson.orderIndex} dari {lessons.length}
         </p>
-        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
-          {lesson.title}
-        </h1>
-      </header>
+        <BandTitle className="mt-1 sm:text-4xl">{lesson.title}</BandTitle>
+      </PageBand>
+      <div className="mx-auto w-full max-w-4xl px-4 pt-2 pb-16">
 
       {lesson.isPreview ? (
         <article className="mt-5 flex flex-col gap-5">
@@ -128,6 +120,7 @@ export default async function PreviewLessonPage({ params }: Props) {
           className="sm:w-auto sm:px-6"
         />
       </section>
+      </div>
     </main>
   );
 }

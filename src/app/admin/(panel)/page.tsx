@@ -8,6 +8,7 @@ import { requireAdmin } from "@/lib/admin/guard";
 import { getAdminOverview } from "@/lib/admin/overview-repository";
 import { formatRupiah } from "@/lib/format";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 const time = new Intl.DateTimeFormat("id-ID", {
   day: "numeric",
@@ -36,13 +37,14 @@ export default async function AdminHomePage() {
 
       <section
         aria-label="Angka utama"
-        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3"
       >
         <Stat
           icon={Wallet}
           label="Pendapatan bulan ini"
           value={formatRupiah(overview.month.revenue)}
           note={`${overview.month.paidOrders} pesanan lunas`}
+          lead
         />
         <Stat
           icon={Receipt}
@@ -66,7 +68,7 @@ export default async function AdminHomePage() {
 
       <section aria-labelledby="recent-heading" className="flex flex-col gap-3">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 id="recent-heading" className="text-lg font-semibold">
+          <h2 id="recent-heading" className="text-xl font-semibold">
             Transaksi terbaru
           </h2>
           <Link
@@ -82,7 +84,7 @@ export default async function AdminHomePage() {
             Belum ada pesanan. Pesanan baru muncul di sini begitu siswa checkout.
           </p>
         )}
-        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/10 empty:hidden">
+        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/15 empty:hidden bg-card">
           {overview.recentOrders.map((order) => (
             <li key={order.orderId}>
               <Link
@@ -119,31 +121,40 @@ function Stat({
   value,
   note,
   href,
+  lead = false,
 }: {
   icon: typeof Wallet;
   label: string;
   value: string;
   note?: string;
   href?: string;
+  /** The figure the page is about: full width, on indigo. */
+  lead?: boolean;
 }) {
   const body = (
     <>
-      <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      <span className={cn("flex items-center gap-1.5 text-sm", !lead && "text-muted-foreground")}>
         <Icon aria-hidden className="size-4 shrink-0" />
         {label}
       </span>
-      <span className="text-lg font-semibold tabular-nums sm:text-xl">
+      <span className={cn("font-display font-bold tabular-nums", lead ? "text-4xl sm:text-5xl" : "text-3xl")}>
         {value}
       </span>
-      {note && <span className="text-xs text-muted-foreground">{note}</span>}
+      {note && <span className={cn("text-sm", !lead && "text-muted-foreground")}>{note}</span>}
     </>
   );
-  const box =
-    "flex min-w-0 flex-col gap-1 rounded-2xl p-4 border-2 border-foreground/10";
+  const box = cn(
+    "flex min-w-0 flex-col gap-1 rounded-2xl border-2 p-4 sm:p-5",
+    lead
+      ? "col-span-2 border-foreground bg-primary text-paper sm:col-span-3"
+      : "border-foreground/12 bg-card",
+    // Three small figures on a two-column phone: the last one takes the row.
+    "last:max-sm:col-span-2",
+  );
   return href ? (
     <Link
       href={href}
-      className={`${box} transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
+      className={`${box} transition-colors hover:border-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none`}
     >
       {body}
     </Link>

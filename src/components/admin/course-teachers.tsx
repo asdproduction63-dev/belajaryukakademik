@@ -90,7 +90,7 @@ export function CourseTeachers({
       </div>
 
       {teachers.length > 0 && (
-        <ul className="divide-y rounded-2xl border-2 border-foreground/10">
+        <ul className="divide-y rounded-2xl border-2 border-foreground/15 bg-card">
           {teachers.map((teacher) => (
             <li key={teacher.userId} className="flex flex-wrap items-center justify-between gap-3 p-3">
               <div className="min-w-0">

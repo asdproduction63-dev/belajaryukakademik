@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Swoosh } from "@/components/brand/swoosh";
+import { BandTitle, PageBand } from "@/components/page-band";
 import { LEGAL, LEGAL_IS_DRAFT, isPlaceholder } from "@/lib/legal";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -26,7 +27,17 @@ export function LegalDocument({
 }) {
   const [before, after] = title.split(keyword);
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-8 pb-16 sm:pt-12">
+    <main className="flex-1">
+      <PageBand>
+        <BandTitle>
+          {before}
+          <Swoosh>{keyword}</Swoosh>
+          {after}
+        </BandTitle>
+        <p className="mt-4 text-paper/90">Berlaku sejak {LEGAL.updatedAt}</p>
+      </PageBand>
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 pt-8 pb-16 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">
+      <div className="lg:sticky lg:top-24 lg:self-start">
       {LEGAL_IS_DRAFT && (
         <p
           role="note"
@@ -46,22 +57,12 @@ export function LegalDocument({
         </DocLink>
       </nav>
 
-      <h1 className="text-3xl leading-tight font-bold text-balance sm:text-4xl">
-        {before}
-        <Swoosh>{keyword}</Swoosh>
-        {after}
-      </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Berlaku sejak {LEGAL.updatedAt}
-      </p>
-      <div className="mt-5 text-base leading-relaxed">{intro}</div>
-
       <nav
         aria-label="Isi halaman"
-        className="mt-8 rounded-2xl border-2 border-foreground/10 bg-paper p-4 sm:p-5"
+        className="rounded-2xl border-2 border-foreground bg-paper p-4 sm:p-5"
       >
         <p className="font-display text-lg font-semibold">Isi</p>
-        <ol className="mt-2 grid gap-x-6 gap-y-0.5 text-sm sm:grid-cols-2">
+        <ol className="mt-2 grid gap-x-6 gap-y-0.5 text-sm sm:grid-cols-2 lg:grid-cols-1">
           {sections.map((section, index) => (
             <li key={section.id}>
               <a
@@ -77,8 +78,10 @@ export function LegalDocument({
           ))}
         </ol>
       </nav>
+      </div>
 
-      <div className="mt-4">
+      <div className="max-w-prose">
+        <div className="text-lg leading-relaxed">{intro}</div>
         {sections.map((section, index) => (
           <section
             key={section.id}
@@ -98,6 +101,7 @@ export function LegalDocument({
             </div>
           </section>
         ))}
+      </div>
       </div>
     </main>
   );

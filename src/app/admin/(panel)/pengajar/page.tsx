@@ -54,7 +54,7 @@ export default async function AdminTeachersPage() {
           </p>
         </section>
       ) : (
-        <ul className="divide-y rounded-2xl border-2 border-foreground/10">
+        <ul className="divide-y rounded-2xl border-2 border-foreground/15 bg-card">
           {teachers.map((teacher) => (
             <li
               key={teacher.id}

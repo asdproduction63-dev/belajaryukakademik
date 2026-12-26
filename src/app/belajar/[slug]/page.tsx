@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarClock, PlayCircle } from "lucide-react";
+import { CalendarClock, PlayCircle } from "lucide-react";
 import { LevelBadge } from "@/components/course/level-badge";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,7 +9,7 @@ import { ClassroomLessonList } from "@/components/learning/classroom-lesson-list
 import { ClassroomLockedScreen } from "@/components/learning/classroom-locked";
 import { NextLivePanel } from "@/components/learning/next-live";
 import { ProgressBar } from "@/components/learning/progress-bar";
-import { Badge } from "@/components/ui/badge";
+import { BandTitle, PageBand } from "@/components/page-band";
 import { buttonVariants } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
 import { getClassroom } from "@/lib/learning/classroom";
@@ -47,51 +47,45 @@ export default async function ClassroomPage({
   const finished = total > 0 && completedLessons >= total;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16">
-      <Link
-        href={routes.myCourses}
-        className="mt-2 inline-flex min-h-11 max-w-full items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft aria-hidden className="size-4" />
-        Kelas Saya
-      </Link>
-
-      <header className="mt-2 flex flex-col gap-3">
-        <div className="flex flex-wrap gap-1.5">
+    <main className="flex-1">
+      <PageBand level={course.level} back={{ href: routes.myCourses, label: "Kelas Saya" }}>
+        <div className="flex flex-wrap items-center gap-2">
           <LevelBadge level={course.level} />
-          <Badge variant="secondary">{course.subject}</Badge>
+          <span className="font-display text-lg font-semibold">{course.subject}</span>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
-          {course.title}
-        </h1>
+        <BandTitle className="mt-3">{course.title}</BandTitle>
         {total > 0 && (
-          <ProgressBar
-            label={`Progres ${course.title}`}
-            completed={completedLessons}
-            total={total}
-          />
+          <div className="mt-6 max-w-xl">
+            <ProgressBar
+              label={`Progres ${course.title}`}
+              completed={completedLessons}
+              total={total}
+            />
+          </div>
         )}
-      </header>
+      </PageBand>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:pt-10">
 
       {total === 0 ? (
-        <p className="mt-6 rounded-lg border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
+        <p className="rounded-2xl border-2 border-dashed border-foreground/20 px-4 py-3 text-sm text-muted-foreground">
           Pertemuan kelas ini sedang dijadwalkan pengajar. Jadwal live dan
           rekamannya akan muncul di sini.
         </p>
       ) : (
-        <>
-          <section aria-label="Live dan rekaman" className="mt-6 flex flex-col gap-3">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-12">
+          <div className="flex flex-col gap-4 lg:sticky lg:top-20 lg:col-start-2 lg:row-start-1">
+          <section aria-label="Live dan rekaman" className="flex flex-col gap-4">
             {nextLive ? (
               <NextLivePanel live={nextLive} courseTitle={course.title} className="p-4" />
             ) : (
-              <p className="flex items-start gap-2 rounded-xl bg-muted/60 p-4 text-sm text-muted-foreground">
+              <p className="flex items-start gap-2 rounded-2xl bg-muted p-4 text-sm">
                 <CalendarClock aria-hidden className="mt-0.5 size-4 shrink-0" />
                 {finished
                   ? "Semua pertemuan sudah selesai. Rekamannya tetap bisa kamu putar ulang."
                   : "Jadwal live berikutnya belum diumumkan."}
               </p>
             )}
-            <div className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 bg-paper p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 rounded-2xl border-2 border-foreground bg-paper p-4 sm:p-5">
               {latestRecording ? (
                 <>
                   <div className="min-w-0">
@@ -106,7 +100,7 @@ export default async function ClassroomPage({
                     href={routes.learnLesson(course.slug, latestRecording.orderIndex)}
                     className={buttonVariants({
                       variant: nextLive ? "outline" : "default",
-                      className: "h-11 shrink-0 text-base sm:h-9 sm:px-5 sm:text-sm",
+                      className: "h-11 shrink-0 text-base",
                     })}
                   >
                     <PlayCircle aria-hidden />
@@ -121,12 +115,11 @@ export default async function ClassroomPage({
             </div>
           </section>
 
-          <div className="mt-6">
-            <CertificatePanel classroom={classroom} />
+          <CertificatePanel classroom={classroom} />
           </div>
 
-          <section aria-labelledby="lessons-heading" className="mt-8">
-            <h2 id="lessons-heading" className="text-lg font-semibold">
+          <section aria-labelledby="lessons-heading" className="min-w-0 lg:col-start-1 lg:row-start-1">
+            <h2 id="lessons-heading" className="text-2xl font-bold">
               Daftar pertemuan
             </h2>
             <ClassroomLessonList
@@ -137,8 +130,9 @@ export default async function ClassroomPage({
               className="mt-3"
             />
           </section>
-        </>
+        </div>
       )}
+      </div>
     </main>
   );
 }

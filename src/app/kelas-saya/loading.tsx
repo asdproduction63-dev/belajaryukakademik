@@ -1,17 +1,19 @@
-/** Instant skeleton while the owned courses load. */
+/** Instant skeleton in the shape of the page: the band, then the body. */
 export default function MyCoursesLoading() {
   return (
-    <main
-      aria-busy
-      aria-label="Memuat Kelas Saya"
-      className="mx-auto w-full max-w-4xl flex-1 animate-pulse px-4 pt-6 pb-16"
-    >
-      <div className="h-8 w-40 rounded bg-muted" />
-      <div className="mt-2 h-4 w-24 rounded bg-muted" />
-      <div className="mt-8 h-6 w-16 rounded bg-muted" />
-      <div className="mt-3 grid gap-3 md:grid-cols-2">
-        <div className="h-40 rounded-2xl bg-muted" />
-        <div className="h-40 rounded-2xl bg-muted" />
+    <main aria-busy aria-label="Memuat Kelas Saya" className="flex-1 animate-pulse">
+      <div className="border-b-2 border-foreground/15 bg-secondary">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-7 pb-8 sm:pt-10 sm:pb-11">
+          <div className="h-5 w-32 rounded bg-foreground/10" />
+          <div className="mt-4 h-10 w-3/4 max-w-xl rounded-lg bg-foreground/10" />
+          <div className="mt-4 h-5 w-1/2 max-w-sm rounded bg-foreground/10" />
+        </div>
+      </div>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16">
+        <div className="grid gap-6 lg:grid-cols-2">
+          <div className="h-80 rounded-3xl bg-muted" />
+          <div className="h-80 rounded-3xl bg-muted" />
+        </div>
       </div>
     </main>
   );

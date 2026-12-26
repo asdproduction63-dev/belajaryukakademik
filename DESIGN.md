@@ -45,12 +45,29 @@ Coretan tangan dari logo (garis melengkung di bawah "Yuk!!") muncul di bawah
 satu kata penting di setiap judul halaman utama. Kilau empat sudut hanya muncul
 di logo dan satu kali di bagian pembuka beranda, tidak dipakai sebagai ikon fitur.
 
+## Kartu dan pita
+
+- **Kartu belajar.** Setiap kelas adalah satu kartu dengan garis tinta, sampul
+  gambar mapel, dan lembar kedua berwarna jenjangnya di belakang, seperti kartu
+  berikutnya dalam tumpukan. Di beranda ketiga jenjang dipegang seperti kartu di
+  tangan, dan katalognya tumpukan yang digeser. Alasannya: memilih kelas jadi satu
+  gerakan yang sudah dikenal di HP, dan harga tetap terlihat di setiap kartu.
+- **Rel geser** (`card-rail.tsx`): usap, seret dengan mouse, tombol, atau Tab. Kartu
+  berikutnya selalu mengintip. Untuk membandingkan semuanya ada "Lihat semua".
+- **Pita halaman** (`page-band.tsx`): halaman milik sebuah kelas memakai warna muda
+  jenjangnya, halaman lain memakai indigo merek. Alasannya: orang tahu sedang di
+  kelas mana sebelum membaca judul. Checkout dan pembayaran sengaja tanpa pita,
+  supaya perhatian tetap di nominal.
+- **Garis tinta penuh** untuk kartu utama halaman, garis tipis untuk isi pendukung.
+- **Panel admin** memakai menu berlatar tinta dan tanpa footer toko, karena itu
+  tempat kerja.
+
 ## Bentuk
 
-- Sudut: kartu 20px, tombol dan input 14px, chip filter bulat penuh (chip memang
+- Sudut: kartu kelas dan kartu utama 28px, kartu pendukung 20px, tombol dan input 14px, chip filter bulat penuh (chip memang
   tombol pilihan yang ditekan, bentuk bulat membedakannya dari tombol aksi).
-- Bayangan: hanya bayangan tinta tegas 3px pada tombol utama dan kartu kelas saat
-  disorot, seperti stiker yang terangkat. Elemen lain rata.
+- Bayangan: tinta tegas 3px pada tombol utama dan kartu harga; lembar warna jenjang
+  5px di belakang kartu kelas. Elemen lain rata.
 - Ikon: Lucide dengan garis 2.25 supaya setebal huruf logo; hanya untuk penunjuk
   fungsi (cari, kunci, centang, panah kembali), tidak sebagai hiasan fitur.
 

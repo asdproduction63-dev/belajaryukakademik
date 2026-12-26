@@ -34,16 +34,16 @@ export default async function AccountPage() {
     <div className="flex flex-col gap-6">
       <section
         aria-labelledby="profile-heading"
-        className="flex flex-wrap items-center gap-4 rounded-2xl p-5 border-2 border-foreground/10"
+        className="flex flex-wrap items-center gap-4 rounded-3xl border-2 border-foreground bg-card p-5 sm:p-6"
       >
         <span
           aria-hidden
-          className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-lg font-semibold text-primary"
+          className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary font-display text-2xl font-semibold text-paper"
         >
           {initials}
         </span>
         <div className="min-w-0 flex-1">
-          <h2 id="profile-heading" className="truncate text-lg font-semibold">
+          <h2 id="profile-heading" className="truncate text-2xl font-bold">
             {account.name}
           </h2>
           <p className="truncate text-sm text-muted-foreground">
@@ -99,7 +99,7 @@ function SummaryLink({
   return (
     <Link
       href={href}
-      className="flex min-h-16 flex-col gap-1.5 rounded-2xl p-3 ring-1 sm:flex-row sm:items-center sm:gap-3 sm:p-4 ring-foreground/10 transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      className="flex min-h-16 flex-col gap-2 rounded-2xl border-2 border-foreground/12 bg-card p-3 transition-colors hover:border-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:p-5"
     >
       <Icon
         aria-hidden
@@ -108,7 +108,7 @@ function SummaryLink({
         }
       />
       <span>
-        <span className="block text-xl font-semibold tabular-nums">
+        <span className="block font-display text-3xl font-bold tabular-nums">
           {value}
         </span>
         <span className="block text-xs leading-snug text-muted-foreground sm:text-sm">

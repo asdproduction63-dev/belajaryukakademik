@@ -1,7 +1,6 @@
 import {
   CalendarClock,
   PlayCircle,
-  ArrowLeft,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -18,6 +17,7 @@ import { ClassroomLockedScreen } from "@/components/learning/classroom-locked";
 import { LessonDoneButton } from "@/components/learning/lesson-done-button";
 import { LessonQuizCard } from "@/components/learning/lesson-quiz-card";
 import { NextLivePanel } from "@/components/learning/next-live";
+import { BandTitle, PageBand } from "@/components/page-band";
 import { buttonVariants } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/auth/session";
 import {
@@ -68,25 +68,20 @@ export default async function ClassroomLessonPage({
   const liveHere = nextLive?.orderIndex === lesson.orderIndex ? nextLive : null;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-16">
-      <Link
-        href={routes.learn(course.slug)}
-        className="mt-2 inline-flex min-h-11 max-w-full items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+    <main className="flex-1">
+      <PageBand
+        level={course.level}
+        back={{ href: routes.learn(course.slug), label: course.title }}
+        className="max-w-4xl"
       >
-        <ArrowLeft aria-hidden className="size-4" />
-        <span className="line-clamp-1">{course.title}</span>
-      </Link>
-
-      <header className="mt-2 flex flex-col gap-1.5">
-        <p className="text-sm text-muted-foreground">
+        <p className="font-semibold">
           Pertemuan {lesson.orderIndex} dari {lessons.length}
         </p>
-        <h1 className="text-3xl sm:text-4xl font-bold leading-tight text-balance">
-          {lesson.title}
-        </h1>
-      </header>
+        <BandTitle className="mt-1 sm:text-4xl">{lesson.title}</BandTitle>
+      </PageBand>
+      <div className="mx-auto w-full max-w-4xl px-4 pb-16">
 
-      <article className="mt-5 flex flex-col gap-5">
+      <article className="mt-7 flex flex-col gap-7">
         {liveHere && <NextLivePanel live={liveHere} courseTitle={course.title} className="p-4" />}
         {material.videoUrl ? (
           <section aria-label="Rekaman pertemuan" className="flex flex-col gap-2">
@@ -110,10 +105,10 @@ export default async function ClassroomLessonPage({
 
         {material.content ? (
           <section aria-labelledby="material-heading">
-            <h2 id="material-heading" className="text-lg font-semibold">
+            <h2 id="material-heading" className="text-2xl font-bold">
               {material.videoUrl ? "Catatan materi" : "Materi"}
             </h2>
-            <div className="mt-2 max-w-prose leading-relaxed whitespace-pre-line">
+            <div className="mt-3 max-w-prose text-lg leading-relaxed whitespace-pre-line">
               {material.content}
             </div>
           </section>
@@ -172,8 +167,8 @@ export default async function ClassroomLessonPage({
       </article>
 
       {/* Folded: on a phone the full list would push the lesson far up. */}
-      <details className="group mt-8 rounded-2xl border-2 border-foreground/10 open:ring-0">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none group-open:px-0 group-open:hover:bg-transparent [&::-webkit-details-marker]:hidden">
+      <details className="group mt-8 rounded-2xl border-2 border-foreground/10 bg-card">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-3 font-semibold hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none  [&::-webkit-details-marker]:hidden">
           <span>
             Semua pertemuan
             <span className="ml-2 text-sm font-normal text-muted-foreground">
@@ -192,9 +187,10 @@ export default async function ClassroomLessonPage({
           quizzes={classroom.quizzes}
           nextOrder={nextLesson?.orderIndex}
           currentOrder={lesson.orderIndex}
-          className="mt-1"
+          className="rounded-none border-0 border-t-2"
         />
       </details>
+      </div>
     </main>
   );
 }

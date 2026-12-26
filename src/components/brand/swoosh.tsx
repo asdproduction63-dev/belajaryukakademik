@@ -25,8 +25,8 @@ export function Swoosh({
       >
         <defs>
           <linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="var(--primary)" />
-            <stop offset="1" stopColor="var(--violet)" />
+            <stop offset="0" stopColor="var(--swoosh-from, var(--primary))" />
+            <stop offset="1" stopColor="var(--swoosh-to, var(--violet))" />
           </linearGradient>
         </defs>
         <path

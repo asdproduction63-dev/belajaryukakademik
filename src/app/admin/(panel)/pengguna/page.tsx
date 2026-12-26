@@ -105,11 +105,11 @@ export default async function AdminUsersPage({
           </Link>
         </div>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/10">
+        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/15 bg-card">
           {list.items.map((user) => (
             <li
               key={user.id}
-              className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+              className="grid gap-3 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-x-6"
             >
               <div className="flex min-w-0 items-center gap-3">
                 <span
@@ -143,7 +143,6 @@ export default async function AdminUsersPage({
                   </p>
                 </div>
               </div>
-              <div className="flex shrink-0 flex-col gap-2 sm:items-end">
                 <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                   <UserRoleSelect
                     userId={user.id}
@@ -152,7 +151,7 @@ export default async function AdminUsersPage({
                   />
                   <UserPasswordReset userId={user.id} name={user.name} locked={user.locked} />
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 sm:justify-end">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:col-span-2 sm:pl-13">
                   {user.courses.length === 0 ? (
                     <span className="text-xs text-muted-foreground">
                       Belum punya akses kelas
@@ -170,7 +169,6 @@ export default async function AdminUsersPage({
                     ))
                   )}
                 </div>
-              </div>
             </li>
           ))}
         </ul>

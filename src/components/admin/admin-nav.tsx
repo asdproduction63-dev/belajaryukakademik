@@ -3,7 +3,7 @@
 import { BookOpen, GraduationCap, LayoutDashboard, Receipt, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -35,9 +35,18 @@ function CurrentNav() {
 }
 
 function NavList({ pathname }: { pathname: string | null }) {
+  const list = useRef<HTMLUListElement>(null);
+
+  // On phones the row scrolls: keep the current section in view.
+  useEffect(() => {
+    const row = list.current;
+    const item = row?.querySelector("[aria-current]")?.parentElement;
+    if (row && item) row.scrollLeft = item.offsetLeft - (row.clientWidth - item.clientWidth) / 2;
+  }, [pathname]);
+
   return (
-    <nav aria-label="Menu admin" className="max-lg:border-b">
-      <ul className="-mb-px flex gap-1 overflow-x-auto lg:mb-0 lg:flex-col">
+    <nav aria-label="Menu admin">
+      <ul ref={list} className="relative flex gap-1 overflow-x-auto [scrollbar-width:none] lg:flex-col">
         {ITEMS.map(({ href, label, icon: Icon }) => {
           const current =
             pathname !== null &&
@@ -48,11 +57,10 @@ function NavList({ pathname }: { pathname: string | null }) {
                 href={href}
                 aria-current={current ? "page" : undefined}
                 className={cn(
-                  "flex min-h-11 items-center gap-2 px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                  "max-lg:border-b-2 lg:min-h-10 lg:rounded-lg",
+                  "flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-[0.95rem] transition-colors focus-visible:ring-3 focus-visible:ring-paper/70 focus-visible:outline-none focus-visible:ring-inset",
                   current
-                    ? "text-foreground max-lg:border-primary lg:bg-primary/10 lg:text-primary"
-                    : "text-muted-foreground hover:text-foreground max-lg:border-transparent lg:hover:bg-muted",
+                    ? "bg-paper font-bold text-foreground"
+                    : "font-medium text-paper/85 hover:bg-paper/10 hover:text-paper",
                 )}
               >
                 <Icon aria-hidden className="size-4" />

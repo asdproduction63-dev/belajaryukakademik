@@ -1,8 +1,8 @@
 import { CalendarClock, CheckCircle2, PlayCircle } from "lucide-react";
 import Link from "next/link";
 
-import { CourseThumbnail } from "@/components/course/course-thumbnail";
-import { LevelBadge } from "@/components/course/level-badge";
+import { LEVEL_STYLE, LevelBadge } from "@/components/course/level-badge";
+import { SubjectArt } from "@/components/course/subject-art";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import type { MyCourse } from "@/lib/learning/my-courses";
@@ -19,7 +19,7 @@ const purchasedFormat = new Intl.DateTimeFormat("id-ID", {
   timeZone: "Asia/Jakarta",
 });
 
-const action = "h-11 w-full text-base sm:h-9 sm:w-fit sm:px-4 sm:text-sm";
+const action = "h-11 w-full text-base sm:w-fit";
 
 /**
  * One owned course. Classes meet live in the site's room, on Zoom or on Google
@@ -28,33 +28,28 @@ const action = "h-11 w-full text-base sm:h-9 sm:w-fit sm:px-4 sm:text-sm";
  */
 export function MyCourseCard({
   item,
-  grouped = false,
+  wide = false,
 }: {
   item: MyCourse;
-  /** Sits under a subject heading inside a level section. */
-  grouped?: boolean;
+  /** Alone on its shelf: takes the full row, with its content in two columns. */
+  wide?: boolean;
 }) {
   const { course, completedLessons, isNew, nextLive, latestRecording, recordingCount, certificate } = item;
-  const Title = grouped ? "h4" : "h3";
   const total = course.lessonCount;
   const done = total > 0 && completedLessons >= total;
 
   return (
     <article
       className={cn(
-        // Phone: thumbnail beside the title only, the rest full width.
-        // From sm the thumbnail gets its own column.
-        "grid grid-cols-[auto_1fr] gap-3 rounded-2xl border-2 border-foreground/10 bg-card p-4 sm:gap-x-4",
-        isNew && "border-primary",
+        "flex flex-col overflow-hidden rounded-3xl border-2 border-foreground bg-card",
+        isNew && "shadow-sticker",
       )}
     >
-      <CourseThumbnail
-        course={course}
-        className="aspect-square w-14 self-start rounded-lg sm:row-span-2 sm:w-24"
-      />
-      <div className="flex min-w-0 flex-col gap-1.5">
-        {(done || isNew || !grouped) && (
-          <div className="flex flex-wrap items-center gap-1.5">
+      <div className={cn("flex items-stretch border-b-2 border-foreground", LEVEL_STYLE[course.level].tint)}>
+        <div className="flex min-w-0 flex-1 flex-col gap-2 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <LevelBadge level={course.level} />
+            <span className="font-display font-semibold">{course.subject}</span>
             {done && (
               <Badge variant="success">
                 <CheckCircle2 aria-hidden />
@@ -62,19 +57,17 @@ export function MyCourseCard({
               </Badge>
             )}
             {isNew && <Badge>Baru dibeli</Badge>}
-            {/* Under a level and subject heading these would repeat it. */}
-            {!grouped && (
-              <>
-                <LevelBadge level={course.level} />
-                <Badge variant="secondary">{course.subject}</Badge>
-              </>
-            )}
           </div>
-        )}
-        <Title className="leading-snug font-semibold text-balance">{course.title}</Title>
+          <h3 className="text-xl leading-snug font-semibold text-balance sm:text-2xl">{course.title}</h3>
+        </div>
+        <SubjectArt
+          subject={course.subject}
+          level={course.level}
+          className={cn("hidden w-40 shrink-0 self-center p-3 sm:block", LEVEL_STYLE[course.level].ink)}
+        />
       </div>
 
-      <div className="col-span-2 flex min-w-0 flex-col gap-3 sm:col-span-1 sm:col-start-2">
+      <div className={cn("flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-5", wide && "lg:grid lg:grid-cols-2 lg:gap-x-12 lg:p-6")}>
         {nextLive ? (
           <NextLivePanel live={nextLive} courseTitle={course.title} className="sm:flex-col sm:items-start" />
         ) : (
@@ -159,7 +152,7 @@ export function MyCourseCard({
           )
         )}
 
-        <p className="text-xs text-muted-foreground">
+        <p className="mt-auto text-sm text-muted-foreground">
           {isNew ? "Baru saja dibeli" : `Dibeli ${purchasedFormat.format(item.purchasedAt)}`}
           {" · Rekaman bisa diputar ulang kapan saja"}
         </p>

@@ -105,7 +105,7 @@ export function PaymentStatusView({
                 remaining={remaining}
                 expiresAt={order.expiresAt}
               />
-              <section className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-10 text-center border-2 border-foreground/10">
+              <section className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-10 text-center border-2 border-foreground/15">
                 <span className="relative flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Loader2
                     aria-hidden
@@ -166,7 +166,7 @@ export function PaymentStatusView({
 
 function PaidNotice({ order }: { order: Order }) {
   return (
-    <section className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-10 text-center border-2 border-foreground/10">
+    <section className="flex flex-col items-center gap-3 rounded-2xl bg-card px-6 py-10 text-center border-2 border-foreground/15">
       <span className="flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
         <CheckCircle2 aria-hidden className="size-7" strokeWidth={2.25} />
       </span>

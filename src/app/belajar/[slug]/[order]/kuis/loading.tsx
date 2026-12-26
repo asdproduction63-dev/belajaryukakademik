@@ -1,22 +1,17 @@
-/** Instant skeleton while the quiz loads. */
+/** Instant skeleton in the shape of the page: the band, then the body. */
 export default function QuizLoading() {
   return (
-    <main
-      aria-busy
-      aria-label="Memuat kuis"
-      className="mx-auto w-full max-w-3xl flex-1 animate-pulse px-4 pb-16"
-    >
-      <div className="mt-5 h-5 w-40 rounded bg-muted" />
-      <div className="mt-5 h-10 w-2/3 rounded bg-muted" />
-      <div className="mt-3 h-5 w-full max-w-md rounded bg-muted" />
-      {[0, 1].map((question) => (
-        <div key={question} className="mt-8 flex flex-col gap-2.5">
-          <div className="h-6 w-3/4 rounded bg-muted" />
-          {[0, 1, 2, 3].map((option) => (
-            <div key={option} className="h-13 rounded-lg bg-muted" />
-          ))}
+    <main aria-busy aria-label="Memuat kuis" className="flex-1 animate-pulse">
+      <div className="border-b-2 border-foreground/15 bg-secondary">
+        <div className="mx-auto w-full max-w-4xl px-4 pt-7 pb-8 sm:pt-10 sm:pb-11">
+          <div className="h-5 w-32 rounded bg-foreground/10" />
+          <div className="mt-4 h-10 w-3/4 max-w-xl rounded-lg bg-foreground/10" />
+          <div className="mt-4 h-5 w-1/2 max-w-sm rounded bg-foreground/10" />
         </div>
-      ))}
+      </div>
+      <div className="mx-auto w-full max-w-4xl px-4 pt-8 pb-16">
+        <div className="h-96 rounded-3xl bg-muted" />
+      </div>
     </main>
   );
 }

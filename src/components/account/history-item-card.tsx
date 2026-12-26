@@ -60,7 +60,7 @@ export function HistoryItemCard({ item }: { item: HistoryItem }) {
         : `Dipesan ${dateTime.format(new Date(item.createdAt))}`;
 
   return (
-    <article className="flex flex-col gap-3 rounded-2xl p-4 border-2 border-foreground/10 sm:flex-row sm:items-center sm:justify-between">
+    <article className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/12 bg-card p-4 sm:p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex min-w-0 flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <OrderStatusBadge status={item.status} />
@@ -68,7 +68,7 @@ export function HistoryItemCard({ item }: { item: HistoryItem }) {
             {item.course.level} · {item.course.subject}
           </span>
         </div>
-        <h3 className="leading-snug font-semibold text-balance">
+        <h3 className="text-lg leading-snug font-semibold text-balance">
           {item.course.title}
         </h3>
         <p className="text-sm">

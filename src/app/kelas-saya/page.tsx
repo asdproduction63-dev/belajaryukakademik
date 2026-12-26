@@ -6,10 +6,12 @@ import { redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { buttonVariants } from "@/components/ui/button";
+import { BandTitle, PageBand } from "@/components/page-band";
 import { MyCourseCard } from "@/components/learning/my-course-card";
 import { getSessionUser } from "@/lib/auth/session";
-import { getMyCourses, groupByLevel } from "@/lib/learning/my-courses";
+import { getMyCourses, groupByLevel, type MyCourse } from "@/lib/learning/my-courses";
 import { routes } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Kelas Saya",
@@ -30,46 +32,51 @@ export default async function MyCoursesPage({
   const newSlug = typeof baru === "string" ? baru : undefined;
   const courses = await getMyCourses(user.id, { newSlug });
   const fresh = courses.filter((item) => item.isNew);
-  const groups = groupByLevel(courses.filter((item) => !item.isNew));
-  const finished = courses.filter(
-    (item) =>
-      item.course.lessonCount > 0 &&
-      item.completedLessons >= item.course.lessonCount,
-  ).length;
+  const isFinished = (item: MyCourse) =>
+    item.course.lessonCount > 0 && item.completedLessons >= item.course.lessonCount;
+  // SD first, then by subject: the same order groupByLevel gives the API.
+  const owned = groupByLevel(courses.filter((item) => !item.isNew)).flatMap((group) =>
+    group.subjects.flatMap((sub) => sub.courses),
+  );
+  const active = owned.filter((item) => !isFinished(item));
+  const done = owned.filter(isFinished);
+  const finished = courses.filter(isFinished).length;
 
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-4 pt-6 pb-16">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-3xl sm:text-4xl font-bold leading-tight">Kelas <Swoosh>Saya</Swoosh></h1>
+    <main className="flex-1">
+      <PageBand>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+          <div>
+            <BandTitle>
+              Kelas <Swoosh>Saya</Swoosh>
+            </BandTitle>
+            {courses.length > 0 && (
+              <p className="mt-4 text-paper/90">
+                {courses.length} kelas
+                {finished > 0 && ` · ${finished} sudah selesai`}
+              </p>
+            )}
+          </div>
           {courses.length > 0 && (
-            <p className="text-sm text-muted-foreground">
-              {courses.length} kelas
-              {finished > 0 && ` · ${finished} sudah selesai`}
-            </p>
+            <Link
+              href={routes.catalogSection}
+              className={buttonVariants({ variant: "outline", className: "h-11 text-foreground" })}
+            >
+              <Search aria-hidden />
+              Cari kelas lain
+            </Link>
           )}
         </div>
-        {courses.length > 0 && (
-          <Link
-            href={routes.catalog}
-            className={buttonVariants({
-              variant: "outline",
-              className: "h-11 sm:h-8",
-            })}
-          >
-            <Search aria-hidden />
-            Cari kelas lain
-          </Link>
-        )}
-      </header>
+      </PageBand>
+      <div className="mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:pt-10">
 
       {courses.length === 0 ? (
-        <section className="mt-8 flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/20 px-6 py-14 text-center">
+        <section className="flex flex-col items-center gap-3 rounded-3xl border-2 border-dashed border-foreground/30 px-6 py-14 text-center">
           <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
             <GraduationCap className="size-6" strokeWidth={2.25} />
           </span>
-          <h2 className="font-semibold">Belum ada kelas di sini</h2>
-          <p className="max-w-sm text-sm text-muted-foreground">
+          <h2 className="text-2xl font-bold">Belum ada kelas di sini</h2>
+          <p className="max-w-sm text-muted-foreground">
             Kelas yang kamu beli muncul di sini, lengkap dengan jadwal live,
             tombol masuk ruang pertemuan, dan rekamannya.
           </p>
@@ -84,48 +91,29 @@ export default async function MyCoursesPage({
           </Link>
         </section>
       ) : (
-        <div className="mt-6 flex flex-col gap-8">
-          {fresh.length > 0 && (
-            <section
-              aria-labelledby="new-heading"
-              className="flex flex-col gap-3"
-            >
-              <h2 id="new-heading" className="text-lg font-semibold">
-                Baru saja dibeli
-              </h2>
-              {fresh.map((item) => (
-                <MyCourseCard key={item.course.id} item={item} />
-              ))}
-            </section>
-          )}
-          {groups.map((group) => (
-            <section
-              key={group.level}
-              aria-labelledby={`level-${group.level}`}
-              className="flex flex-col gap-3"
-            >
-              <h2 id={`level-${group.level}`} className="text-lg font-semibold">
-                {group.level}
-                <span className="ml-2 text-sm font-normal text-muted-foreground">
-                  {group.courses.length} kelas
-                </span>
-              </h2>
-              {group.subjects.map((sub) => (
-                <div key={sub.subject} className="flex flex-col gap-2">
-                  <h3 className="text-sm font-medium text-muted-foreground">
-                    {sub.subject}
-                  </h3>
-                  <div className="grid gap-3 md:grid-cols-2">
-                    {sub.courses.map((item) => (
-                      <MyCourseCard key={item.course.id} item={item} grouped />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </section>
-          ))}
+        <div className="flex flex-col gap-12">
+          <CourseShelf id="baru" title="Baru saja dibeli" items={fresh} />
+          <CourseShelf id="berjalan" title="Sedang dipelajari" items={active} />
+          <CourseShelf id="selesai" title="Sudah selesai" items={done} />
         </div>
       )}
+      </div>
     </main>
+  );
+}
+
+function CourseShelf({ id, title, items }: { id: string; title: string; items: MyCourse[] }) {
+  if (items.length === 0) return null;
+  return (
+    <section aria-labelledby={`${id}-heading`}>
+      <h2 id={`${id}-heading`} className="mb-4 text-2xl font-bold sm:text-3xl">
+        {title}
+      </h2>
+      <div className={cn("grid gap-6", items.length > 1 && "lg:grid-cols-2")}>
+        {items.map((item) => (
+          <MyCourseCard key={item.course.id} item={item} wide={items.length === 1} />
+        ))}
+      </div>
+    </section>
   );
 }

@@ -52,6 +52,8 @@ export const routes = {
   otherPrograms: "/program-lain",
   /** The free courses and free previews on the home page. */
   freeSection: "/#gratis",
+  /** The deck of courses on the home page. */
+  catalogSection: "/#katalog",
   /** Legal pages, linked from the footer, sign-up and payment. */
   terms: "/syarat-ketentuan",
   privacy: "/kebijakan-privasi",

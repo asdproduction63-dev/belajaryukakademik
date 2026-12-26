@@ -18,7 +18,7 @@ export function CertificatePanel({ classroom }: { classroom: Classroom }) {
     return (
       <section
         aria-labelledby="certificate-heading"
-        className="flex flex-col gap-3 rounded-2xl border-2 border-foreground/10 bg-paper p-4 sm:p-5"
+        className="flex flex-col gap-3 rounded-2xl border-2 border-foreground bg-paper p-4 sm:p-5"
       >
         <h2 id="certificate-heading" className="text-2xl font-semibold">
           <Swoosh>Sertifikatmu</Swoosh> sudah terbit
@@ -41,12 +41,12 @@ export function CertificatePanel({ classroom }: { classroom: Classroom }) {
   return (
     <section
       aria-labelledby="certificate-heading"
-      className="flex flex-col gap-4 rounded-2xl border-2 border-foreground/10 bg-paper p-4 sm:p-5"
+      className="flex flex-col gap-4 rounded-2xl border-2 border-foreground bg-paper p-4 sm:p-5"
     >
-      <h2 id="certificate-heading" className="text-lg font-semibold">
+      <h2 id="certificate-heading" className="text-xl font-semibold">
         Menuju sertifikat
       </h2>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4">
         <ProgressBar label={`Progres ${course.title}`} completed={completedLessons} total={lessons.length} />
         {quizzes.length > 0 && (
           <ProgressBar

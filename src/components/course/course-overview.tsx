@@ -21,7 +21,7 @@ export function CourseOverview({
   return (
     <>
       <section aria-labelledby="about-heading" className="flex flex-col gap-2">
-        <h2 id="about-heading" className="text-lg font-semibold">
+        <h2 id="about-heading" className="text-2xl font-bold">
           Tentang kelas ini
         </h2>
         {about.length > 0 ? (
@@ -44,7 +44,7 @@ export function CourseOverview({
         aria-labelledby="syllabus-heading"
         className="flex flex-col gap-3"
       >
-        <h2 id="syllabus-heading" className="text-lg font-semibold">
+        <h2 id="syllabus-heading" className="text-2xl font-bold">
           Yang akan dipelajari
         </h2>
         {topics.length > 0 ? (
@@ -52,7 +52,7 @@ export function CourseOverview({
             {topics.map((topic, index) => (
               <li
                 key={index}
-                className="flex gap-2 rounded-lg bg-muted/60 px-3 py-2.5 text-sm"
+                className="flex gap-2 rounded-xl border-2 border-foreground/12 bg-card px-4 py-3 font-medium"
               >
                 <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" />
                 {topic}

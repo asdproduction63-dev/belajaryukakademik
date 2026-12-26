@@ -121,7 +121,7 @@ export default async function AdminTransactionsPage({
           </Link>
         </div>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/10">
+        <ul className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/15 bg-card">
           {shown.map((item) => (
             <li key={item.orderId}>
               <Link

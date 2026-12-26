@@ -26,7 +26,7 @@ export function LessonList({
   return (
     <section aria-labelledby="lessons-heading" className="flex flex-col gap-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="lessons-heading" className="text-lg font-semibold">
+        <h2 id="lessons-heading" className="text-2xl font-bold">
           Daftar pertemuan
         </h2>
         {lessons.length > 0 && (
@@ -51,7 +51,7 @@ export function LessonList({
           Daftar pertemuan sedang disiapkan.
         </p>
       ) : (
-        <ol className="divide-y overflow-hidden rounded-2xl border-2 border-foreground/10">
+        <ol className="divide-y overflow-hidden rounded-3xl border-2 border-foreground bg-card">
           {lessons.map((lesson) =>
             lesson.isPreview ? (
               <PreviewLesson key={lesson.id} lesson={lesson} />

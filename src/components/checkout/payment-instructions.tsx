@@ -121,7 +121,7 @@ function VirtualAccount({
 }) {
   const grouped = number.replace(/(\d{4})(?=\d)/g, "$1 ");
   return (
-    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
+    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/15">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">
@@ -209,7 +209,7 @@ function QrPattern({ code }: { code: string }) {
 
 function Qris({ code, total }: { code: string; total: number }) {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
+    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/15">
       <div className="flex flex-col items-center gap-2">
         <QrPattern code={code} />
         <p className="text-xs text-muted-foreground">
@@ -236,7 +236,7 @@ function Qris({ code, total }: { code: string; total: number }) {
 
 function Card({ total }: { total: number }) {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/10">
+    <div className="flex flex-col gap-4 rounded-2xl bg-card p-5 border-2 border-foreground/15">
       <AmountRow total={total} />
       <p className="text-sm text-muted-foreground">
         Data kartu diisi di halaman aman milik penyedia pembayaran, bukan di

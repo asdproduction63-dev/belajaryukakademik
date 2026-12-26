@@ -10,12 +10,10 @@ export const metadata: Metadata = {
 /** Shell of the admin panel: title and section menu. Static; each page checks the role. */
 export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-16">
-      <p className="font-display text-lg font-semibold text-primary">
-        Panel admin
-      </p>
-      <div className="mt-4 grid gap-6 lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start">
-        <aside className="min-w-0 lg:sticky lg:top-20">
+    <main data-app-shell className="mx-auto w-full max-w-6xl flex-1 px-4 pt-4 pb-16 lg:pt-8">
+      <div className="grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start lg:gap-10">
+        <aside className="min-w-0 rounded-2xl bg-foreground p-2 text-paper lg:sticky lg:top-24 lg:rounded-3xl lg:p-3">
+          <p className="hidden px-3 pt-2 pb-3 font-display text-lg font-semibold lg:block">Panel admin</p>
           <AdminNav />
         </aside>
         <div className="min-w-0">{children}</div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Swoosh } from "@/components/brand/swoosh";
+import { BandTitle, PageBand } from "@/components/page-band";
 import { LevelBadge } from "@/components/course/level-badge";
 import { TeacherAvatar } from "@/components/teachers/teacher-avatar";
 import { buttonVariants } from "@/components/ui/button";
@@ -21,20 +22,18 @@ export default async function TeachersPage() {
 
   return (
     <main className="flex-1">
-      <section className="mx-auto w-full max-w-6xl px-4 pt-8 pb-8 sm:pt-14 sm:pb-10">
-        <h1 className="max-w-3xl text-[2.2rem] leading-[1.05] font-bold text-balance sm:text-5xl">
+      <PageBand>
+        <BandTitle>
           Yang mengajar di <Swoosh>kelas</Swoosh> kami.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        </BandTitle>
+        <p className="mt-5 max-w-2xl leading-relaxed text-paper/90 sm:text-lg">
           Setiap pertemuan live dipandu langsung oleh pengajar di bawah ini, di
           Ruang BelajarYuk atau lewat Zoom dan Google Meet. Rekamannya bisa kamu
           putar ulang kapan saja.
         </p>
-      </section>
+      </PageBand>
 
-      <section
-        aria-label="Daftar pengajar"
-        className="border-y-2 border-foreground/10 bg-paper"
+      <section aria-label="Daftar pengajar"
       >
         <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
           {teachers.length === 0 ? (
@@ -51,13 +50,15 @@ export default async function TeachersPage() {
         </div>
       </section>
 
-      <section className="mx-auto flex w-full max-w-6xl flex-col items-start gap-4 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:py-14">
+      <section className="border-t-2 border-foreground bg-secondary">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-4 px-4 py-12 sm:flex-row sm:items-center sm:justify-between sm:py-14">
         <p className="max-w-xl font-display text-2xl leading-snug font-semibold text-balance">
           Mau coba diajar dulu sebelum membeli? Banyak kelas punya pertemuan gratis.
         </p>
         <Link href={routes.freeSection} className={buttonVariants({ className: "h-12 px-5 text-base" })}>
           Lihat kelas gratis
         </Link>
+        </div>
       </section>
     </main>
   );
@@ -65,7 +66,7 @@ export default async function TeachersPage() {
 
 function TeacherCard({ teacher }: { teacher: Teacher }) {
   return (
-    <article className="flex w-full flex-col gap-4 rounded-2xl border-2 border-foreground/12 bg-card p-5 sm:flex-row sm:gap-5">
+    <article className="flex w-full flex-col gap-4 rounded-3xl border-2 border-foreground bg-card p-5 sm:flex-row sm:gap-5">
       <TeacherAvatar teacher={teacher} className="size-24 text-3xl sm:size-28" />
       <div className="flex min-w-0 flex-col gap-2">
         <div>

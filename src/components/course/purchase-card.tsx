@@ -24,7 +24,7 @@ export function PurchaseCard({ course, signedIn, className }: Props) {
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-2xl border-2 border-foreground bg-card shadow-sticker",
+        "overflow-hidden rounded-3xl border-2 border-foreground bg-card shadow-sticker",
         className,
       )}
     >

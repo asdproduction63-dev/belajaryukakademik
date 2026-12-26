@@ -102,6 +102,16 @@
   --sidebar-ring: #4338ca;
 }
 
+/* On the indigo band the logo's stroke would vanish: it is drawn in light ink there. */
+.band-indigo {
+  --swoosh-from: #fffdf8;
+  --swoosh-to: #c4b5fd;
+}
+/* The admin panel is a workplace, not a shop window: no storefront footer. */
+body:has([data-app-shell]) > footer {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
