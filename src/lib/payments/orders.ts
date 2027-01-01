@@ -19,6 +19,7 @@ import {
 import { findPublishedCourseBySlug } from "@/lib/courses/repository";
 import { enrollmentOrderJoin, grantsAccess } from "@/lib/learning/access-rule";
 
+import { checkoutClosed } from "./availability";
 import { mockInstructions } from "./mock-orders";
 import {
   PAYMENT_WINDOW_MINUTES,
@@ -126,7 +127,11 @@ export type CreateOrderResult =
   | { ok: true; order: Order; reused: boolean }
   | {
       ok: false;
-      reason: "course_not_found" | "method_invalid" | "already_owned";
+      reason:
+        | "course_not_found"
+        | "method_invalid"
+        | "already_owned"
+        | "payments_closed";
     };
 
 /**
@@ -152,6 +157,8 @@ export async function createOrder({
   if (await ownsCourse(userId, course.slug)) {
     return { ok: false, reason: "already_owned" };
   }
+
+  if (checkoutClosed(course.price)) return { ok: false, reason: "payments_closed" };
 
   const reusable = await findOpenOrder(userId, course.id, method, now);
   if (reusable) return { ok: true, order: reusable, reused: true };
@@ -299,24 +306,6 @@ async function payOrder(
   return { ...record, order: { ...order, status: "paid", paidAt } };
 }
 
-/**
- * Test mode: pays a pending, unexpired order as the provider would.
- * Repeating it is harmless: a paid order stays paid.
- */
-export async function markOrderPaid(
-  orderId: string,
-  userId: string,
-  now: number,
-): Promise<Order | null> {
-  return db.transaction(async (tx) => {
-    const found = await findRecord(tx, orderId, userId);
-    if (!found) return null;
-    const record = await settle(tx, found, now);
-    if (record.order.status !== "pending") return toOrder(record);
-    return toOrder(await payOrder(tx, record, new Date(now)));
-  });
-}
-
 /** What a payment provider reported about one order, in our terms. */
 export type ProviderNotification = {
   orderId: string;
@@ -406,31 +395,6 @@ export async function retryOrder(
     methodId: methodId ?? order.method.id,
     now,
   });
-}
-
-/** Test-mode shortcut: end the payment window now. */
-export async function expireOrder(
-  orderId: string,
-  userId: string,
-  now: number,
-): Promise<Order | null> {
-  const record = await findRecord(db, orderId, userId);
-  if (!record) return null;
-  if (record.order.status === "pending") {
-    const expiresAt = new Date(now);
-    await db
-      .update(orders)
-      .set({ expiresAt })
-      .where(and(eq(orders.id, orderId), eq(orders.status, "pending")));
-    await db
-      .update(payments)
-      .set({ expiresAt })
-      .where(
-        and(eq(payments.orderId, orderId), eq(payments.status, "pending")),
-      );
-  }
-  // getOrder sees the deadline has passed and stores the order as expired.
-  return getOrder(orderId, userId, now);
 }
 
 export async function ownsCourse(

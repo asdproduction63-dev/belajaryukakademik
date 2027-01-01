@@ -16,7 +16,6 @@ import {
   ExpiredNotice,
   useRemaining,
 } from "./payment-countdown";
-import { MockPaymentControls } from "./mock-payment-controls";
 
 const POLL_MS = 5000;
 
@@ -151,10 +150,6 @@ export function PaymentStatusView({
                     `Terakhir diperiksa pukul ${timeFormat.format(checkedAt)}`}
                 </p>
               </section>
-              <MockPaymentControls
-                orderId={order.id}
-                onSettled={(latest) => latest && setStatus(latest)}
-              />
             </>
           )}
         </div>

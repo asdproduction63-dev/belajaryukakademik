@@ -6,7 +6,9 @@ import { notFound, redirect } from "next/navigation";
 import { CheckoutSteps } from "@/components/checkout/checkout-steps";
 import { OrderDetailCard } from "@/components/checkout/order-detail-card";
 import { PaymentInstructions } from "@/components/checkout/payment-instructions";
+import { PaymentsClosedNotice } from "@/components/checkout/payments-closed-notice";
 import { getSessionUser } from "@/lib/auth/session";
+import { checkoutClosed } from "@/lib/payments/availability";
 import { loadOrder } from "@/lib/payments/load-order";
 import { routes } from "@/lib/routes";
 
@@ -46,7 +48,11 @@ export default async function PaymentPage({
       </header>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
-        <PaymentInstructions order={order} renderedAt={now} />
+        {checkoutClosed(order.total) ? (
+          <PaymentsClosedNotice oldOrder />
+        ) : (
+          <PaymentInstructions order={order} renderedAt={now} />
+        )}
         <aside className="lg:sticky lg:top-20">
           <OrderDetailCard order={order} />
         </aside>

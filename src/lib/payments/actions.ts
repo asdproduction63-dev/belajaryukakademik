@@ -5,11 +5,10 @@ import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { routes } from "@/lib/routes";
 
+import { PAYMENTS_CLOSED_MESSAGE } from "./availability";
 import {
   createOrder,
-  expireOrder,
   getOrder,
-  markOrderPaid,
   retryOrder,
 } from "./orders";
 import type { OrderStatus } from "./types";
@@ -19,6 +18,7 @@ export type StartPaymentState = { error: string | null };
 const START_ERRORS = {
   method_invalid: "Pilih metode pembayaran dulu.",
   course_not_found: "Kelas ini sudah tidak tersedia.",
+  payments_closed: PAYMENTS_CLOSED_MESSAGE,
 } as const;
 
 /**
@@ -95,22 +95,4 @@ export async function checkOrderStatus(
   const user = await getSessionUser();
   if (!user) return null;
   return (await getOrder(orderId, user.id, Date.now()))?.status ?? null;
-}
-
-/**
- * Test mode only: play the payment provider's part. "paid" does what the webhook
- * will do (order paid, course opened); "expired" ends the payment window now.
- */
-export async function simulatePayment(
-  orderId: string,
-  outcome: "paid" | "expired",
-): Promise<OrderStatus | null> {
-  const user = await getSessionUser();
-  if (!user) return null;
-  const now = Date.now();
-  const order =
-    outcome === "paid"
-      ? await markOrderPaid(orderId, user.id, now)
-      : await expireOrder(orderId, user.id, now);
-  return order?.status ?? null;
 }

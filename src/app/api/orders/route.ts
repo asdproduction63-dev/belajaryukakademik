@@ -2,6 +2,7 @@ import { listHistory } from "@/lib/account/history-repository";
 import { getSessionUser } from "@/lib/auth/session";
 import { createOrderRequestSchema } from "@/lib/checkout/quote";
 import { readJsonBody } from "@/lib/http";
+import { PAYMENTS_CLOSED_MESSAGE } from "@/lib/payments/availability";
 import { createOrder } from "@/lib/payments/orders";
 import { routes } from "@/lib/routes";
 
@@ -76,6 +77,8 @@ export async function POST(request: Request) {
           { error: "Kelas tidak ditemukan" },
           { status: 404 },
         );
+      case "payments_closed":
+        return Response.json({ error: PAYMENTS_CLOSED_MESSAGE }, { status: 503 });
       case "already_owned":
         return Response.json(
           {

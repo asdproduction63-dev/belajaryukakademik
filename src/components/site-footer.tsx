@@ -3,6 +3,7 @@ import { Suspense } from "react";
 
 import { LogoLink } from "@/components/brand/logo";
 import { getSessionUser } from "@/lib/auth/session";
+import { PAID_CHECKOUT_OPEN } from "@/lib/payments/availability";
 import { routes } from "@/lib/routes";
 
 const BANKS = ["BCA", "BNI", "BRI", "Mandiri", "Permata"];
@@ -40,8 +41,9 @@ export function SiteFooter() {
         <div className="flex flex-col gap-2 text-sm">
           <p className="font-display text-base font-semibold">Cara bayar</p>
           <p className="leading-relaxed text-paper/80">
-            QRIS, virtual account {BANKS.join(", ")}, atau kartu Visa,
-            Mastercard, JCB. Status dicek otomatis, kelas terbuka begitu lunas.
+            {PAID_CHECKOUT_OPEN
+              ? `QRIS, virtual account ${BANKS.join(", ")}, atau kartu Visa, Mastercard, JCB. Status dicek otomatis, kelas terbuka begitu lunas.`
+              : "Pembayaran belum tersedia. Kelas gratis sudah bisa diikuti."}
           </p>
         </div>
       </div>

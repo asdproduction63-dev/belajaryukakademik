@@ -2,7 +2,6 @@
 
 import { Check, Copy, CreditCard, RefreshCw } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -15,7 +14,6 @@ import {
   ExpiredNotice,
   useRemaining,
 } from "./payment-countdown";
-import { MockPaymentControls } from "./mock-payment-controls";
 
 /** Checkout step 2b: how to pay, with the time left. Turns into the expired state at zero. */
 export function PaymentInstructions({
@@ -25,7 +23,6 @@ export function PaymentInstructions({
   order: Order;
   renderedAt: number;
 }) {
-  const router = useRouter();
   const remaining = useRemaining(order.expiresAt, renderedAt);
   // Arriving from the pay form keeps its scroll position; start at the countdown.
   useEffect(() => window.scrollTo(0, 0), []);
@@ -59,10 +56,6 @@ export function PaymentInstructions({
       {order.instructions.kind === "card" && <Card total={order.total} />}
 
       <CheckStatusLink orderId={order.id} />
-      <MockPaymentControls
-        orderId={order.id}
-        onSettled={() => router.push(routes.paymentStatus(order.id))}
-      />
     </section>
   );
 }

@@ -11,6 +11,7 @@ import { PriceTag } from "@/components/course/price-tag";
 import { FILTER_PARAM } from "@/lib/courses/filters";
 import { getPreviewSummary, getPublishedCourses } from "@/lib/courses/queries";
 import { getSampleQuizCourseIds } from "@/lib/quiz/queries";
+import { PAID_CHECKOUT_OPEN } from "@/lib/payments/availability";
 import { routes } from "@/lib/routes";
 import { formatRupiah } from "@/lib/format";
 import { LEVELS, type Course, type Level } from "@/lib/courses/types";
@@ -101,8 +102,8 @@ function Opening({ levels, hasFree }: { levels: ReturnType<typeof levelSummary>;
             Kelas SD, SMP, SMA dengan harga yang <Swoosh>jelas</Swoosh> dari awal.
           </h1>
           <p className="mt-6 max-w-xl leading-relaxed text-paper/90 sm:text-lg">
-            Belajar live di Ruang BelajarYuk, Zoom, atau Google Meet, dan putar ulang rekamannya kapan saja. Bayar
-            lewat QRIS, transfer bank, atau kartu.
+            Belajar live di Ruang BelajarYuk, Zoom, atau Google Meet, dan putar ulang rekamannya kapan saja.
+            {PAID_CHECKOUT_OPEN && " Bayar lewat QRIS, transfer bank, atau kartu."}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
@@ -264,6 +265,8 @@ function MeetTeachers() {
  * as a ledger, not icon cards: the steps are text and the numbers lead.
  */
 function HowBuyingWorks() {
+  // Describes paying step by step; nothing to describe while that is closed.
+  if (!PAID_CHECKOUT_OPEN) return null;
   const steps = [
     {
       title: "Pilih kelas, lihat harganya",

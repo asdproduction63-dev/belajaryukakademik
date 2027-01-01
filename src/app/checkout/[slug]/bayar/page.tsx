@@ -9,6 +9,7 @@ import { PaymentMethodPicker } from "@/components/checkout/payment-method-picker
 import { getSessionUser } from "@/lib/auth/session";
 import { buildCheckoutQuote } from "@/lib/checkout/quote";
 import { getPublishedCourseBySlug } from "@/lib/courses/queries";
+import { checkoutClosed } from "@/lib/payments/availability";
 import { ownsCourse } from "@/lib/payments/orders";
 import { routes } from "@/lib/routes";
 
@@ -29,6 +30,8 @@ export default async function PaymentMethodPage({
   if (!course) notFound();
   // Already owned: nothing to buy, go straight to it.
   if (await ownsCourse(user.id, course.slug)) redirect(routes.myCourses);
+  // The summary page explains why paid classes cannot be bought yet.
+  if (checkoutClosed(course.price)) redirect(routes.checkout(course.slug));
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-28 lg:pb-16">

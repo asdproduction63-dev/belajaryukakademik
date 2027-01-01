@@ -1,6 +1,7 @@
 import { getSessionUser } from "@/lib/auth/session";
 import { retryOrderRequestSchema } from "@/lib/checkout/quote";
 import { readJsonBody } from "@/lib/http";
+import { PAYMENTS_CLOSED_MESSAGE } from "@/lib/payments/availability";
 import { retryOrder } from "@/lib/payments/orders";
 import { routes } from "@/lib/routes";
 
@@ -11,6 +12,7 @@ const ERRORS = {
   already_owned: { status: 409, error: "Kamu sudah memiliki kelas ini" },
   course_not_found: { status: 404, error: "Kelas ini sudah tidak tersedia" },
   method_invalid: { status: 409, error: "Metode pembayaran ini tidak tersedia lagi" },
+  payments_closed: { status: 503, error: PAYMENTS_CLOSED_MESSAGE },
 } as const;
 
 /**

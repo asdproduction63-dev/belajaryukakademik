@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 
 import { PaymentMethodPicker } from "@/components/checkout/payment-method-picker";
+import { PaymentsClosedNotice } from "@/components/checkout/payments-closed-notice";
 import { buttonVariants } from "@/components/ui/button";
 import { OrderStatusBadge } from "@/components/order-status-badge";
 import { findHistoryItem } from "@/lib/account/history-repository";
@@ -13,6 +14,7 @@ import { buildCheckoutQuote } from "@/lib/checkout/quote";
 import { getPublishedCourseBySlug } from "@/lib/courses/queries";
 import { formatRupiah } from "@/lib/format";
 import { retryPayment } from "@/lib/payments/actions";
+import { checkoutClosed } from "@/lib/payments/availability";
 import { ownsCourse } from "@/lib/payments/orders";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -102,6 +104,10 @@ export default async function RetryPaymentPage({
           href={routes.learn(course.slug)}
           action="Buka kelas"
         />
+      ) : checkoutClosed(course.price) ? (
+        <div className="mt-6">
+          <PaymentsClosedNotice />
+        </div>
       ) : (
         <>
           <p className="mt-6 flex gap-2 text-sm text-muted-foreground">

@@ -10,9 +10,11 @@ import {
   OrderItem,
   PriceSummary,
 } from "@/components/checkout/order-summary";
+import { PaymentsClosedNotice } from "@/components/checkout/payments-closed-notice";
 import { getSessionUser } from "@/lib/auth/session";
 import { buildCheckoutQuote } from "@/lib/checkout/quote";
 import { getPublishedCourseBySlug } from "@/lib/courses/queries";
+import { checkoutClosed } from "@/lib/payments/availability";
 import { ownsCourse } from "@/lib/payments/orders";
 import { routes } from "@/lib/routes";
 
@@ -35,6 +37,7 @@ export default async function CheckoutPage({
   // Already owned: nothing to buy, go straight to it.
   if (await ownsCourse(user.id, course.slug)) redirect(routes.myCourses);
   const quote = buildCheckoutQuote(course);
+  const closed = checkoutClosed(course.price);
 
   return (
     <>
@@ -57,11 +60,11 @@ export default async function CheckoutPage({
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
           <OrderItem course={course} user={user} />
           <aside className="lg:sticky lg:top-20">
-            <PriceSummary quote={quote} />
+            {closed ? <PaymentsClosedNotice /> : <PriceSummary quote={quote} />}
           </aside>
         </div>
       </main>
-      <MobileCheckoutBar quote={quote} />
+      {!closed && <MobileCheckoutBar quote={quote} />}
     </>
   );
 }

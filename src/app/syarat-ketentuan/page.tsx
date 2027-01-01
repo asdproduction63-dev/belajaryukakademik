@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ContactEmail, Fact, LegalDocument } from "@/components/legal/legal-document";
 import { LEGAL } from "@/lib/legal";
 import { PAYMENT_WINDOW_MINUTES } from "@/lib/payments/types";
+import { PAID_CHECKOUT_OPEN } from "@/lib/payments/availability";
 import { routes } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -61,6 +62,12 @@ export default function TermsPage() {
       body: (
         <>
           <ul>
+            {!PAID_CHECKOUT_OPEN && (
+              <li>
+                Pembelian kelas berbayar belum dibuka. Ketentuan pembayaran di
+                bawah berlaku setelah pembelian dibuka.
+              </li>
+            )}
             <li>Harga kelas tertera di halaman kelas dalam Rupiah dan dibayar sekali.</li>
             <li>Metode pembayaran tertentu dikenai biaya. Biaya itu dan total akhirnya ditampilkan sebelum kamu menekan tombol bayar.</li>
             <li>

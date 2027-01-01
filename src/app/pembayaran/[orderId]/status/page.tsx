@@ -6,6 +6,7 @@ import { notFound, redirect } from "next/navigation";
 import { OrderDetailCard } from "@/components/checkout/order-detail-card";
 import { PaymentStatusView } from "@/components/checkout/payment-status-view";
 import { getSessionUser } from "@/lib/auth/session";
+import { checkoutClosed } from "@/lib/payments/availability";
 import { loadOrder } from "@/lib/payments/load-order";
 import { routes } from "@/lib/routes";
 
@@ -26,6 +27,10 @@ export default async function PaymentStatusPage({
 
   const { order, now } = await loadOrder(orderId, user.id);
   if (!order) notFound();
+  // Nothing to wait for while payments are closed; that page says so.
+  if (order.status === "pending" && checkoutClosed(order.total)) {
+    redirect(routes.payment(order.id));
+  }
 
   return (
     <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16">

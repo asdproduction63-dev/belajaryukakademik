@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
 import type { Course } from "@/lib/courses/types";
+import { checkoutClosed, PAID_CHECKOUT_OPEN } from "@/lib/payments/availability";
 import { routes } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
@@ -11,8 +12,9 @@ import { CourseThumbnail } from "./course-thumbnail";
 import { PriceTag } from "./price-tag";
 
 const PERKS = [
-  "Kelas terbuka otomatis setelah pembayaran berhasil",
-  "Bayar lewat QRIS, virtual account, atau kartu",
+  ...(PAID_CHECKOUT_OPEN
+    ? ["Kelas terbuka otomatis setelah pembayaran berhasil", "Bayar lewat QRIS, virtual account, atau kartu"]
+    : []),
   "Pertemuan live di Ruang BelajarYuk atau via Zoom dan Google Meet sesuai jadwal",
   "Rekaman setiap pertemuan bisa diputar ulang kapan saja",
 ];
@@ -40,7 +42,7 @@ export function PurchaseCard({ course, signedIn, className }: Props) {
         </div>
         <div className="flex flex-col gap-2">
           <BuyButton course={course} signedIn={signedIn} />
-          {!signedIn && (
+          {!signedIn && !checkoutClosed(course.price) && (
             <p className="text-center text-xs text-muted-foreground">
               Perlu akun untuk membeli. Sudah punya?{" "}
               <Link
@@ -70,6 +72,19 @@ export function PurchaseCard({ course, signedIn, className }: Props) {
 }
 
 export function BuyButton({ course, signedIn, className }: Props) {
+  // Said here, before anyone signs up just to find out.
+  if (checkoutClosed(course.price)) {
+    return (
+      <p
+        className={cn(
+          "flex h-12 w-full items-center justify-center rounded-xl bg-muted px-4 text-center text-sm font-semibold text-muted-foreground",
+          className,
+        )}
+      >
+        Pembelian belum dibuka
+      </p>
+    );
+  }
   // Signed out: sign up first, then come back to this course to continue buying.
   const href = signedIn
     ? routes.checkout(course.slug)
