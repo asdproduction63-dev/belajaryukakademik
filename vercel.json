@@ -1,9 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [
+  "redirects": [
     {
-      "path": "/api/cron/expire-orders",
-      "schedule": "0 17 * * *"
+      "source": "/:path*",
+      "destination": "https://by-akademik.asdcorp.id/:path*",
+      "permanent": false
     }
   ]
 }
